@@ -1,0 +1,18 @@
+{
+  "version": "4.5",
+  "binary": false,
+  "api": "https://geography-lyricism-substance.ngrok-free.dev",
+  "notes": "v4.5 update: Premium ON: 1 month $2, 6 months $5, Lifetime $20, sob feature. Main TARPONIX server free. Update click korlei auto update hobe, install lagbe na.",
+  "mobile": {
+    "version": "4.5",
+    "binary": false,
+    "url": "https://tarponix-bot.netlify.app/TARPONIX.apk",
+    "notes": "v4.5 update: Premium ON: 1 month $2, 6 months $5, Lifetime $20, sob feature. Main TARPONIX server free. Update click korlei auto update hobe, install lagbe na."
+  },
+  "pc": {
+    "version": "4.5",
+    "binary": false,
+    "url": "https://tarponix-bot.netlify.app/TARPONIX-Launcher-Setup.exe",
+    "notes": "v4.5 update: Premium ON: 1 month $2, 6 months $5, Lifetime $20, sob feature. Main TARPONIX server free. Update click korlei auto update hobe, install lagbe na."
+  }
+}

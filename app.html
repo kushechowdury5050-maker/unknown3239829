@@ -1,0 +1,2554 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="TARPONIX — an all-in-one Discord bot made by HFX. AI Chat, Moderation, Games, 24/7 Online." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='8' width='16' height='12' rx='2'/%3E%3Cpath d='M12 8V4'/%3E%3Cpath d='M9 14h.01M15 14h.01'/%3E%3C/svg%3E" />
+<title>TARPONIX — Discord Bot</title>
+<script>
+/* Installed app flow: Add Bot + Dashboard shudhu installed app e.
+   Web browser e ogula hidden, install prompt dekhabe. */
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var ua = navigator.userAgent || "";
+    var installed =
+      q.get("app") === "1" ||
+      location.protocol === "file:" ||
+      window.navigator.standalone === true ||
+      document.referrer.indexOf("android-app://") === 0 ||
+      ua.indexOf("; wv)") !== -1 ||
+      ["standalone","fullscreen","minimal-ui"].some(function(m){
+        return window.matchMedia("(display-mode: " + m + ")").matches;
+      });
+    if (installed) document.documentElement.classList.add("tpx-installed");
+  }catch(e){}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#050505;              /* deep dark aesthetic */
+    --surface:#0d0c0a;
+    --surface2:#171410;
+    --accent:#d4af37;          /* one bright accent */
+    --accent-hover:#f5c542;
+    --on-accent:#1a1405;
+    --on:#d92d20;              /* toggle ON = red */
+    --text:#faf7ef;
+    --muted:#c9c2b4;
+    --faint:#9a927f;
+    --line:#2e2818;            /* 1px dividers */
+    --line-strong:#5c4d22;
+    --radius:20px;
+    --radius-in:12px;
+  }
+  ::selection{background:var(--accent);color:var(--on-accent)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none !important;animation:none !important}}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.5;
+    padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));
+  }
+  a{color:inherit}
+  /* Bot add/dashboard shudhu installed app e; web e install prompt */
+  html:not(.tpx-installed) [data-app-only]{display:none !important}
+  html.tpx-installed [data-web-only]{display:none !important}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .icon{width:18px;height:18px;flex:none}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;font-weight:600;color:var(--accent)}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:40;background:rgba(5,5,5,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:12px;min-height:60px}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;letter-spacing:.02em;font-size:17px;min-height:44px}
+  .brand .icon{width:20px;height:20px;color:var(--accent)}
+  .nav-links{margin-left:auto;display:flex;align-items:center;gap:4px}
+  .nav-links a{
+    text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;
+    padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;gap:6px;border-radius:var(--radius-in);
+    transition:color 180ms ease-out,background-color 180ms ease-out;
+  }
+  .nav-links a:hover{color:var(--text);background:var(--surface2)}
+  .nav-links a.nav-join{background:var(--accent);color:var(--on-accent);padding:10px 16px}
+  .nav-links a.nav-join:hover{background:var(--accent-hover);color:var(--on-accent)}
+  @media(max-width:560px){.nav-links a:not(.nav-join){display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:56px;padding-bottom:8px}
+  .hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:start}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:24px}}
+  h1{margin:0;font-size:clamp(40px,8vw,64px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+  .tagline{margin:8px 0 0;font-size:17px;font-weight:600;color:var(--muted)}
+  .bio{margin:16px 0 0;max-width:600px;color:var(--muted);font-size:16.5px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;
+    font-weight:700;font-size:15px;text-decoration:none;border-radius:10px;border:1px solid transparent;
+    transition:background-color 180ms ease-out,border-color 180ms ease-out,color 180ms ease-out;
+  }
+  .btn-primary{background:var(--accent);color:var(--on-accent)}
+  .btn-primary:hover{background:var(--accent-hover)}
+  .btn-secondary{background:var(--surface2);color:var(--text);border-color:var(--line-strong)}
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* one surface per section; items separated by 1px dividers */
+  .surface{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+  .stat-row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    padding:12px 16px;border-radius:var(--radius-in);
+  }
+  .stat-row + .stat-row{border-top:1px solid var(--line)}
+  .stat-row .lbl{color:var(--muted);font-weight:500;font-size:15px}
+  .stat-row .val{font-weight:800;font-size:20px;letter-spacing:-.01em;text-align:right}
+  .stat-row .val small{display:block;font-size:13px;font-weight:600;color:var(--faint);margin-top:2px}
+
+  /* ---------- sections ---------- */
+  section{padding-top:56px}
+  h2{margin:0;font-size:clamp(24px,4.5vw,32px);font-weight:800;letter-spacing:-.015em}
+  .sec-sub{margin:4px 0 20px;color:var(--muted);max-width:640px}
+
+  /* ---------- features ---------- */
+  .features{display:grid;grid-template-columns:repeat(2,1fr)}
+  @media(max-width:700px){.features{grid-template-columns:1fr}}
+  .feat{padding:16px;border-radius:var(--radius-in)}
+  .feat:nth-child(n+3){border-top:1px solid var(--line)}
+  .feat:nth-child(even){border-left:1px solid var(--line)}
+  @media(max-width:700px){
+    .feat:nth-child(even){border-left:none}
+    .feat:nth-child(n+2){border-top:1px solid var(--line)}
+  }
+  .feat-head{display:flex;align-items:center;gap:8px}
+  .feat-head .icon{width:20px;height:20px;color:var(--accent)}
+  .feat h3{margin:0;font-size:16px;font-weight:700}
+  .feat p{margin:4px 0 0 28px;color:var(--muted);font-size:15px}
+
+  /* ---------- commands ---------- */
+  .cmd-tools{display:flex;flex-direction:column;gap:12px;padding:16px}
+  .search{position:relative}
+  .search .icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+  .search input{
+    width:100%;min-height:48px;padding:12px 16px 12px 42px;font:inherit;font-size:16px;
+    color:var(--text);background:var(--surface2);border:1px solid var(--line-strong);
+    border-radius:var(--radius-in);outline:none;
+    transition:border-color 180ms ease-out;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{border-color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  /* category filter chips: pressed (active) = red, inactive = dark */
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 16px;
+    font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;
+    color:var(--text);background:var(--surface2);border:1px solid var(--line-strong);border-radius:999px;
+    transition:background-color 180ms ease-out,border-color 180ms ease-out,color 180ms ease-out;
+  }
+  .chip .icon{width:16px;height:16px}
+  .chip:hover{border-color:var(--accent)}
+  .chip[aria-pressed="true"]{background:var(--on);border-color:var(--on);color:#ffffff}
+  .chip[aria-pressed="true"]:hover{background:var(--on)}
+  .cmd-count{color:var(--muted);font-size:14.5px}
+  .cmd-count b{color:var(--text)}
+
+  .group{padding:8px 16px 16px}
+  .group + .group{border-top:1px solid var(--line)}
+  .group-head{display:flex;align-items:center;gap:8px;padding:12px 0 4px}
+  .group-head .icon{width:18px;height:18px;color:var(--accent)}
+  .group-head h3{margin:0;font-size:15px;font-weight:700}
+  .group-head .n{color:var(--faint);font-size:13.5px;font-weight:600}
+  .cmds{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+  @media(max-width:700px){.cmds{grid-template-columns:1fr}}
+  .cmd{
+    display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:52px;
+    padding:10px 8px;cursor:pointer;font:inherit;color:var(--text);
+    background:none;border:none;border-top:1px solid var(--line);border-radius:0;
+    transition:background-color 180ms ease-out;
+  }
+  .cmd:hover{background:var(--surface2)}
+  .cmd .name{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:15px;white-space:nowrap}
+  .cmd .desc{color:var(--muted);font-size:14.5px;line-height:1.35}
+  .cmd .icon{margin-left:auto;width:16px;height:16px;color:var(--faint)}
+  .cmd:hover .icon{color:var(--text)}
+  .empty{display:none;text-align:center;padding:40px 20px;color:var(--muted)}
+  .empty .icon{width:20px;height:20px;margin:0 auto 8px;display:block;color:var(--faint)}
+
+
+  /* ---------- dashboard ---------- */
+  .dash-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;padding:16px}
+  @media(max-width:700px){.dash-form{grid-template-columns:1fr}}
+  .dash-form label{font-size:14px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
+  .dash-form input{width:100%;min-height:48px;padding:12px 16px;font:inherit;font-size:16px;border:1px solid var(--line-strong);border-radius:var(--radius-in);outline:none;background:var(--surface2);color:var(--text)}
+  .dash-form input:focus{border-color:var(--accent)}
+  .dash-open{align-self:end;justify-content:center;cursor:pointer;font:inherit}
+  .dash-msg{padding:0 16px 16px;color:var(--muted);font-size:15px}
+  .dash-panel{border-top:1px solid var(--line);padding:8px}
+  .dash-server{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .dash-server b{font-size:18px}.dash-server span{color:var(--muted)}
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px}
+  .toggle-row+.toggle-row{border-top:1px solid var(--line)}
+  .toggle-row h3{margin:0;font-size:16px}.toggle-row p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+  .toggle{min-width:76px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface2);color:var(--muted);font:inherit;font-weight:800;cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out}
+  .toggle[aria-pressed="true"]{background:var(--on);border-color:var(--on);color:#fff}
+  .edit-sec{border-top:1px solid var(--line);padding:20px 16px}
+  .edit-sec h3{margin:0 0 4px;font-size:18px}.edit-sec .hint{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+  .edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.edit-grid{grid-template-columns:1fr}}
+  .field label{font-size:14px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
+  .field input,.field select,.field textarea{width:100%;min-height:48px;padding:12px 16px;font:inherit;font-size:16px;border:1px solid var(--line-strong);border-radius:var(--radius-in);outline:none;background:var(--surface2);color:var(--text)}
+  .field textarea{min-height:96px;resize:vertical}
+  .sc-current{padding:12px 16px;border:1px solid var(--line-strong);border-radius:var(--radius-in);background:var(--surface2);color:var(--text);font-size:15px;line-height:1.5;word-break:break-word}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+  .save-row{display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}
+  .save-btn{cursor:pointer;font:inherit;justify-content:center}
+  .row-item{display:grid;grid-template-columns:1fr 2fr auto;gap:12px;margin-bottom:12px}@media(max-width:700px){.row-item{grid-template-columns:1fr}}
+  .shop-item{display:grid;grid-template-columns:1fr 120px 1fr auto;gap:12px;margin-bottom:12px}@media(max-width:700px){.shop-item{grid-template-columns:1fr}}
+  .chan-chip-box{border:1px solid var(--line-strong);border-radius:var(--radius-in);background:var(--surface2);padding:10px}
+  .chan-chip-list{display:flex;flex-wrap:wrap;gap:8px}
+  .chan-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:2px 2px 2px 12px;border:1px solid var(--line-strong);border-radius:999px;background:#241d0f;color:var(--text);font-size:14.5px;font-weight:600}
+  .chan-chip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chan-chip-x{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--surface2);color:#fb7185;cursor:pointer;padding:0}
+  .chan-chip-x:hover{background:#3b1220}.chan-chip-x svg,.pick-add svg{width:16px;height:16px}
+  .chan-chip-empty{color:var(--muted);font-size:14.5px;padding:4px 2px}
+  .pick-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .pick-add{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 14px;border:1px solid var(--accent);border-radius:var(--radius-in);background:var(--accent);color:var(--on-accent);font:inherit;font-weight:700;cursor:pointer}
+  .pick-add:disabled{opacity:.45;cursor:not-allowed}
+  .pick-clear{min-height:44px;padding:9px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-in);background:var(--surface2);color:#fb7185;font:inherit;font-weight:700;cursor:pointer}
+  .pick-clear:disabled{opacity:.45;cursor:not-allowed}
+  .pick-panel{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+  .pick-panel input{width:100%;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;border:1px solid var(--line-strong);border-radius:var(--radius-in);outline:none;background:var(--surface2);color:var(--text)}
+  .pick-items{display:grid;gap:4px;margin-top:8px;max-height:260px;overflow:auto}
+  .pick-item{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:10px 12px;border:1px solid transparent;border-radius:var(--radius-in);background:transparent;color:var(--text);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+  .pick-item:hover{border-color:var(--line-strong);background:var(--surface2)}
+  .pick-item svg{width:16px;height:16px;flex:none;color:var(--muted)}
+  .pick-item span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  [hidden]{display:none !important}
+  .toast.show{pointer-events:auto}
+  .toast-close{flex:none;min-width:44px;min-height:44px;margin:-6px -10px -6px 2px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:20px;line-height:1;cursor:pointer}
+  .toast-close:hover{color:var(--text)}
+  .toast-close:focus-visible,.chan-chip-x:focus-visible,.pick-add:focus-visible,.pick-clear:focus-visible,.pick-item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .pick-none{color:var(--muted);font-size:14.5px;padding:8px 2px}
+  .mini-btn{min-height:48px;padding:10px 16px;border:1px solid var(--line-strong);border-radius:var(--radius-in);background:var(--surface2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+
+  .row-item input,.shop-item input,.shop-item select,.shop-wrap>input{width:100%;min-width:0;min-height:48px;padding:12px 16px;font:inherit;font-size:16px;border:1px solid var(--line-strong);border-radius:var(--radius-in);outline:none;background:var(--surface2);color:var(--text)}
+  .row-item input:focus,.shop-item input:focus,.shop-item select:focus,.shop-wrap>input:focus{border-color:var(--accent)}
+  input.invalid,textarea.invalid,select.invalid{border-color:#fb7185 !important}
+  .field,.row-item>*,.shop-item>*{min-width:0}
+  .dash-server{flex-wrap:wrap;align-items:center}
+  .dash-lock{min-height:44px;padding:10px 16px;border:1px solid var(--line-strong);border-radius:var(--radius-in);background:var(--surface2);color:#fb7185;font:inherit;font-weight:700;cursor:pointer}
+  .save-state{color:#fb7185;font-weight:600;font-size:14.5px}
+  .pick-note{color:#fbbf24;font-size:14px;font-weight:600;margin-top:8px}
+  .toast.sticky{pointer-events:auto;cursor:pointer;border-color:#fb7185}
+  @media(max-width:700px){
+    .wrap{padding:0 14px}
+    .cmd{flex-wrap:wrap}
+    .cmd .name{white-space:normal;overflow-wrap:anywhere}
+    .cmd .desc{min-width:0;overflow-wrap:anywhere}
+    .toggle-row{flex-wrap:wrap}
+    .stat-row{flex-wrap:wrap}
+    .banner{padding:28px 20px}
+    .foot-links a{overflow-wrap:anywhere}
+    .dash-server b{overflow-wrap:anywhere}
+  }
+  html,body{overflow-x:clip}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr)}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{padding:16px;border-radius:var(--radius-in)}
+  .step + .step{border-left:1px solid var(--line)}
+  @media(max-width:760px){
+    .step + .step{border-left:none;border-top:1px solid var(--line)}
+  }
+  .step .no{font-size:13px;font-weight:700;color:var(--faint);letter-spacing:.08em}
+  .step h3{margin:4px 0 0;font-size:16px;font-weight:700}
+  .step p{margin:4px 0 0;color:var(--muted);font-size:15px}
+  .step a{font-weight:700;text-decoration:none;border-bottom:1px solid var(--line-strong)}
+  .step a:hover{border-bottom-color:var(--accent)}
+
+  /* ---------- closing banner + footer ---------- */
+  .banner{
+    margin-top:56px;background:var(--surface);border:1px solid var(--line-strong);color:var(--text);border-radius:var(--radius);box-shadow:0 16px 40px rgba(0,0,0,.35);
+    padding:40px 32px;
+  }
+  .banner h2{color:var(--text)}
+  .banner p{margin:4px 0 0;color:var(--muted);max-width:560px}
+  .banner .cta{margin-top:20px}
+  .banner .btn-primary{background:var(--accent);color:var(--on-accent)}
+  .banner .btn-primary:hover{background:var(--accent-hover)}
+  .banner .btn-secondary{background:var(--surface2);color:var(--text);border-color:var(--line-strong)}
+  .banner .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+  footer{margin-top:56px;border-top:1px solid var(--line);background:var(--surface)}
+  .foot{padding-top:28px;padding-bottom:36px}
+  .foot-line{display:flex;align-items:center;gap:8px;font-weight:700}
+  .foot-line .icon{width:20px;height:20px}
+  .foot-line span{color:var(--muted);font-weight:500}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .foot-links a{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;
+    color:var(--text);text-decoration:none;font-weight:600;font-size:14.5px;
+    border:1px solid var(--line-strong);border-radius:var(--radius-in);
+    transition:border-color 180ms ease-out,background-color 180ms ease-out;
+  }
+  .foot-links a:hover{border-color:var(--accent);background:var(--surface2);color:var(--accent)}
+  .foot-links .icon{width:16px;height:16px}
+  .foot small{display:block;margin-top:16px;color:var(--faint);font-size:14px}
+
+  .toast{
+    position:fixed;right:16px;top:calc(16px + env(safe-area-inset-top,0px));
+    transform:translate(16px,0);z-index:60;opacity:0;visibility:hidden;pointer-events:none;
+    display:flex;align-items:center;gap:8px;
+    background:var(--surface2);border:1px solid var(--line-strong);color:var(--text);font-weight:600;font-size:15px;
+    padding:12px 16px;border-radius:10px;max-width:min(340px,calc(100vw - 32px));text-align:left;
+    transition:transform 200ms ease-out,opacity 200ms ease-out,visibility 200ms ease-out;
+  }
+  .toast.show{transform:translate(0,0);opacity:1;visibility:visible}
+  /* version — niche bam pashe */
+  .app-version{position:fixed;left:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;color:var(--faint);font-size:13px;font-weight:600;letter-spacing:.02em;pointer-events:none;user-select:none}
+  /* Netlify injected badge app/launcher e dekhabe na */
+  iframe#nl-badge-frame{display:none !important}
+  /* Mobile e update banner version label er upore thakbe, dhakbe na */
+  @media(max-width:700px){#tpx-update{bottom:calc(48px + env(safe-area-inset-bottom,0px)) !important;left:12px;right:12px;width:auto !important}}
+
+  /* ---------- home / game ---------- */
+  .live-row{display:flex;flex-wrap:wrap;gap:10px;padding:16px}
+  .live-row .btn{flex:1 1 180px;justify-content:center}
+  .showcase{display:grid;grid-template-columns:repeat(2,1fr)}
+  @media(max-width:700px){.showcase{grid-template-columns:1fr}}
+  .show-item{display:flex;gap:10px;align-items:flex-start;padding:14px 16px}
+  .show-item .icon{width:20px;height:20px;color:var(--accent);margin-top:2px}
+  .show-item b{display:block;font-size:15.5px}
+  .show-item span{color:var(--muted);font-size:14.5px}
+  .show-item:nth-child(n+3){border-top:1px solid var(--line)}
+  .show-item:nth-child(even){border-left:1px solid var(--line)}
+  @media(max-width:700px){.show-item:nth-child(even){border-left:none}.show-item:nth-child(n+2){border-top:1px solid var(--line)}}
+  .td-box{padding:20px 16px;text-align:center}
+  .td-kind{color:var(--accent);font-weight:800;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+  .td-text{margin:10px auto 4px;max-width:620px;font-size:clamp(19px,3.4vw,26px);font-weight:700;line-height:1.4;min-height:72px;display:flex;align-items:center;justify-content:center}
+  .td-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+  .td-btns .btn{cursor:pointer;font:inherit;min-width:132px;justify-content:center}
+  .td-count{color:var(--faint);font-size:13.5px;font-weight:600;margin-top:12px}
+
+  /* ---------- v4.0 golden + black royal design ---------- */
+  :root{--bg:#050505;--surface:#0a0a0a;--surface2:#171410;--line:#2a2415;--line-strong:#6b5726;--radius:24px;--radius-in:14px}
+  body{background:radial-gradient(900px 480px at 85% -80px,rgba(212,175,55,.13),transparent 62%),radial-gradient(700px 420px at -120px 320px,rgba(212,175,55,.06),transparent 60%),var(--bg);letter-spacing:-.005em}
+  .wrap{max-width:1120px;padding:0 24px}
+  nav{background:rgba(5,5,5,.82);border-bottom-color:rgba(107,87,38,.55)}
+  .nav-in{min-height:66px}
+  .brand{font-size:18px;letter-spacing:.06em}
+  .brand .icon{width:22px;height:22px}
+  .nav-links a{border-radius:999px;padding:10px 14px}
+  .hero{padding-top:72px;padding-bottom:16px}
+  .hero-grid{grid-template-columns:1.45fr .9fr;gap:44px;align-items:center}
+  .hero-logo{width:88px;height:88px;border-radius:24px;border:1px solid var(--line-strong);display:block;margin-bottom:24px;box-shadow:0 20px 48px rgba(0,0,0,.45)}
+  h1{font-size:clamp(48px,9vw,78px);letter-spacing:-.035em;line-height:.98}
+  .tagline{margin-top:14px;color:var(--accent);font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+  .bio{margin-top:14px;font-size:17.5px;line-height:1.65;color:#e8e0cc}
+  .cta{gap:12px;margin-top:28px}
+  .btn{min-height:52px;padding:13px 22px;border-radius:14px;transition:background-color 200ms ease-out,border-color 200ms ease-out,color 200ms ease-out,transform 200ms ease-out}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{box-shadow:0 10px 28px rgba(212,175,55,.22)}
+  .surface{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 42%),var(--surface);border-color:rgba(107,87,38,.72);padding:10px;box-shadow:0 24px 56px rgba(0,0,0,.38)}
+  .stat-row{padding:16px 18px}
+  .stat-row .val{font-size:24px;color:#fff}
+  .stat-row .val small{color:var(--accent);letter-spacing:.03em}
+  section{padding-top:72px;scroll-margin-top:84px}
+  h2{font-size:clamp(28px,4.6vw,38px);display:flex;align-items:center;gap:14px}
+  h2::before{content:"";width:28px;height:3px;border-radius:999px;background:var(--accent);flex:none}
+  .sec-sub{margin:8px 0 24px 42px;font-size:16.5px;line-height:1.6}
+  .live-row{padding:18px;gap:12px}
+  .show-item,.feat{padding:20px}
+  .show-item b,.feat h3{font-size:16.5px}
+  .show-item span,.feat p{line-height:1.55}
+  .show-item .icon,.feat-head .icon{width:20px;height:20px}
+  .td-box{padding:36px 24px 30px}
+  .td-text{font-size:clamp(22px,3.8vw,30px);min-height:88px}
+  .td-btns .btn{min-width:140px}
+  .dash-form{padding:20px;gap:14px}
+  .dash-form input,.field input,.field select,.field textarea,.search input{background:#0f0d09;border-radius:14px}
+  .dash-form input:focus,.field input:focus,.field select:focus,.field textarea:focus,.search input:focus{box-shadow:0 0 0 3px rgba(212,175,55,.16)}
+  .toggle-row{padding:15px 18px}
+  .toggle{min-width:84px}
+  .edit-sec{padding:24px 18px}
+  .cmd-tools{padding:20px}
+  .group{padding:10px 20px 20px}
+  .step{padding:22px}
+  .step .no{color:var(--accent)}
+  .banner{padding:48px 40px;background:radial-gradient(560px 260px at 90% 0,rgba(212,175,55,.14),transparent 62%),var(--surface)}
+  footer{background:#030303}
+  .app-version{background:rgba(5,5,5,.72);padding:4px 8px;border-radius:999px;backdrop-filter:blur(8px)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:28px}.hero{padding-top:44px}}
+  @media(max-width:700px){.wrap{padding:0 16px}section{padding-top:52px}.sec-sub{margin-left:0}.hero-logo{width:72px;height:72px;border-radius:20px;margin-bottom:18px}.bio{font-size:16.5px}.cta .btn{flex:1 1 150px;justify-content:center}.banner{padding:32px 22px}.td-box{padding:28px 16px 24px}.td-btns .btn{min-width:0;flex:1 1 120px}}
+
+  /* ---------- v4.0 golden + black ---------- */
+  :root{--bg:#050505;--surface:#0a0a0a;--surface2:#171410;--accent:#d4af37;--accent-hover:#f5c542;--on-accent:#1a1405;--text:#faf7ef;--muted:#c9c2b4;--faint:#9a927f;--line:#2a2415;--line-strong:#6b5726}
+  body{background:radial-gradient(900px 480px at 85% -80px,rgba(212,175,55,.16),transparent 62%),radial-gradient(700px 420px at -120px 320px,rgba(212,175,55,.07),transparent 60%),#050505}
+  nav{background:rgba(5,5,5,.88);border-bottom:1px solid rgba(212,175,55,.38)}
+  .brand{color:#faf7ef}.brand .icon{color:#f5c542}
+  .nav-links a.nav-join{background:linear-gradient(180deg,#f5c542,#d4af37);color:#1a1405}
+  .nav-links a.nav-join:hover{background:linear-gradient(180deg,#ffe9a8,#f5c542);color:#1a1405}
+  .hero-logo{border:2px solid #d4af37;box-shadow:0 0 0 4px rgba(212,175,55,.14),0 20px 48px rgba(0,0,0,.6)}
+  h1{color:#f5c542;background:linear-gradient(180deg,#fff3c4,#f5c542 48%,#b8860b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .tagline{color:#f5c542}
+  .btn-primary,.banner .btn-primary{background:linear-gradient(180deg,#f5c542,#d4af37);color:#1a1405;border-color:#f5c542;box-shadow:0 10px 28px rgba(212,175,55,.26)}
+  .btn-primary:hover,.banner .btn-primary:hover{background:linear-gradient(180deg,#ffe9a8,#f5c542);color:#1a1405}
+  .btn-secondary,.banner .btn-secondary{background:#171410;color:#faf7ef;border-color:#6b5726}
+  .btn-secondary:hover,.banner .btn-secondary:hover{border-color:#d4af37;color:#f5c542}
+  .surface{background:linear-gradient(180deg,rgba(212,175,55,.045),transparent 42%),#0a0a0a;border-color:rgba(212,175,55,.34)}
+  h2::before{background:linear-gradient(90deg,#f5c542,#b8860b)}
+  .stat-row .val{color:#fff}.stat-row .val small{color:#f5c542}
+  .show-item .icon,.feat-head .icon,.group-head .icon,.td-kind,.step .no{color:#f5c542}
+  .dash-form input:focus,.field input:focus,.field select:focus,.field textarea:focus,.search input:focus{border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+  .toggle{background:#171410;border-color:#6b5726;color:#c9c2b4}
+  .toggle[aria-pressed="true"]{background:var(--on);border-color:var(--on);color:#fff}
+  .banner{background:radial-gradient(560px 260px at 90% 0,rgba(212,175,55,.16),transparent 62%),#0a0a0a;border-color:rgba(212,175,55,.42)}
+  footer{background:#030303;border-top-color:rgba(212,175,55,.3)}
+  .app-version{background:rgba(5,5,5,.78);color:#c9c2b4;border:1px solid rgba(212,175,55,.35)}
+  :focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+  /* ---------- v4.0 golden + black royal edition ---------- */
+  :root{--bg:#050505;--surface:#0a0a0a;--surface2:#14110b;--accent:#d4af37;--accent-hover:#f5c542;--line:#2a2415;--line-strong:#7a6428;--radius:28px;--radius-in:16px}
+  body{background:radial-gradient(1000px 560px at 50% -180px,rgba(212,175,55,.22),transparent 64%),radial-gradient(760px 460px at 50% 38%,rgba(212,175,55,.05),transparent 62%),#050505}
+  nav{background:rgba(5,5,5,.9);border-bottom:1px solid rgba(212,175,55,.45)}
+  .brand{font-family:Georgia,"Times New Roman",serif;letter-spacing:.22em;font-size:17px}
+  .nav-links a{border-radius:999px;letter-spacing:.02em}
+  .hero{padding-top:84px;padding-bottom:8px;text-align:center}
+  .hero-grid{grid-template-columns:1fr;gap:36px;justify-items:center}
+  .hero-logo{width:132px;height:132px;border-radius:50%;margin:0 auto 30px;border:2px solid #d4af37;box-shadow:0 0 0 6px #050505,0 0 0 8px rgba(212,175,55,.65),0 0 0 14px rgba(212,175,55,.12),0 30px 70px rgba(0,0,0,.7)}
+  h1{font-family:Georgia,"Playfair Display","Times New Roman",serif;font-size:clamp(56px,11vw,96px);font-weight:700;letter-spacing:.14em;line-height:1;text-indent:.14em;background:linear-gradient(180deg,#fff6cf 0%,#f5c542 42%,#d4af37 62%,#8a6508 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .tagline{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:16px;color:#f5c542;letter-spacing:.24em;font-size:13px}
+  .tagline::before,.tagline::after{content:"";height:1px;width:min(110px,18vw);background:linear-gradient(90deg,transparent,#d4af37)}
+  .tagline::after{background:linear-gradient(90deg,#d4af37,transparent)}
+  .bio{margin:20px auto 0;max-width:680px;font-size:17.5px;line-height:1.75;color:#e9e1cb}
+  .cta{justify-content:center;margin-top:34px}
+  .btn{min-height:56px;padding:14px 28px;border-radius:999px;letter-spacing:.03em}
+  .btn-primary{background:linear-gradient(180deg,#ffe9a8,#f5c542 48%,#c9971c);color:#1a1405;border:1px solid #ffe9a8;box-shadow:0 14px 36px rgba(212,175,55,.32),inset 0 1px 0 rgba(255,255,255,.55)}
+  .btn-primary:hover{background:linear-gradient(180deg,#fff3c4,#f5c542);color:#1a1405}
+  .btn-secondary{background:rgba(20,17,11,.88);border:1px solid rgba(212,175,55,.55);color:#faf7ef}
+  .btn-secondary:hover{border-color:#f5c542;color:#f5c542}
+  .hero .surface{width:100%;max-width:920px;display:grid;grid-template-columns:repeat(4,1fr);padding:8px}
+  .hero .stat-row{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:20px 12px}
+  .hero .stat-row + .stat-row{border-top:none;border-left:1px solid var(--line)}
+  .hero .stat-row .val{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:27px;color:#f5c542}
+  .hero .stat-row .lbl{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#c9c2b4}
+  section{padding-top:84px}
+  h2{justify-content:center;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,5vw,42px);letter-spacing:.05em;color:#faf7ef}
+  h2::before{width:min(90px,16vw);height:1px;background:linear-gradient(90deg,transparent,#d4af37)}
+  h2::after{content:"";width:min(90px,16vw);height:1px;background:linear-gradient(90deg,#d4af37,transparent);flex:none}
+  .sec-sub{margin:12px auto 28px;text-align:center}
+  .surface{background:linear-gradient(180deg,rgba(212,175,55,.055),transparent 46%),#0a0a0a;border:1px solid rgba(212,175,55,.38);box-shadow:0 28px 64px rgba(0,0,0,.48)}
+  .show-item,.feat,.step{padding:24px}
+  .td-box{padding:44px 28px 36px}
+  .td-kind{letter-spacing:.28em}
+  .td-text{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+  .toggle[aria-pressed="true"]{background:var(--on);border-color:var(--on);color:#fff}
+  .banner{text-align:center;padding:56px 40px;border-color:rgba(212,175,55,.5)}
+  .banner p{margin-inline:auto}
+  .banner .cta{justify-content:center}
+  .app-version{border:1px solid rgba(212,175,55,.45);color:#e9e1cb;background:rgba(5,5,5,.82);padding:5px 10px}
+  @media(max-width:820px){.hero{padding-top:52px}.hero .surface{grid-template-columns:repeat(2,1fr)}.hero .stat-row:nth-child(3){border-left:none}.hero .stat-row:nth-child(n+3){border-top:1px solid var(--line)}}
+  @media(max-width:700px){.hero-logo{width:104px;height:104px;margin-bottom:24px}h1{font-size:clamp(40px,12.5vw,58px);letter-spacing:.09em;text-indent:.09em}.tagline{letter-spacing:.16em;font-size:11.5px;flex-wrap:wrap}.bio{font-size:16px}.cta .btn{flex:1 1 140px}section{padding-top:60px}.banner{padding:38px 22px}.td-box{padding:32px 16px 26px}}
+</style>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#050505" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="TARPONIX" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+</head>
+<body>
+<div id="expireLockBar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#7f1d1d;color:#fff;text-align:center;font-weight:800;font-size:20px;padding:14px;letter-spacing:1px">🔒 LOCK — EXPIRED<span id="expireLockSub" style="display:block;font-size:14px;font-weight:600"></span></div>
+
+<noscript><div style="padding:24px;font-family:system-ui,sans-serif;color:#faf7ef;background:#050505">TARPONIX app chalate JavaScript on korte hobe. Browser settings theke JavaScript allow kore page reload dao.</div></noscript>
+
+<!-- Lucide line icons (1.75px stroke) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><path d="M8 4h8"/><path d="M9 14h.01M15 14h.01"/><path d="M2 14h2M20 14h2"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.68 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></symbol>
+    <symbol id="i-dices" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.3 20a6 6 0 0 1 11.4 0"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.3 14.3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.8-3.8z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8H7.5a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8zM12 8h4.5a2.5 2.5 0 0 0 0-5C13 3 12 8 12 8z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M6 4h12v6a6 6 0 0 1-12 0z"/><path d="M12 16v4M8 21h8M12 20v1"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4M7 10h2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5M15 8l3 3M18 5l2 2"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bot"/></svg>
+      TARPONIX
+    </a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#game">Truth/Dare</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#features">Features</a>
+      <a href="#commands">Commands</a>
+      <a class="nav-join" href="https://discord.gg/55SP4KngY" target="_blank" rel="noopener">Join server</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="hero-grid">
+    <div>
+      <img class="hero-logo" src="icons/icon-512.png" alt="TARPONIX logo" />
+      <h1>TARPONIX</h1>
+      <p class="tagline">AI Chat · Moderation · Games · 24/7 Online</p>
+      <p class="bio">I am TARPONIX — an all-in-one Discord bot made by HFX. I chat with AI, verify members with Gmail codes, guard the server with antinuke protection, and keep the fun alive with 1000 Bangla Truth or Dare prompts. I am online 24/7 — even when you sleep, I stay awake.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://discord.gg/55SP4KngY" target="_blank" rel="noopener">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-users"/></svg>
+          Join Server
+        </a>
+        <a class="btn btn-secondary" data-web-only href="./">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-plus"/></svg>
+          Install App
+        </a>
+        <a class="btn btn-secondary" data-app-only href="https://discord.com/oauth2/authorize?client_id=1586386507634053223&amp;permissions=1101088025846&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-plus"/></svg>
+          Add Bot
+        </a>
+        <a class="btn btn-secondary" href="#dashboard">Dashboard</a>
+        <a class="btn btn-secondary" href="https://www.youtube.com/@hfx0.7" target="_blank" rel="noopener">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-play"/></svg>
+          YouTube
+        </a>
+      </div>
+    </div>
+    <div class="surface" aria-label="TARPONIX at a glance">
+      <div class="stat-row"><span class="lbl">Status</span><span class="val">Online<small>24/7, always awake</small></span></div>
+      <div class="stat-row"><span class="lbl">Bangla Truth / Dare</span><span class="val">1000<small>prompts</small></span></div>
+      <div class="stat-row"><span class="lbl">Commands</span><span class="val" id="stat-cmds">74</span></div>
+      <div class="stat-row"><span class="lbl">Power systems</span><span class="val">10</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="home">
+    <h2>HFX TARPONIX Home</h2>
+    <p class="sec-sub">Server, video ar fun — sob ek jaygay. Join koro, khelo, ar bot diye server sajao.</p>
+    <div class="surface">
+      <div class="live-row">
+        <a class="btn btn-primary" href="https://discord.gg/55SP4KngY" target="_blank" rel="noopener"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-users"/></svg>Join Server</a>
+        <a class="btn btn-secondary" href="https://www.youtube.com/@hfx0.7" target="_blank" rel="noopener"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-play"/></svg>YouTube</a>
+        <a class="btn btn-secondary" href="https://www.tiktok.com/@hfx878" target="_blank" rel="noopener"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-music"/></svg>TikTok</a>
+      </div>
+      <div class="showcase" aria-label="TARPONIX features showcase">
+        <div class="show-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-shield"/></svg><div><b>Antinuke + AutoMod</b><span>Sob free. Channel delete, raid, invite link — bot nijei guard dibe.</span></div></div>
+        <div class="show-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-mail"/></svg><div><b>Gmail Verification</b><span>Sob free. Private code verify, unverified member server dekhbe na.</span></div></div>
+        <div class="show-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-trophy"/></svg><div><b>Level / XP</b><span>Sob free. Chat korlei XP, rank ar leaderboard.</span></div></div>
+        <div class="show-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-gift"/></svg><div><b>Giveaway + Starboard</b><span>Join button giveaway, star dile best message pin-board e.</span></div></div>
+        <div class="show-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-coins"/></svg><div><b>Economy</b><span>Daily coins, shop, pay — member der fun economy.</span></div></div>
+        <div class="show-item"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-key"/></svg><div><b>Dashboard Owner Code</b><span>Shudhu server owner DM e code pabe, app theke sob edit.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section id="game">
+    <h2>Truth or Dare</h2>
+    <p class="sec-sub">Bondhuder sathe khelo — Truth, Dare ba Random tap koro. Server e aro 1000 Bangla prompt ache <code>!truth</code> <code>!dare</code> diye.</p>
+    <div class="surface">
+      <div class="td-box">
+        <div class="td-kind" id="td-kind">Ready?</div>
+        <p class="td-text" id="td-text" aria-live="polite">Ekta button tap koro, moja shuru hobe.</p>
+        <div class="td-btns">
+          <button class="btn btn-primary" type="button" id="td-truth"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-message"/></svg>Truth</button>
+          <button class="btn btn-secondary" type="button" id="td-dare"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-sparkles"/></svg>Dare</button>
+          <button class="btn btn-secondary" type="button" id="td-random"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-dices"/></svg>Random</button>
+          <button class="btn btn-secondary" type="button" id="td-next">Next</button>
+        </div>
+        <div class="td-count" id="td-count"></div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section id="dashboard">
+    <h2>Dashboard</h2>
+    <p class="sec-sub">Shudhu server owner, installed app theke: bot add korar por tomar server e <code>!dashboard</code> dao (admin/mod code pabe na). Bot DM e Server ID + 8-digit code dibe, code <b>1 hour</b> valid thakbe. Oita ekhane boshailei tomar server er dashboard khulbe.</p>
+    <p class="sec-sub">💎 <b>Premium kinecho?</b> Tomar alada <a href="premium.html"><b>Premium Panel</b></a> ache — Server ID + dashboard code diye shudhu nijer server control koro.</p>
+    <div class="surface">
+      <div data-web-only>
+        <p class="sec-sub">Dashboard shudhu <b>installed TARPONIX app</b> theke khulbe. Age app install koro, tarpor app er Dashboard section e server owner er code boshao.</p>
+        <a class="btn btn-primary" href="./">Install App</a>
+      </div>
+      <form class="dash-form" id="dash-form" data-app-only>
+        <div><label for="dash-guild">Server ID</label><input id="dash-guild" inputmode="numeric" autocomplete="off" placeholder="Server ID boshao" required /></div>
+        <div><label for="dash-code">Dashboard Code</label><input id="dash-code" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="8-digit code" required /></div>
+        <button class="btn btn-primary dash-open" type="submit">Open Dashboard</button>
+      </form>
+      <div class="dash-msg" id="dash-msg" aria-live="polite">Command System default OFF thake. Dashboard theke ON korle sob chalu hobe. Sob feature, channel ar text ekhan theke edit kora jabe.</div>
+      <div class="dash-panel" id="dash-panel" data-app-only hidden>
+        <div class="dash-server"><b id="dash-server-name">Server</b><span id="dash-server-meta"></span><button class="dash-lock" id="dash-lock" type="button">Lock Dashboard</button></div>
+        <div id="dash-toggles"></div><div id="dash-edit"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Power systems</h2>
+    <p class="sec-sub">One bot for the whole server — AI, protection, verification and games, all awake around the clock.</p>
+    <div class="surface">
+      <div class="features">
+        <article class="feat">
+          <div class="feat-head"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-shield"/></svg><h3>Moderation &amp; Antinuke</h3></div>
+          <p>Ban, kick, mute, purge and antinuke protection guard the server from raids and rogue admins. AutoMod ar Level/XP shoho sob feature free.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-head"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-mail"/></svg><h3>Gmail-code Verification</h3></div>
+          <p>New members verify with a 6-digit code sent to their Gmail. Only verified members unlock the server.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-head"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-headphones"/></svg><h3>Join-to-Create Voice</h3></div>
+          <p>Sob free. Join one hub channel and TARPONIX instantly creates your own personal voice room.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-head"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-dices"/></svg><h3>1000 Bangla Truth or Dare</h3></div>
+          <p>One thousand Bangla prompts for endless fun with friends — <code>!truth</code>, <code>!dare</code> or <code>!tod</code>.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-head"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-moon"/></svg><h3>AFK System</h3></div>
+          <p>Going away? Set <code>!afk</code> and TARPONIX tells everyone who mentions you that you are away.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-head"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-user"/></svg><h3>Avatar / Banner</h3></div>
+          <p>View any member's avatar and profile banner in full size with <code>!av</code> and <code>!banner</code>.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-head"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-crown"/></svg><h3>Command System ON/OFF</h3></div>
+          <p>New server e command system default <b>OFF</b> thake. Server owner/admin <code>!commandsystem on</code> dile, ba server owner dashboard theke toggle ON korle, command chalu hobe.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-head"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ban"/></svg><h3>Automod Word Ban</h3></div>
+          <p>Ban bad words automatically. TARPONIX deletes them on sight and keeps chat clean.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-head"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-crown"/></svg><h3>Level, Giveaway &amp; Starboard</h3></div>
+          <p>XP level up, giveaway join button ar starboard — member ra active thakbe.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-head"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-wrench"/></svg><h3>Economy &amp; Custom Commands</h3></div>
+          <p>Daily coins, shop, custom command ar auto announcement — dashboard theke edit.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="commands">
+    <h2>Commands</h2>
+    <p class="sec-sub">Prefix is <code>!</code> — search or filter by category, then tap any command to copy it.</p>
+    <div class="surface">
+      <div class="cmd-tools">
+        <div class="search">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="cmd-search" type="search" placeholder="Search commands… try “ban”, “truth”, “daily”" aria-label="Search commands" autocomplete="off" />
+        </div>
+        <div class="chips" id="cmd-chips" role="group" aria-label="Filter commands by category"></div>
+        <div class="cmd-count" id="cmd-count" aria-live="polite"></div>
+      </div>
+      <div id="cmd-groups"></div>
+      <div class="empty" id="cmd-empty">
+        <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search"/></svg>
+        No command matches that search.<br />Try a shorter word, or tap “All”.
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <h2>Start in 3 steps</h2>
+    <p class="sec-sub">From zero to full power in under a minute.</p>
+    <div class="surface">
+      <div class="steps">
+        <div class="step">
+          <div class="no">STEP 1</div>
+          <h3>Install App, Add TARPONIX</h3>
+          <p data-app-only>Tap <a href="https://discord.com/oauth2/authorize?client_id=1586386507634053223&amp;permissions=1101088025846&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">Add Bot</a> and pick your server. TARPONIX joins ready to work.</p>
+          <p data-web-only>Age <a href="./">TARPONIX app install</a> koro. Bot add ar dashboard shudhu installed app thekei hobe — install chara bot chalano jabe na.</p>
+        </div>
+        <div class="step">
+          <div class="no">STEP 2</div>
+          <h3>Command System ON + Dashboard</h3>
+          <p>Notun server e system OFF thake. Owner/admin <code>!commandsystem on</code> dao, owner <code>!dashboard</code> diye DM code niye dashboard khulo.</p>
+        </div>
+        <div class="step">
+          <div class="no">STEP 3</div>
+          <h3>Set up &amp; play</h3>
+          <p><code>!verify setup</code>, <code>!j2c setup</code>, <code>!setup</code> guide, tarpor <code>!ai start</code> diye AI chalu koro.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="banner">
+      <h2>Ready to join the TARPONIX side?</h2>
+      <p>AI chat, games and a guarded community — online 24/7, even when you sleep.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://discord.gg/55SP4KngY" target="_blank" rel="noopener">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-users"/></svg>
+          Join Server
+        </a>
+        <a class="btn btn-secondary" data-app-only href="https://discord.com/oauth2/authorize?client_id=1586386507634053223&amp;permissions=1101088025846&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-plus"/></svg>
+          Add Bot
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-line">
+      <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bot"/></svg>
+      TARPONIX <span>· Owner: HFX · 24/7 Online · App <span id="foot-version">v4.5</span></span>
+    </div>
+    <div class="foot-links">
+      <a href="https://discord.gg/55SP4KngY" target="_blank" rel="noopener">
+        <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-users"/></svg>
+        Join Server — discord.gg/55SP4KngY
+      </a>
+      <a data-app-only href="https://discord.com/oauth2/authorize?client_id=1586386507634053223&amp;permissions=1101088025846&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">
+        <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-plus"/></svg>
+        Add Bot
+      </a>
+      <a href="https://www.youtube.com/@hfx0.7" target="_blank" rel="noopener">
+        <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-play"/></svg>
+        YouTube
+      </a>
+    </div>
+    <small>Made by HFX — even when you sleep, TARPONIX stays awake.</small>
+  </div>
+</footer>
+
+<div class="app-version" aria-label="App version">TARPONIX v4.5</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-text"></span><button class="toast-close" id="toast-close" type="button" aria-label="Notification bondho koro">&times;</button></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var ICON_ATTRS = 'class="icon" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  function icon(name){ return '<svg ' + ICON_ATTRS + '><use href="#i-' + name + '"/></svg>'; }
+
+  /* Command data */
+  var CATEGORIES = [
+    { id:"ai",    label:"AI",         icon:"message", cmds:[
+      ["!ai","Ask TARPONIX AI anything"],
+      ["?ai","Quick AI question, no prefix needed"],
+      ["!ai start","Start AI chat in this channel (admin)"],
+      ["!ai stop","Stop AI chat in this channel (admin)"],
+      ["!aichat set","AI chat channel set koro (admin)"],
+      ["!aichat off","AI chat bondho koro (admin)"],
+      ["!ailanguage Spanish","AI language set koro, jekono desher language (admin)"],
+      ["!ailanguage auto","AI user er language ei reply dibe (admin)"]
+    ]},
+    { id:"mod",   label:"Moderation", icon:"shield", cmds:[
+      ["!ban","Ban a member from the server"],
+      ["!unban","Unban a member"],
+      ["!kick","Kick a member"],
+      ["!mute","Mute / timeout a member"],
+      ["!unmute","Remove a mute"],
+      ["!purge","Bulk-delete messages"],
+      ["!wordban","Manage automod banned words"],
+      ["!antinuke","Antinuke & raid protection settings"],
+      ["!unwarn","Member er warning remove koro (admin)"],
+      ["!warnings","Member er warning history dekho"],
+      ["!quarantine","Member ke quarantine koro (admin)"],
+      ["!unquarantine","Member er quarantine remove koro (admin)"],
+      ["!case","Member er case / report history dekho (admin)"]
+    ]},
+    { id:"fun",   label:"Fun",        icon:"dices", cmds:[
+      ["!truth","Random Bangla truth prompt"],
+      ["!dare","Random Bangla dare prompt"],
+      ["!tod","Truth or Dare — random pick"]
+    ]},
+    { id:"util",  label:"Utility",    icon:"wrench", cmds:[
+      ["!afk","Set your AFK status"],
+      ["!av","View a member's avatar"],
+      ["!banner","View a member's profile banner"],
+      ["!ping","Check TARPONIX response speed"],
+      ["!help","Show the full help menu"],
+      ["!j2c setup","Set up Join-to-Create voice"],
+      ["!verify setup","Set up verification (Email ba Server Code)"],
+      ["!verify method server_code","Verification method switch (owner/admin): server_code / email"],
+      ["!rank","Tomar Level / XP dekho"],
+      ["!leaderboard","Level leaderboard dekho"],
+      ["!daily","Protidin free coins nao"],
+      ["!balance","Coins balance dekho"],
+      ["!shop","Economy shop dekho"],
+      ["!giveaway start","Giveaway shuru koro (moderator)"],
+      ["!ticket setup","Ticket panel boshao (admin)"],
+      ["!warn","Member ke warning dao (admin)"],
+      ["!report","Member ke report koro"],
+      ["!work","Kaj kore coins kamao"],
+      ["!buy","Shop theke item kino"],
+      ["!inventory","Tomar inventory dekho"],
+      ["!pay","Onno member ke coins dao"],
+      ["!deposit","Coins bank e rakho"],
+      ["!withdraw","Bank theke coins tolo"],
+      ["!rich","Sobcheye dhoni member der list"],
+      ["!custom","Custom command setup / list (moderator)"],
+      ["!autoannounce","Auto announcement on/off/test (moderator)"],
+      ["!counting setup","Counting channel setup koro (admin)"],
+      ["!faction","Faction join / create / leave"],
+      ["!tagcheck","Server tag role check koro"],
+      ["!verify remove","Member er verification remove koro (admin)"],
+      ["!authorize","Discord authorize — leave korle restore / dusre server e join"],
+      ["!restore","Authorized member ke wapas ano (owner/admin)"],
+      ["!joinserver","Authorized member ke dusre server e join korao (owner/admin)"],
+      ["!giveaway end","Giveaway ekhoni sesh koro (moderator)"],
+      ["!giveaway reroll","Giveaway winner abar roll koro (moderator)"],
+      ["!ticket close","Ticket bondho koro"],
+      ["!autorole add","Auto role add koro (admin)"],
+      ["!autorole remove","Auto role remove koro (admin)"],
+      ["!reactionrole","Reaction role setup koro (admin)"],
+      ["!temprole","Temporary role dao (admin)"],
+      ["!tagrole","Tag role setup koro (admin)"],
+      ["!autonick","Auto nickname setup koro (admin)"],
+      ["!addcoins","Member ke coins dao (admin)"],
+      ["!removecoins","Member er coins remove koro (admin)"],
+      ["!customlist","Custom command list dekho"]
+    ]},
+    { id:"owner", label:"Server Owner",      icon:"crown", cmds:[
+      ["!np add","Give a user no-prefix access (bot owner)"],
+      ["!np remove","Remove no-prefix access (bot owner)"],
+      ["!np list","List no-prefix users (bot owner)"],
+      ["!np block","Block a user from no-prefix (bot owner)"],
+      ["!np unblock","Unblock a user from no-prefix (bot owner)"],
+      ["!np blocklist","List blocked no-prefix users (bot owner)"],
+      ["!commandsystem on","Command system ON koro (server owner/admin)"],
+      ["!commandsystem off","Command system OFF koro (server owner/admin)"],
+      ["!dashboard","Dashboard code DM e nao (shudhu server owner, 1 hour)"],
+      ["!premium status","Premium plan + expiry date dekho (bot owner)"],
+      ["!premium unlock username 1mo","Buyer ke 1 mash $2 premium dao (bot owner; 6mo $5 / lifetime $20 / 10d o chole)"],
+      ["!premium buyers","Premium buyer list (bot owner only)"],
+      ["!setup","Bot setup guide dekhao"]
+    ]}
+  ];
+
+  var total = 0;
+  CATEGORIES.forEach(function(c){ total += c.cmds.length; });
+  document.getElementById("stat-cmds").textContent = total;
+
+  var activeCat = "all";
+  var query = "";
+
+  var chipsEl  = document.getElementById("cmd-chips");
+  var groupsEl = document.getElementById("cmd-groups");
+  var countEl  = document.getElementById("cmd-count");
+  var emptyEl  = document.getElementById("cmd-empty");
+  var searchEl = document.getElementById("cmd-search");
+  var toastEl  = document.getElementById("toast");
+
+  function esc(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  /* Filter toggle buttons: ON (pressed) = red, OFF = dark */
+  var chipDefs = [{id:"all",label:"All",icon:"list"}].concat(CATEGORIES.map(function(c){
+    return { id:c.id, label:c.label, icon:c.icon };
+  }));
+  chipDefs.forEach(function(def){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.innerHTML = icon(def.icon) + esc(def.label);
+    b.setAttribute("aria-pressed", def.id === activeCat ? "true" : "false");
+    b.addEventListener("click", function(){
+      activeCat = def.id;
+      var all = chipsEl.querySelectorAll(".chip");
+      for (var i=0;i<all.length;i++) all[i].setAttribute("aria-pressed","false");
+      b.setAttribute("aria-pressed","true");
+      render();
+    });
+    chipsEl.appendChild(b);
+  });
+
+  function showToast(msg){
+    // Sticky dashboard warning thakle copy toast ota dhakbe/muchbe na.
+    // Timer shared (window.TPX_TOAST_TIMER): dui script ek-i toast use kore.
+    if(toastEl.classList.contains("sticky")&&toastEl.classList.contains("show"))return;
+    var tt=document.getElementById("toast-text"); if(tt)tt.textContent=msg; else toastEl.textContent=msg;
+    toastEl.classList.remove("sticky");
+    toastEl.classList.add("show");
+    if(window.TPX_TOAST_TIMER)clearTimeout(window.TPX_TOAST_TIMER);
+    window.TPX_TOAST_TIMER=setTimeout(function(){if(!toastEl.classList.contains("sticky"))toastEl.classList.remove("show");},2200);
+  }
+
+  function copyText(text){
+    function done(){ showToast("Copied: " + text); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok=false;
+      try { ok=document.execCommand("copy"); } catch(e){ ok=false; }
+      if(ok) done(); else showToast("Copy hoy nai — manually copy koro: " + text);
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  function render(){
+    var q = query.trim().toLowerCase();
+    var shown = 0;
+    var html = "";
+    CATEGORIES.forEach(function(cat){
+      if (activeCat !== "all" && activeCat !== cat.id) return;
+      var matches = cat.cmds.filter(function(c){
+        if (!q) return true;
+        return c[0].toLowerCase().indexOf(q) !== -1
+            || c[1].toLowerCase().indexOf(q) !== -1
+            || cat.label.toLowerCase().indexOf(q) !== -1;
+      });
+      if (!matches.length) return;
+      shown += matches.length;
+      html += '<div class="group"><div class="group-head">' + icon(cat.icon)
+            + '<h3>'+esc(cat.label)+'</h3><span class="n">'+matches.length+' commands</span></div><div class="cmds">';
+      matches.forEach(function(c){
+        html += '<button type="button" class="cmd" data-copy="'+esc(c[0])+'" aria-label="Copy command '+esc(c[0])+'">'
+              + '<span class="name">'+esc(c[0])+'</span><span class="desc">'+esc(c[1])+'</span>'
+              + icon("copy") + '</button>';
+      });
+      html += "</div></div>";
+    });
+    groupsEl.innerHTML = html;
+    emptyEl.style.display = shown ? "none" : "block";
+    countEl.innerHTML = "Showing <b>"+shown+"</b> of <b>"+total+"</b> commands — tap one to copy it.";
+
+    var btns = groupsEl.querySelectorAll(".cmd");
+    for (var i=0;i<btns.length;i++){
+      btns[i].addEventListener("click", function(){
+        copyText(this.getAttribute("data-copy"));
+      });
+    }
+  }
+
+  searchEl.addEventListener("input", function(){
+    query = searchEl.value;
+    render();
+  });
+
+  render();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var API_DEFAULT="https://geography-lyricism-substance.ngrok-free.dev";
+  var API=API_DEFAULT;
+  // API url version.json theke neya jay, kintu shudhu exact pin kora
+  // host holei: geography-lyricism-substance.ngrok-free.dev. Onno
+  // ngrok/host hole fallback thakbe, jate version.json bodle geleo
+  // dashboard code onno server e na jay.
+  function allowedApi(u){
+    try{var x=new URL(u);return x.protocol==="https:"&&x.hostname==="geography-lyricism-substance.ngrok-free.dev";}catch(e){return false;}
+  }
+  // Hosted http(s) page e relative version.json (je site e ache sekhan
+  // thekei); embedded shell (file:// / Capacitor) e absolute Netlify.
+  function hostedHttp(){
+    try{return (location.protocol==="http:"||location.protocol==="https:")&&!window.Capacitor&&location.protocol!=="capacitor:";}catch(e){return false;}
+  }
+  var VERSION_JSON_URL=hostedHttp()?"version.json":"https://tarponix-bot.netlify.app/version.json";
+  // Login ei promise er jonno wait korbe, jate purano API te code na jay.
+  var apiCtl=("AbortController" in window)?new AbortController():null;
+  if(apiCtl)setTimeout(function(){apiCtl.abort();},8000);
+  var apiReady=fetch(VERSION_JSON_URL+"?t="+Date.now(),{cache:"no-store",signal:apiCtl?apiCtl.signal:undefined})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(d){
+      if(d&&typeof d.api==="string"&&allowedApi(d.api))API=d.api.replace(/\/+$/,"");
+      // Version label server version diye bodlano hobe na: niche label
+      // sobsomoy cholti APP_VERSION-i dekhabe (update script set kore).
+    }).catch(function(){});
+  var form=document.getElementById("dash-form"),msg=document.getElementById("dash-msg"),panel=document.getElementById("dash-panel"),toggles=document.getElementById("dash-toggles"),editBox=document.getElementById("dash-edit");
+  var DATA=null, S=null, BASE=null, SESSION=null, sessionGen=0;
+  // Save sobsomoy login er somoy capture kora creds diye hobe; form er
+  // input pore bodle geleo onno server/code e save jabe na.
+  function creds(){
+    if(SESSION)return{guild_id:SESSION.guild_id,code:SESSION.code};
+    return{guild_id:document.getElementById("dash-guild").value.replace(/\D/g,""),code:document.getElementById("dash-code").value.replace(/\D/g,"")};
+  }
+  function post(path,body,opts){
+    opts=opts||{};
+    var ctl=("AbortController" in window)?new AbortController():null;
+    var timer=ctl?setTimeout(function(){ctl.abort();},opts.timeout||20000):null;
+    function done(){if(timer){clearTimeout(timer);timer=null;}}
+    // keepalive chhoto autosave partial e shuru thekei; boro manual save e na.
+    return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json","ngrok-skip-browser-warning":"true"},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined,keepalive:!!opts.keepalive})
+      .then(function(r){return r.text().then(function(t){done();var d=null;try{d=JSON.parse(t);}catch(e){}
+        if(!r.ok||!d||!d.ok){var err=new Error((d&&d.error)||"Dashboard server e connect hoy nai. Bot online ache kina dekhe abar try koro.");err.status=r.status;throw err;}
+        return d;},function(e){done();e.network=true;throw e;});})
+      .catch(function(e){done();
+        if(e&&e.name==="AbortError"){var te=new Error("Dashboard server response ditese na. Bot online ache kina dekhe abar try koro.");te.network=true;throw te;}
+        if(e&&!e.status)e.network=true;
+        throw e;});
+  }
+  var toastEl=document.getElementById("toast");
+  function showDashToast(text,sticky){
+    if(!toastEl)return;
+    var tt=document.getElementById("toast-text");if(tt)tt.textContent=text;else toastEl.textContent=text;
+    toastEl.classList.add("show");
+    toastEl.classList.toggle("sticky",!!sticky);
+    if(window.TPX_TOAST_TIMER)clearTimeout(window.TPX_TOAST_TIMER);
+    window.TPX_TOAST_TIMER=null;
+    if(!sticky)window.TPX_TOAST_TIMER=setTimeout(function(){if(!toastEl.classList.contains("sticky"))toastEl.classList.remove("show");},2600);
+  }
+  var toastClose=document.getElementById("toast-close");
+  if(toastClose)toastClose.addEventListener("click",function(ev){ev.stopPropagation();toastEl.classList.remove("show");toastEl.classList.remove("sticky");if(window.TPX_TOAST_TIMER)clearTimeout(window.TPX_TOAST_TIMER);window.TPX_TOAST_TIMER=null;});
+  function clone(v){return v==null?v:JSON.parse(JSON.stringify(v));}
+  function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+  // Save gula serial e cholbe jate ekta arektar upor overwrite na kore.
+  // Page bondho howar somoy (pagehide) baki gula keepalive fetch diye
+  // ekshathe pathiye deya hoy, jate sesh change ta hariye na jay.
+  // Prottek job queue korar somoy-i creds + session generation capture
+  // kore. Lock/relogin hole generation bodle jay: purano job cholbe na,
+  // purano response BASE/UI overwrite korte parbe na (cross-server safe).
+  var saveQueue=[],saveRunning=false,pendingResync=null;
+  function pumpSaves(){
+    if(saveRunning)return;
+    var job=saveQueue.shift();
+    if(!job){maybeResync();return;}
+    if(job.gen!==sessionGen){job.resolve();pumpSaves();return;}
+    saveRunning=true;
+    job.run(false).then(function(){saveRunning=false;job.resolve();pumpSaves();},
+                        function(){saveRunning=false;job.resolve();pumpSaves();});
+  }
+  // Ek-i key er autosave queue te thakle purano ta fele notun tai cholbe
+  // (coalesce): druto toggle/chip bodlale majher save gula lagbe na.
+  // Rollback prothom tar-i thakbe, jate fail hole asol ager obosthay fire.
+  function queueSave(gen,run,key,rollback){
+    return new Promise(function(resolve){
+      if(key){
+        for(var i=0;i<saveQueue.length;i++){
+          var q=saveQueue[i];
+          if(q.gen===gen&&q.key===key){
+            var oldResolve=q.resolve,firstRollback=q.rollback;
+            q.run=function(flush){return run(flush,firstRollback);};
+            q.resolve=function(){oldResolve();resolve();};
+            return;
+          }
+        }
+      }
+      saveQueue.push({gen:gen,run:run,resolve:resolve,key:key||null,rollback:rollback||null});
+      pumpSaves();
+    });
+  }
+  // Unsaved edit tracking: text/number/select bodlale ba custom/shop row
+  // add/remove korle dirty mark hobe; manual save success hole muche jabe.
+  // Picker search box dirty na (ota shudhu khonja).
+  function markDirty(ev){
+    var t=ev.target;
+    if(!t||!t.closest||t.closest(".chan-chip-box"))return;
+    if(ev.type==="click"){if(t.closest(".mini-btn")){var sec=t.closest(".edit-sec");if(sec)sec.setAttribute("data-tpx-dirty","1");}return;}
+    t.setAttribute("data-tpx-dirty","1");
+  }
+  editBox.addEventListener("input",markDirty);
+  editBox.addEventListener("change",markDirty);
+  editBox.addEventListener("click",markDirty);
+  function hasDirtyInputs(){return !!(editBox&&editBox.querySelector("[data-tpx-dirty]"));}
+  function isTyping(){
+    var ae=document.activeElement;
+    return !!(ae&&panel.contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&!(ae.closest&&ae.closest(".chan-chip-box")));
+  }
+  window.TPX_HAS_UNSAVED=function(){return !!(SESSION&&(saveRunning||saveQueue.length||hasDirtyInputs()));};
+  // Known feature key er default: bot payload e key na thakleo toggle
+  // render hobe. command_system default OFF, baki sob default ON
+  // (economy/custom_commands shoho, ai/welcome er motoi).
+  var FEATURE_DEFAULTS={command_system:false,ai:true,welcome:true,levels:true,giveaways:true,starboard:true,welcome_card:true,economy:true,custom_commands:true,auto_announce:true,verification:true,authorized_verify:true,auto_restore:false,verification_method:"email",verification_server_code:"",ticketing:true,reports:true,factions:true,counting:true,honeypot:true,auto_roles:true,reaction_roles:true,persistent_roles:true,j2c:true,xp_voice_enabled:true};
+  // S ar BASE er tulona: derived *_channels key ar default feature
+  // value (bot payload e na thakle default) diff hisebe dhora hobe na.
+  function normForCompare(settings){
+    var c=clone(settings||{});
+    Object.keys(c).forEach(function(k){
+      var v=c[k];
+      if(v&&typeof v==="object"&&!Array.isArray(v)){
+        Object.keys(v).forEach(function(sk){if(/_channels$/.test(sk))delete v[sk];});
+      }
+    });
+    if(c.features){Object.keys(FEATURE_DEFAULTS).forEach(function(x){if(c.features[x]===FEATURE_DEFAULTS[x])delete c.features[x];});}
+    return c;
+  }
+  function genuineUnsaved(exceptKeys){
+    if(!S||!BASE)return false;
+    var a=normForCompare(S),b=normForCompare(BASE);
+    return Object.keys(a).some(function(k){
+      if(exceptKeys&&exceptKeys.indexOf(k)>=0)return false;
+      return !same(a[k],b[k]);
+    });
+  }
+  // Server kichu drop/change korle screen sync lagbe, kintu save queue
+  // cholle ba onno section e unsaved/half-typed edit thakle full render
+  // ekhon hobe na: queue khali + edit save hole tokhon sync hobe.
+  function maybeResync(){
+    if(!pendingResync||saveRunning||saveQueue.length)return;
+    var p=pendingResync;
+    if(p.gen!==sessionGen||!SESSION){pendingResync=null;return;}
+    if(hasDirtyInputs()||isTyping()||genuineUnsaved(p.sentKeys))return;
+    pendingResync=null;
+    if(!renderSafe({server:DATA.server,settings:clone(BASE)}))return;
+    msg.textContent="Server er latest setting diye screen sync hoise — check kore nao.";
+  }
+  setInterval(maybeResync,3000);
+  document.addEventListener("focusout",function(){setTimeout(maybeResync,50);});
+  // Page bondho howar somoy-i shudhu flush (keepalive diye), tao shudhu
+  // current generation er job. visibilitychange e flush na: tab bodlale
+  // serial queue er pashapashi parallel save hoye race hoto.
+  function flushSaves(){
+    var pending=saveQueue.splice(0,saveQueue.length);
+    pending.forEach(function(job){
+      if(job.gen!==sessionGen){job.resolve();return;}
+      try{job.run(true).then(job.resolve,job.resolve);}catch(e){job.resolve();}
+    });
+  }
+  window.addEventListener("pagehide",flushSaves);
+  var expiryTimer=null,expiryWarnTimer=null,expiryAtMs=0;
+  function clearExpiry(){
+    if(expiryTimer){clearTimeout(expiryTimer);expiryTimer=null;}
+    if(expiryWarnTimer){clearTimeout(expiryWarnTimer);expiryWarnTimer=null;}
+    expiryAtMs=0;
+  }
+  // Code expire er somoy bot payload er expires_at (unix second) theke;
+  // na thakle login theke 55 minute. 2 minute age warning toast, expire
+  // hole nijei lock hoye notun code chaibe.
+  function scheduleExpiry(expiresAt){
+    clearExpiry();
+    var exp=Number(expiresAt);
+    expiryAtMs=(isFinite(exp)&&exp>0)?exp*1000:Date.now()+55*60*1000;
+    var now=Date.now();
+    if(expiryAtMs<=now){codeExpired();return;}
+    var warnText="Dashboard code 2 minute e expire hobe — edit save kore nao, tarpor server e !dashboard diye notun code lagbe.";
+    var warnIn=expiryAtMs-2*60*1000-now;
+    if(warnIn>0)expiryWarnTimer=setTimeout(function(){showDashToast(warnText,true);},Math.min(warnIn,2147483647));
+    else showDashToast(warnText,true);
+    expiryTimer=setTimeout(codeExpired,Math.min(expiryAtMs-now,2147483647));
+  }
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden&&SESSION&&expiryAtMs&&Date.now()>=expiryAtMs)codeExpired();
+  });
+  function lockDashboard(message){
+    sessionGen++;                 // purano job/response ekhon stale
+    clearExpiry();pendingResync=null;
+    saveQueue.splice(0,saveQueue.length).forEach(function(j){j.resolve();});
+    SESSION=null;DATA=null;S=null;BASE=null;activeSection=null;
+    document.getElementById("dash-code").value="";
+    toggles.innerHTML="";editBox.innerHTML="";
+    panel.hidden=true;
+    form.hidden=false;
+    Array.prototype.forEach.call(form.querySelectorAll("input,button"),function(x){x.disabled=false;});
+    if(message)msg.textContent=message;
+  }
+  function codeExpired(){
+    lockDashboard("Code expire hoye gese ba kaj kortese na. Server e !dashboard diye notun code nao, tarpor ekhane boshao.");
+    showDashToast("Code expire — server e !dashboard diye notun code nao.",true);
+  }
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function labelize(k){return k.replace(/_/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();});}
+  var FL={command_system:"Command System (OFF = kichui kaj korbe na)",ai:"AI Chat",welcome:"Welcome Message",levels:"Level / XP",giveaways:"Giveaway",starboard:"Starboard",welcome_card:"Welcome Card",economy:"Economy",custom_commands:"Custom Commands",auto_announce:"Auto Announcement",verification:"Verification",authorized_verify:"Authorized Verify (Restore / Join)",auto_restore:"Auto Restore (leave nile auto join, main server default ON)",ticketing:"Ticketing",reports:"Reports",factions:"Factions",counting:"Counting",honeypot:"Honeypot",auto_roles:"Auto Roles",reaction_roles:"Reaction Roles",persistent_roles:"Persistent Roles",j2c:"Join to Create (J2C)",xp_voice_enabled:"Voice XP"};
+  function channels(type){
+    return (DATA.server.channels||[]).filter(function(c){
+      if(!type)return true;
+      if(type==="text")return c.type==="text"||c.type==="news";
+      if(type==="voice")return c.type==="voice";
+      if(type==="textvoice")return c.type==="text"||c.type==="news"||c.type==="voice";
+      return c.type===type;
+    });
+  }
+  function chanLabel(c){
+    var cat=c.category||c.category_name||c.parent_name||(typeof c.parent==="string"?c.parent:"");
+    return ((c.type==="voice"||c.type==="stage_voice"||c.type==="stage")?"[voice] ":"#")+c.name+(cat?" ("+cat+")":"");
+  }
+  // Unsafe role Auto Roles / shop e deya jabe na: bot er role er upore
+  // thakle bot dite parbe na, ar admin/mod permission wala role auto
+  // dile server er khoti hobe. Bot payload e permissions /
+  // bot_top_position na thakle ager motoi shob role dekhabe.
+  function roleUnsafe(r){
+    var top=(DATA&&DATA.server&&DATA.server.bot_top_position!=null)?DATA.server.bot_top_position:(DATA?DATA.bot_top_position:null);
+    if(top!=null&&r.position!=null&&Number(r.position)>=Number(top))return true;
+    if(r.permissions!=null&&r.permissions!==""){
+      try{
+        var p=BigInt(r.permissions);
+        // Kick, Ban, Administrator, Manage Channels/Guild/Messages/
+        // Nicknames/Roles/Webhooks/Emojis, Mention Everyone, Moderate
+        var PRIV=(1n<<1n)|(1n<<2n)|(1n<<3n)|(1n<<4n)|(1n<<5n)|(1n<<13n)|(1n<<17n)|(1n<<27n)|(1n<<28n)|(1n<<29n)|(1n<<30n)|(1n<<40n);
+        if((p&PRIV)!==0n)return true;
+      }catch(e){}
+    }
+    return false;
+  }
+  function safeRoles(){
+    return (DATA.server.roles||[]).filter(function(r){return !r.managed&&String(r.id)!==String(DATA.server.id)&&r.name!=="@everyone"&&!roleUnsafe(r);});
+  }
+  var fieldSeq=0;
+  function field(label,input){
+    var w=el("div","field");var l=el("label",null,label);
+    if(input.className&&String(input.className).indexOf("chan-chip-box")>=0){
+      // Picker: label group ke describe kore, lukano search ke na.
+      l.id="tpx-field-"+(++fieldSeq);
+      input.setAttribute("role","group");input.setAttribute("aria-labelledby",l.id);
+    }else{
+      var ctl=(input.tagName==="INPUT"||input.tagName==="SELECT"||input.tagName==="TEXTAREA")?input:null;
+      if(ctl){if(!ctl.id)ctl.id="tpx-field-"+(++fieldSeq);l.htmlFor=ctl.id;}
+    }
+    w.appendChild(l);w.appendChild(input);return w;
+  }
+  function textInput(val,on,opts){
+    opts=opts||{};
+    var i=el("input");i.value=val==null?"":val;
+    if(opts.maxLength)i.maxLength=opts.maxLength;
+    if(opts.placeholder)i.placeholder=opts.placeholder;
+    if(opts.ariaLabel)i.setAttribute("aria-label",opts.ariaLabel);
+    i.addEventListener("input",function(){
+      if(opts.pattern)i.classList.toggle("invalid",!!i.value&&!opts.pattern.test(i.value.trim()));
+      on(i.value);
+    });
+    return i;
+  }
+  function numInput(val,on,opts){
+    opts=opts||{};
+    var i=el("input");i.type="number";i.required=true;
+    if(opts.min!=null)i.min=opts.min;
+    if(opts.max!=null)i.max=opts.max;
+    i.step=opts.step||1;
+    if(opts.ariaLabel)i.setAttribute("aria-label",opts.ariaLabel);
+    i.value=val==null?"":val;
+    i.addEventListener("input",function(){
+      var v=i.value===""?NaN:Number(i.value);
+      var bad=isNaN(v)||(opts.min!=null&&v<opts.min)||(opts.max!=null&&v>opts.max);
+      i.classList.toggle("invalid",bad);
+      i.setAttribute("aria-invalid",bad?"true":"false");
+      on(isNaN(v)?null:v);
+    });
+    return i;
+  }
+  function area(val,on,opts){
+    opts=opts||{};
+    var i=el("textarea");i.value=val==null?"":val;
+    if(opts.maxLength)i.maxLength=opts.maxLength;
+    i.addEventListener("input",function(){on(i.value);});
+    return i;
+  }
+  var activeSection=null;
+  var ICON_X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  var ICON_PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  // keys = ei picker er setting key gula; autosave e shudhu ei key guloi
+  // jabe (bot API per-key merge kore), tai half-typed text kokhono
+  // autosave e jabe na ba onno edit muche jabe na.
+  function multiSelect(options,vals,on,max,noun,keys,extraLabels){
+    noun=noun||"Channel";
+    var sec=activeSection;
+    // Existing list cap er beshi thakle chupchap kete fela hobe na:
+    // shob dekhabe, notun add cap e atke thakbe.
+    var picked=(vals||[]).map(String).filter(function(v,i,a){return v&&a.indexOf(v)===i;});
+    var labelOf={};options.forEach(function(o){labelOf[String(o.value)]=o.label;});
+    if(extraLabels)Object.keys(extraLabels).forEach(function(k){if(!(k in labelOf))labelOf[k]=extraLabels[k];});
+    var wrap=el("div","chan-chip-box");
+    var chips=el("div","chan-chip-list");wrap.appendChild(chips);
+    var note=el("div","pick-note");note.hidden=true;wrap.appendChild(note);
+    var actions=el("div","pick-actions");
+    var addBtn=el("button","pick-add");addBtn.type="button";addBtn.innerHTML=ICON_PLUS+"<span>"+noun+" Add</span>";
+    addBtn.setAttribute("aria-expanded","false");addBtn.setAttribute("aria-label",noun+" add koro");
+    var clear=el("button","pick-clear","Shob Remove");clear.type="button";
+    actions.appendChild(addBtn);actions.appendChild(clear);wrap.appendChild(actions);
+    var panelEl=el("div","pick-panel");panelEl.hidden=true;panelEl.id="tpx-pick-"+(++fieldSeq);
+    addBtn.setAttribute("aria-controls",panelEl.id);
+    var search=el("input");search.type="search";search.placeholder=noun+" khujo...";search.setAttribute("aria-label",noun+" khujo");
+    var items=el("div","pick-items");
+    panelEl.appendChild(search);panelEl.appendChild(items);wrap.appendChild(panelEl);
+    function commit(text,prev){
+      on(picked.slice());
+      paint();
+      if(sec&&keys&&keys.length){
+        var partial={};partial[sec.key]={};
+        keys.forEach(function(k){partial[sec.key][k]=clone(S[sec.key][k]);});
+        var sent=picked.slice();
+        msg.textContent=text+" Save hoitese...";
+        sec.savePartial(partial,text,function(){
+          // Pore arekta change hoye thakle seta muche fela hobe na.
+          if(same(picked,sent)){picked=prev.slice();on(picked.slice());paint();}
+        });
+      }else{
+        msg.textContent=text+" Save button chap dile save hobe.";
+      }
+    }
+    function paint(){
+      chips.innerHTML="";
+      if(!picked.length)chips.appendChild(el("div","chan-chip-empty","Kono "+noun.toLowerCase()+" add nai"));
+      picked.forEach(function(v){
+        var chip=el("div","chan-chip");
+        chip.appendChild(el("span",null,labelOf[v]||v));
+        var x=el("button","chan-chip-x");x.type="button";x.innerHTML=ICON_X;
+        x.title="Ei "+noun.toLowerCase()+" remove koro";x.setAttribute("aria-label",(labelOf[v]||v)+" remove koro");
+        x.addEventListener("click",function(ev){
+          ev.preventDefault();ev.stopPropagation();
+          var prev=picked.slice();
+          picked=picked.filter(function(p){return p!==v;});
+          commit((labelOf[v]||v)+" remove hoise.",prev);
+          addBtn.focus();
+        });
+        chip.appendChild(x);chips.appendChild(chip);
+      });
+      clear.disabled=!picked.length;
+      addBtn.disabled=!!(max&&picked.length>=max);
+      addBtn.title=addBtn.disabled?("Sorbochcho "+max+"ta "+noun.toLowerCase()+" add kora jabe"):("Plus chap diye "+noun.toLowerCase()+" add koro");
+      if(max&&picked.length>max){
+        note.hidden=false;
+        note.textContent="Ekhon "+picked.length+"ta ache, max "+max+"ta. Remove kore "+max+" ba kom koro — beshi thakle save e prothom "+max+"tai thakbe.";
+      }else note.hidden=true;
+      if(!panelEl.hidden)paintItems();
+    }
+    function paintItems(){
+      var q=(search.value||"").trim().toLowerCase();
+      items.innerHTML="";
+      var shown=0,total=0;
+      for(var idx=0;idx<options.length;idx++){
+        var o=options[idx],v=String(o.value);
+        if(picked.indexOf(v)>=0)continue;
+        if(q&&o.label.toLowerCase().indexOf(q)<0)continue;
+        total++;
+        if(shown>=50)continue; // lazy cap: ekbare max 50ta render
+        shown++;
+        (function(o,v){
+          var b=el("button","pick-item");b.type="button";b.innerHTML=ICON_PLUS;
+          b.appendChild(el("span",null,o.label));
+          b.addEventListener("click",function(ev){
+            ev.preventDefault();ev.stopPropagation();
+            if(picked.indexOf(v)>=0)return;
+            if(max&&picked.length>=max){msg.textContent="Sorbochcho "+max+"ta "+noun.toLowerCase()+" add kora jabe.";return;}
+            var prev=picked.slice();
+            picked.push(v);
+            commit(o.label+" add hoise.",prev);
+            if(max&&picked.length>=max){panelEl.hidden=true;addBtn.setAttribute("aria-expanded","false");addBtn.focus();}
+            else search.focus();
+          });
+          items.appendChild(b);
+        })(o,v);
+      }
+      if(total>shown)items.appendChild(el("div","pick-none","Aro "+(total-shown)+"ta ache — search kore khujo."));
+      if(!total)items.appendChild(el("div","pick-none",max&&picked.length>=max?("Sorbochcho "+max+"ta hoye gese."):("Add korar moto "+noun.toLowerCase()+" nai.")));
+    }
+    addBtn.addEventListener("click",function(ev){
+      ev.preventDefault();ev.stopPropagation();
+      panelEl.hidden=!panelEl.hidden;
+      addBtn.setAttribute("aria-expanded",panelEl.hidden?"false":"true");
+      if(!panelEl.hidden){paintItems();search.focus();}
+    });
+    var searchTimer=null;
+    search.addEventListener("input",function(){
+      if(searchTimer)clearTimeout(searchTimer);
+      searchTimer=setTimeout(paintItems,150);
+    });
+    clear.addEventListener("click",function(ev){
+      ev.preventDefault();ev.stopPropagation();
+      if(!picked.length)return;
+      var prev=picked.slice();
+      picked=[];
+      panelEl.hidden=true;addBtn.setAttribute("aria-expanded","false");
+      commit("Shob "+noun.toLowerCase()+" remove hoise.",prev);
+      addBtn.focus();
+    });
+    paint();
+    return wrap;
+  }
+  function toggleRow(label,desc,get,set,key,locked){
+    var sec=activeSection;
+    var row=el("div","toggle-row");var left=el("div");var h3=el("h3",null,label);
+    left.appendChild(h3);if(desc)left.appendChild(el("p",null,desc));
+    var b=el("button","toggle");b.type="button";b.setAttribute("aria-label",label);
+    function paint(v){b.setAttribute("aria-pressed",v?"true":"false");b.textContent=v?"ON":"OFF";}
+    paint(!!get());
+    b.addEventListener("click",function(){
+      var prev=!!get(),v=!prev;
+      set(v);paint(v);
+      if(sec&&key){
+        var partial={};partial[sec.key]={};partial[sec.key][key]=v;
+        msg.textContent=label+" "+(v?"ON":"OFF")+" save hoitese...";
+        sec.savePartial(partial,label+" "+(v?"ON":"OFF")+".",function(){
+          if(!!get()===v){set(prev);paint(prev);}
+        });
+      }else{
+        msg.textContent=label+" "+(v?"ON":"OFF")+" — Save button chap dile save hobe.";
+      }
+    });
+    row.appendChild(left);row.appendChild(b);return row;
+  }
+  function section(title,hint,saveLabel,sectionKey,payloadFn,validateFn){
+    var secEl=el("div","edit-sec");secEl.appendChild(el("h3",null,title));if(hint)secEl.appendChild(el("p","hint",hint));
+    var body=el("div");secEl.appendChild(body);
+    var row=el("div","save-row");var btn=el("button","btn btn-primary save-btn",saveLabel||"Save");btn.type="button";
+    var state=el("span","save-state");state.setAttribute("aria-live","polite");
+    row.appendChild(btn);row.appendChild(state);secEl.appendChild(row);editBox.appendChild(secEl);
+    var sec={key:sectionKey,title:title};
+    // Server ja rekheche tar sathe pathano settings milche kina.
+    // Custom command server name onujayi sajay, tai order ignore.
+    function matchesSent(sent,settings){
+      if(!sent||!settings)return true;
+      return Object.keys(sent).every(function(k){
+        var a=sent[k],b=settings[k];
+        if(k==="custom_commands"&&Array.isArray(a)&&Array.isArray(b)){
+          var norm=function(list){return list.map(function(x){return{name:x.name,response:x.response};}).sort(function(x,y){return x.name<y.name?-1:1;});};
+          return same(norm(a),norm(b));
+        }
+        if(a&&typeof a==="object"&&!Array.isArray(a))return matchesSent(a,b||{});
+        return same(a,b);
+      });
+    }
+    function clearMsgLater(text){
+      setTimeout(function(){if(msg.textContent===text)msg.textContent="";},5000);
+    }
+    function clearDirty(){
+      secEl.removeAttribute("data-tpx-dirty");
+      Array.prototype.forEach.call(secEl.querySelectorAll("[data-tpx-dirty]"),function(x){x.removeAttribute("data-tpx-dirty");});
+    }
+    function onSaved(nd,note,sent,gen,manual){
+      if(gen!==sessionGen)return;      // stale response: BASE chhobe na
+      if(manual)clearDirty();
+      if(nd&&nd.expires_at)scheduleExpiry(nd.expires_at);
+      if(nd&&nd.settings){
+        var changed=!matchesSent(sent,nd.settings);
+        BASE=clone(nd.settings);
+        state.textContent="";
+        if(changed){
+          // Server kichu bodle/drop koreche: screen server er tai dekhabe.
+          // Kintu save queue cholle ba onno section e unsaved/half-typed
+          // edit thakle ekhon full render na: sync defer hobe, edit
+          // hariye jabe na (maybeResync queue khali hole chalabe).
+          var sentKeys=Object.keys(sent||{});
+          if(saveQueue.length||hasDirtyInputs()||isTyping()||genuineUnsaved(sentKeys)){
+            pendingResync={gen:gen,sentKeys:sentKeys};
+            msg.textContent=title+" save hoise, kintu server kichu change/drop koreche. Unsaved edit ache bole screen sync pore hobe — edit gula save korlei server er tai dekhabe.";
+            showDashToast("Server kichu change/drop koreche — unsaved edit save korlei screen sync hobe.",true);
+            return;
+          }
+          if(!renderSafe({server:DATA.server,settings:nd.settings}))return;
+          msg.textContent=title+" save hoise, kintu server kichu change/drop koreche — screen e ekhon server er tai dekhacche, check kore nao.";
+          showDashToast("Server kichu change/drop koreche — check kore nao.",true);
+          return;
+        }
+      }else state.textContent="";
+      msg.textContent=(note?note+" ":"")+title+" save hoise";
+      clearMsgLater(msg.textContent);
+      showDashToast(title+" save hoise",false);
+    }
+    function onFailed(e,rollback,sent,gen,captured,manual){
+      if(gen!==sessionGen)return Promise.resolve();
+      if(e&&e.status===401){codeExpired();return Promise.resolve();}
+      if(e&&e.network){
+        // Timeout/network: save hoyeche kina jana nai. Blind rollback
+        // korle screen ar server alada hoye jete pare, tai dashboard
+        // abar ene miliye dekho (reconcile).
+        msg.textContent="Connection problem — save hoise kina check kortesi...";
+        return post("/api/owner/dashboard",captured).then(function(d){
+          if(gen!==sessionGen)return;
+          BASE=clone(d.settings||{});
+          if(matchesSent(sent,d.settings)){
+            if(manual)clearDirty();
+            state.textContent="";
+            msg.textContent=title+" save hoise (connection slow chilo, check kore confirm korlam)";
+            clearMsgLater(msg.textContent);
+            showDashToast(title+" save hoise",false);
+          }else{
+            if(rollback)try{rollback();}catch(_){}
+            state.textContent="Save hoy nai — abar try koro.";
+            msg.textContent="Save hoy nai: "+e.message+" Server er ager setting-i ache, abar try koro.";
+            showDashToast("Save hoy nai — abar try koro.",true);
+          }
+        },function(e2){
+          if(gen!==sessionGen)return;
+          if(e2&&e2.status===401){codeExpired();return;}
+          // Check-o holo na: rollback na kore screen jemon ache rakho,
+          // naile server e save hoye thakle screen vul dekhabe.
+          state.textContent="Save confirm hoy nai.";
+          msg.textContent="Save hoise kina confirm korte pari nai. Dashboard lock kore abar khule check koro, tarpor dorkar hole abar save dao.";
+          showDashToast("Save confirm hoy nai — dashboard abar khule check koro.",true);
+        });
+      }
+      if(rollback)try{rollback();}catch(_){}
+      state.textContent="Save hoy nai — abar try koro.";
+      msg.textContent="Save hoy nai: "+e.message;
+      showDashToast("Save hoy nai: "+e.message,true);
+      return Promise.resolve();
+    }
+    function doSave(settings,note,rollback,manual){
+      // Creds + generation + settings queue korar somoy-i capture.
+      var gen=sessionGen,captured=creds(),sent=clone(settings);
+      // Autosave coalesce key: section + bodlano subkey gula.
+      var key=null;
+      if(!manual){
+        key=Object.keys(sent).sort().map(function(k){
+          var v=sent[k];
+          return k+":"+(v&&typeof v==="object"&&!Array.isArray(v)?Object.keys(v).sort().join(","):"");
+        }).join("|");
+      }
+      return queueSave(gen,function(flush,rollbackOverride){
+        var rb=rollbackOverride||rollback;
+        var body2={guild_id:captured.guild_id,code:captured.code,settings:clone(sent)};
+        var size=0;try{size=JSON.stringify(body2).length;}catch(e){}
+        // Chhoto autosave partial shuru thekei keepalive: page bondho
+        // holeo sesh change jabe. Boro manual save keepalive na (browser
+        // er 64KB keepalive limit e fail korto); chhoto manual pagehide
+        // flush e keepalive cholbe.
+        var keep=!manual||(!!flush&&size<50000);
+        return post("/api/owner/settings",body2,{keepalive:keep}).then(
+          function(nd){onSaved(nd,note,sent,gen,manual);},
+          function(e){return onFailed(e,rb,sent,gen,captured,manual);});
+      },key,rollback);
+    }
+    // Autosave: shudhu bodlano key gula jabe, rerender hobe na — tai
+    // onno section er unsaved edit ba half-typed text muchbe na.
+    sec.savePartial=function(partial,note,rollback){return doSave(partial,note,rollback,false);};
+    sec.saveDiff=function(diff){return doSave(diff,"",null,true);};
+    btn.addEventListener("click",function(){
+      if(btn.disabled)return;
+      Array.prototype.forEach.call(secEl.querySelectorAll("input[type=number]"),function(i){i.classList.toggle("invalid",!i.checkValidity());});
+      var invalid=secEl.querySelectorAll("input.invalid,textarea.invalid,select.invalid");
+      if(invalid.length){
+        msg.textContent=title+": lal border er field gula thik koro, tarpor Save dao.";
+        showDashToast(title+": vul field ache, thik kore Save dao.",true);
+        invalid[0].focus();
+        return;
+      }
+      if(validateFn){
+        var err=validateFn(body);
+        if(err){msg.textContent=err;showDashToast(err,true);return;}
+      }
+      var full=payloadFn();
+      // Manual save eo shudhu ei section er bodlano key gula jabe;
+      // panel rerender hobe na, onno edit jemon ache temon thakbe.
+      var diff={};
+      Object.keys(full).forEach(function(k){
+        if(k===sectionKey&&full[k]&&typeof full[k]==="object"&&!Array.isArray(full[k])&&BASE&&BASE[k]){
+          var sub={};
+          Object.keys(full[k]).forEach(function(sk){
+            // Default feature bot payload e na thakle user na bodlale
+            // pathano hobe na (purano bot drop kore warning dito).
+            if((sk in FEATURE_DEFAULTS)&&!(sk in BASE[k])&&full[k][sk]===FEATURE_DEFAULTS[sk])return;
+            if(!same(full[k][sk],BASE[k][sk]))sub[sk]=clone(full[k][sk]);
+          });
+          if(Object.keys(sub).length)diff[k]=sub;
+        }else if(k==="custom_commands"&&Array.isArray(full[k])&&BASE&&Array.isArray(BASE[k])){
+          // Bot custom command name onujayi sajay: order bodle gelei
+          // change dhora hobe na, age sort kore compare.
+          var srt=function(list){return clone(list).sort(function(x,y){return String(x.name)<String(y.name)?-1:1;});};
+          if(!same(srt(full[k]),srt(BASE[k])))diff[k]=clone(full[k]);
+        }else if(!BASE||!same(full[k],BASE[k])){
+          diff[k]=clone(full[k]);
+        }
+      });
+      if(!Object.keys(diff).length){clearDirty();msg.textContent=title+": kono change nai, save lagbe na.";return;}
+      btn.disabled=true;msg.textContent="Save hoitese...";
+      sec.saveDiff(diff).then(function(){btn.disabled=false;});
+    });
+    activeSection=sec;
+    return body;
+  }
+  function grid(parent){var g=el("div","edit-grid");parent.appendChild(g);return g;}
+  // Bot er nijer command name/alias: custom command e egula cholbe na,
+  // bot chupchap drop kore dey, tai ekhanei block kore message dao.
+  var RESERVED={};
+  ("warn unwarn warnings history record quarantine unquarantine ai ailanguage ailang language aichat antinuke verify j2c np ping help dashboard website site setup commandsystem cmdsystem approve deny pending ticket av avatar banner afk truth dare tod ban unban kick mute unmute purge clear wordban counting autorole reactionrole rr temprole tagrole tagcheck faction autonick report honeypot case rank level lb leaderboard giveaway apistatus premium balance bal daily work shop buy inventory inv pay give deposit dep withdraw with rich ecoleaderboard addcoins removecoins custom customlist autoannounce").split(" ").forEach(function(n){RESERVED[n]=true;});
+  // Bot khali text ignore kore purano text rekhe dey. Tai clear korte
+  // chaile save er agei bolo, chupchap purano text theke jabe na.
+  // Allowlist e pura URL boshaileo shudhu domain tai thakbe:
+  // scheme, www, path, port, userinfo bad diye normalize.
+  function normalizeDomain(x){
+    return String(x).trim().toLowerCase()
+      .replace(/^[a-z][a-z0-9+.-]*:\/\//,"")
+      .replace(/^[^/@]*@/,"")
+      .split(/[/?#]/)[0]
+      .replace(/:\d+$/,"")
+      .replace(/^www\./,"")
+      .replace(/\.$/,"");
+  }
+  function emptyCleared(secKey,labels){
+    var cur=S[secKey]||{},old=(BASE&&BASE[secKey])||{};
+    var keys=Object.keys(labels);
+    for(var i=0;i<keys.length;i++){
+      var k=keys[i];
+      if(!String(cur[k]==null?"":cur[k]).trim()&&String(old[k]==null?"":old[k]).trim())
+        return labels[k]+" khali rakha jabe na — bot purano text rekhe dibe. Text dao, ba ager text tai rekhe dao.";
+    }
+    return null;
+  }
+  // Channel list normalize: string id, khali bad, duplicate bad.
+  // Plural array thakle setai asol; na thakle singular theke banano.
+  function normChanList(obj,pk,sk){
+    var raw=Array.isArray(obj[pk])?obj[pk]:(sk&&obj[sk]?[obj[sk]]:[]);
+    var out=[];
+    raw.forEach(function(v){var s=String(v==null?"":v);if(s&&out.indexOf(s)<0)out.push(s);});
+    obj[pk]=out;
+    return out;
+  }
+  function isPlainObj(v){return !!v&&typeof v==="object"&&!Array.isArray(v);}
+  // Dashboard payload SESSION/render er age validate: server, channels,
+  // roles ar settings thik na hole login hobe na, button abar enable hobe.
+  function validDashboard(d){
+    if(!isPlainObj(d)||!isPlainObj(d.server)||!isPlainObj(d.settings))return false;
+    var s=d.server;
+    if(typeof s.name!=="string"||!s.name)return false;
+    if(s.member_count!=null&&!isFinite(Number(s.member_count)))return false;
+    if(!Array.isArray(s.channels)||!Array.isArray(s.roles))return false;
+    if(s.members!=null&&!Array.isArray(s.members))return false;
+    for(var i=0;i<s.channels.length;i++){var c=s.channels[i];if(!isPlainObj(c)||c.id==null||typeof c.name!=="string")return false;}
+    for(var j=0;j<s.roles.length;j++){var r=s.roles[j];if(!isPlainObj(r)||r.id==null||typeof r.name!=="string")return false;}
+    var st=d.settings,objSecs=["features","guard","automod","announcements","ticket"],arrSecs=["custom_commands","shop_items","banned_words"];
+    for(var a=0;a<objSecs.length;a++){if(st[objSecs[a]]!=null&&!isPlainObj(st[objSecs[a]]))return false;}
+    for(var b=0;b<arrSecs.length;b++){if(st[arrSecs[b]]!=null&&!Array.isArray(st[arrSecs[b]]))return false;}
+    return true;
+  }
+  // Render fail hole half-khola dashboard na rekhe lock kore dao
+  // (lockDashboard form/button abar enable kore dey).
+  function renderSafe(d){
+    try{render(d);return true;}
+    catch(e){lockDashboard("Dashboard data thik nai, tai lock kore dilam. Server e !dashboard diye notun code niye abar try koro.");return false;}
+  }
+  function render(d){
+    DATA=d;S=JSON.parse(JSON.stringify(d.settings||{}));BASE=JSON.parse(JSON.stringify(d.settings||{}));
+    panel.hidden=false;
+    form.hidden=true;
+    Array.prototype.forEach.call(form.querySelectorAll("input,button"),function(x){x.disabled=true;});
+    document.getElementById("dash-server-name").textContent=d.server.name;
+    document.getElementById("dash-server-meta").textContent=d.server.member_count!=null?d.server.member_count+" members":"";
+    msg.textContent="Dashboard khulse. Sob edit kore prottek section er Save chap dao. ON = lal, OFF = dark.";
+    toggles.innerHTML="";editBox.innerHTML="";
+    // Premium info + (shudhu bot owner dashboard e) buyer list.
+    // Buyer list bot payload ei shudhu bot owner ke dey; onno server
+    // owner er payload e buyers thake na, tai section o ashbe na.
+    (function(){
+      var pr=(S&&S.premium)||{}; var isExpired=pr.expired||(pr.expires_at&&pr.expires_at*1000<=Date.now());
+      var sec=el("div","edit-sec");
+      sec.appendChild(el("h3",null,"TARPONIX Premium"));
+      var planLine;
+      if(pr.plan==="lifetime")planLine="Plan: Lifetime $20 — expiry nai.";
+      else if(pr.plan==="1mo"&&pr.expires_dhaka)planLine="Plan: 1 month $2 — expiry "+pr.expires_dhaka+" (Asia/Dhaka).";
+      else if(pr.plan==="6mo"&&pr.expires_dhaka)planLine="Plan: 6 months $5 — expiry "+pr.expires_dhaka+" (Asia/Dhaka).";
+      else if(pr.plan==="custom"&&pr.expires_dhaka)planLine="Plan: "+(pr.days||pr.plan_label||"custom")+" days — expiry "+pr.expires_dhaka+" (Asia/Dhaka).";
+      else planLine="Plan: Premium kena hoy nai — 1 month $2, 6 months $5, Lifetime $20.";
+      if(isExpired&&pr.plan&&pr.plan!=="lifetime"){planLine+=" EXPIRED — feature lock ache, renew koro.";
+        var lb=document.getElementById("expireLockBar"); if(lb){lb.style.display="block";document.body.style.paddingTop="76px";
+        var ls=document.getElementById("expireLockSub"); if(ls)ls.textContent="Premium expire hoise"+(pr.expires_dhaka?" — "+pr.expires_dhaka+" (Asia/Dhaka)":"")+". Dashboard full lock, renew korle khulbe.";}
+        if(!pr.buyers){panel.style.opacity=".45";panel.style.pointerEvents="none";}} sec.appendChild(el("p","hint",planLine));
+      if(pr.plan==="1mo"||pr.plan==="3mo"||pr.plan==="6mo"||pr.plan==="custom")sec.appendChild(el("p","hint","Expiry date: "+(pr.expires_dhaka||"jana nai")+" (Asia/Dhaka) — expire hole sob feature auto lock hoye jabe."));
+      sec.appendChild(el("p","hint","Renew discount: 20% off — 1 mash renew $1.60 (regular $2), 6 mash renew $4 (regular $5). Lifetime $20, renew lage na."));
+      sec.appendChild(el("p","hint","Premium server e buyer \uD83D\uDC8E Premium badge role pabe (bot auto baniye dibe, premium sesh hole sore jabe)."));
+      if(Array.isArray(pr.buyers)){
+        sec.appendChild(el("h3",null,"Premium Buyer List (Owner Only)"));
+        if(!pr.buyers.length){
+          sec.appendChild(el("p","hint","Ekhono kono premium buyer server nai."));
+        }else{
+          pr.buyers.forEach(function(b){
+            var who=b.buyer_username||"buyer jana nai";
+            var plan=b.plan==="lifetime"?"Lifetime $20":(b.expired?((b.plan_label||b.plan)+" EXPIRED ("+(b.expires_dhaka||"")+")"):((b.plan_label||b.plan)+", expiry "+(b.expires_dhaka||"")));
+            sec.appendChild(el("p","hint",(b.guild_name||b.guild_id)+" ("+b.guild_id+") — "+who+" — "+plan));
+          });
+        }
+      }
+      editBox.appendChild(sec);
+    })();
+    // Authorized Verify / Member Restore: member authorize korle
+    // dashboard thekei restore ba dusre server e join korano jabe.
+    // Token ekhane kokhonoi ashbe na — shudhu name/ID/count.
+    // Permission check server-side (dashboard code + target admin).
+    (function(){
+      var av=(S&&S.authorized_verify)||{};
+      var sec=el("div","edit-sec");
+      sec.appendChild(el("h3",null,"Owner Control Panel — Authorized Verify"));
+      sec.appendChild(el("p","hint","🔒 Ei panel shudhu bot owner HFX er jonno. Age boro hater C chapte hobe, tarpor password — C na chepe password dile songe songe Control Panel lock hoye geche dekhabe. Password diye login na korle locked thakbe. Onno server owner/admin ei panel pabe na. Member !authorize korle ekhan theke restore / dusre server e join korano jabe. Token bot er secure backend e thake, dashboard e dekhano/export hoy na — shudhu name/ID/count."));
+      var status=el("p","hint","Panel locked ache.");
+      sec.appendChild(status);
+      var gen=sessionGen;
+      var panelSession=null,panelExpires=0;
+      var cNonce=null,cExpires=0;
+      var lockRemaining=Number(av.panel_lock_seconds_remaining)||0;
+      var result=el("p","hint","");result.setAttribute("aria-live","polite");
+      // --- Locked box: first time set password, pore login ---
+      var lockBox=el("div");sec.appendChild(lockBox);
+      var unlockedBox=el("div");unlockedBox.style.display="none";sec.appendChild(unlockedBox);
+      sec.appendChild(result);
+      function pwInput(label,autocomplete){
+        var i=el("input");i.type="password";i.autocomplete=autocomplete;
+        i.setAttribute("aria-label",label);return i;
+      }
+      function mkBtn(parent,label,fn){
+        var b=el("button","btn btn-secondary",label);b.type="button";
+        b.style.margin="6px 6px 0 0";b.addEventListener("click",fn);
+        parent.appendChild(b);return b;
+      }
+      function panelBody(extra){
+        var body=creds();
+        if(panelSession)body.panel_session=panelSession;
+        Object.keys(extra||{}).forEach(function(k){body[k]=extra[k];});
+        return body;
+      }
+      function relock(message){
+        panelSession=null;panelExpires=0;cNonce=null;cExpires=0;
+        unlockedBox.style.display="none";lockBox.style.display="";
+        box.innerHTML="";
+        status.textContent="Panel locked ache.";
+        if(message)result.textContent=message;
+        paintLock();
+        if(message&&message.indexOf("Control Panel lock hoye geche")>=0){
+          status.textContent="🔒 Control Panel lock hoye geche.";
+          result.textContent="⚠️ "+message;
+        }
+      }
+      function unlock(d){
+        panelSession=d.panel_session;panelExpires=d.expires_at||0;
+        cNonce=null;cExpires=0;lockRemaining=0;
+        lockBox.style.display="none";unlockedBox.style.display="";
+        status.textContent="Panel unlocked — session 30 minute valid.";
+        result.textContent="";
+        loadMembers();
+      }
+      function showPanelLock(message){
+        cNonce=null;cExpires=0;
+        status.textContent="🔒 Control Panel lock hoye geche.";
+        result.textContent="⚠️ "+(message||"Control Panel lock hoye geche.");
+        paintLock();
+        status.textContent="🔒 Control Panel lock hoye geche.";
+        result.textContent="⚠️ "+(message||"Control Panel lock hoye geche.");
+      }
+      function pressC(after){
+        result.textContent="C check hoitese...";
+        post("/api/owner/panel/c-step",panelBody({c_key:"C"})).then(function(d){
+          if(gen!==sessionGen)return;
+          cNonce=d.panel_c_nonce;cExpires=Date.now()+((d.expires_in||120)*1000);
+          lockRemaining=0;
+          result.textContent="✅ C hoyeche, ekhon password dao (2 minute valid).";
+          if(after)after();
+        }).catch(function(e){
+          if(gen!==sessionGen)return;
+          cNonce=null;cExpires=0;
+          if(e&&e.status===423)showPanelLock(e.message);
+          else result.textContent="⚠️ "+(e&&e.message?e.message:"C fail hoyeche.");
+        });
+      }
+      function cGate(parent,inputs,actionBtn){
+        var wrap=el("div","c-gate");
+        wrap.appendChild(el("p","hint","Age boro hater C chap dao, tarpor password field khulbe. Choto c hobe na. C na chepe password dile songe songe Control Panel lock hoye jabe."));
+        var cBtn=mkBtn(wrap,"C",function(){pressC(enable);});
+        cBtn.style.fontSize="20px";cBtn.style.fontWeight="700";
+        cBtn.setAttribute("aria-label","Boro hater C chap dao");
+        function enable(){
+          inputs.forEach(function(i){i.disabled=false;});
+          if(actionBtn)actionBtn.disabled=false;
+          cBtn.disabled=true;cBtn.textContent="C ✓";
+          if(inputs[0])inputs[0].focus();
+        }
+        inputs.forEach(function(i){i.disabled=true;});
+        if(actionBtn)actionBtn.disabled=true;
+        var anchor=null;
+        for(var i=0;i<parent.children.length;i++){
+          var ch=parent.children[i];
+          if(ch.tagName==="BUTTON"||(ch.querySelector&&ch.querySelector("input"))){anchor=ch;break;}
+        }
+        parent.insertBefore(wrap,anchor);
+        return cBtn;
+      }
+      sec.addEventListener("keydown",function(e){
+        if(cNonce||lockBox.style.display==="none")return;
+        var t=e.target;
+        if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"))return;
+        if(e.key==="C"&&e.shiftKey){
+          e.preventDefault();
+          var b=lockBox.querySelector("button[aria-label='Boro hater C chap dao']");
+          if(b&&!b.disabled)b.click();
+        }else if(e.key==="c"&&!e.shiftKey){
+          result.textContent="⚠️ Choto c hobe na — boro hater C chap dao (Shift + C).";
+        }
+      });
+      function paintLock(){
+        lockBox.innerHTML="";
+        if(av.owner_only||av.password_set===undefined){
+          status.textContent="🔒 Shudhu bot owner HFX ei panel khulte parbe.";
+          lockBox.appendChild(el("p","hint","Tumi bot owner na hole ei panel tomar jonno na. Dashboard er baki feature ager motoi cholbe."));
+          return;
+        }
+        if(lockRemaining>0){
+          status.textContent="🔒 Control Panel lock hoye geche.";
+          lockBox.appendChild(el("p","hint","Control Panel lock hoye geche. "+Math.floor(lockRemaining/60)+" minute "+(lockRemaining%60)+" second por abar boro hater C chepe password dao."));
+        }
+        if(av.password_set===false){
+          status.textContent="Prothombar panel password set koro (kompokkhe 8 character). Ei password shudhu tomar kache thakbe.";
+          var p1=pwInput("Panel password","new-password");
+          var p2=pwInput("Confirm panel password","new-password");
+          lockBox.appendChild(field("Panel Password Set Koro",p1));
+          lockBox.appendChild(field("Confirm Password",p2));
+          var setBtn=mkBtn(lockBox,"Password Set Kore Panel Kholo",function(){
+            if(p1.value.length<8){result.textContent="⚠️ Password kompokkhe 8 character hote hobe.";return;}
+            if(p1.value!==p2.value){result.textContent="⚠️ Confirm password mile nai.";return;}
+            result.textContent="Password set hoitese...";
+            post("/api/owner/panel/set-password",panelBody({password:p1.value,confirm:p2.value,panel_c_nonce:cNonce})).then(function(d){
+              if(gen!==sessionGen)return;av.password_set=true;p1.value="";p2.value="";unlock(d);
+            }).catch(function(e){
+              if(gen!==sessionGen)return;
+              var msg=e&&e.message?e.message:"Fail hoyeche.";cNonce=null;
+              if(e&&e.status===423)showPanelLock(msg);
+              else{paintLock();result.textContent="⚠️ "+msg+" Abar boro hater C chepe try koro.";}
+            });
+          });
+          cGate(lockBox,[p1,p2],setBtn);
+        }else{
+          var lp=pwInput("Panel password","current-password");
+          lockBox.appendChild(field("Panel Password",lp));
+          function doLogin(){
+            if(!lp.value){result.textContent="⚠️ Password dao.";return;}
+            result.textContent="Login hoitese...";
+            post("/api/owner/panel/login",panelBody({password:lp.value,panel_c_nonce:cNonce})).then(function(d){
+              if(gen!==sessionGen)return;lp.value="";unlock(d);
+            }).catch(function(e){
+              if(gen!==sessionGen)return;
+              var msg=e&&e.message?e.message:"Login fail hoyeche.";cNonce=null;lp.value="";
+              if(e&&e.status===423)showPanelLock(msg);
+              else{paintLock();result.textContent="⚠️ "+msg+" Abar boro hater C chepe password dao.";}
+            });
+          }
+          lp.addEventListener("keydown",function(e){if(e.key==="Enter"&&cNonce)doLogin();});
+          var loginBtn=mkBtn(lockBox,"Password Diye Login Koro",doLogin);
+          cGate(lockBox,[lp],loginBtn);
+        }
+      }
+      // --- Unlocked box ---
+      var loadBtn=el("button","btn btn-secondary","Authorized Members Load Koro");loadBtn.type="button";
+      unlockedBox.appendChild(loadBtn);
+      mkBtn(unlockedBox,"Panel Logout",function(){
+        post("/api/owner/panel/logout",panelBody()).catch(function(){});
+        relock("Panel logout hoyeche, locked ache.");
+      });
+      var box=el("div");unlockedBox.appendChild(box);
+      // Owner app auto-update: version check public, download
+      // shudhu panel session diye. Install Approve er upore thakbe.
+      var updBox=el("div");
+      updBox.appendChild(el("h3",null,"Owner App Update"));
+      var updMsg=el("p","hint","Phone + PC Owner app er notun version check koro.");
+      updBox.appendChild(updMsg);
+      function ownerAppDownload(platformName){
+        if(!panelSession){updMsg.textContent="Age C chepe password diye login koro.";return;}
+        updMsg.textContent="Update download hocche...";
+        var c=creds();
+        fetch(API+"/api/owner/app-download?platform="+platformName,{
+          headers:{"ngrok-skip-browser-warning":"true","X-Guild-Id":c.guild_id,
+            "X-Dashboard-Code":c.code,"X-Panel-Session":panelSession},cache:"no-store"})
+        .then(function(r){
+          if(!r.ok)return r.json().catch(function(){return{};}).then(function(d){throw new Error(d.error||"Download hoy nai.");});
+          return r.blob();
+        }).then(function(blob){
+          var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+          a.download=platformName==="android"?"TARPONIX-Owner.apk":"TARPONIX-Owner-PC.exe";
+          document.body.appendChild(a);a.click();a.remove();
+          setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+          updMsg.textContent="Update download hoyeche. File open kore install koro.";
+        }).catch(function(e){updMsg.textContent="⚠️ "+((e&&e.message)||"Download hoy nai.");});
+      }
+      mkBtn(updBox,"Update Check Koro",function(){
+        updMsg.textContent="Update check hocche...";
+        fetch(API+"/api/owner/app-version",{headers:{"ngrok-skip-browser-warning":"true"},cache:"no-store"})
+        .then(function(r){return r.json();}).then(function(d){
+          var v=(d&&d.versions)||{};
+          updMsg.textContent="Latest Owner app: Phone v"+(v.android||"?")+" • PC v"+(v.windows||"?")+". Niche button diye download koro.";
+        }).catch(function(){updMsg.textContent="⚠️ Update check hoy nai. Bot online ache kina dekho.";});
+      });
+      mkBtn(updBox,"Phone App Download",function(){ownerAppDownload("android");});
+      mkBtn(updBox,"PC App Download",function(){ownerAppDownload("windows");});
+      // Install Approve: server-side, buyer device eo kaj korbe.
+      var iaBox=el("div"); // niche, password change er pore append hobe
+      iaBox.appendChild(el("h3",null,"Install Approve"));
+      iaBox.appendChild(el("p","hint","Buyer jeta diye login korbe (email ba Discord username) setai approve koro. Approve hole buyer er phone/PC te buy dekhabe na, niche Mobile/PC Install thakbe. Meyad sesh hole abar buy dekhabe."));
+      var iaPlan=el("select");iaPlan.setAttribute("aria-label","Kotodiner jonno approve");
+      [["1mo","1 Month"],["3mo","3 Months"],["6mo","6 Months"],["lifetime","Lifetime"]].forEach(function(o){
+        var op=el("option",null,o[1]);op.value=o[0];iaPlan.appendChild(op);
+      });
+      iaPlan.value="1mo";
+      iaBox.appendChild(field("Kotodiner jonno approve?",iaPlan));
+      var iaInput=el("input");iaInput.type="text";iaInput.placeholder="buyer@email.com ba username";iaInput.setAttribute("aria-label","Install approve email username");
+      iaBox.appendChild(field("Email / Username Approve Koro",iaInput));
+      var iaList=el("div");iaBox.appendChild(iaList);
+      function renderInstallApproved(list){
+        iaList.innerHTML="";
+        if(!list||!list.length){iaList.appendChild(el("p","hint","Keu approve kora nai."));return;}
+        list.forEach(function(a){
+          var ident=a.identity||a;
+          var planLabel=a.plan_label||(a.plan==="6mo"?"6 Months":a.plan==="3mo"?"3 Months":a.plan==="1mo"?"1 Month":"Lifetime");
+          var planText=a.expired?(planLabel+" EXPIRED"+(a.expires_dhaka?" ("+a.expires_dhaka+")":""))
+            :(a.expires_at?(planLabel+", expire: "+(a.expires_dhaka||new Date(a.expires_at*1000).toLocaleString()))
+            :"Lifetime, expiry nai");
+          var row=el("p","hint",ident+" — "+planText+" ");
+          var rm=el("button","btn btn-secondary","Remove");rm.type="button";
+          rm.addEventListener("click",function(){installApproveAction("remove",ident);});
+          row.appendChild(rm);iaList.appendChild(row);
+        });
+      }
+      function installApproveAction(actionName,identity){
+        result.textContent="Install approve kaj hocche...";
+        var iaPayload={action:actionName,identity:identity};
+        if(actionName==="add")iaPayload.plan=iaPlan.value;
+        post("/api/owner/install-approve",panelBody(iaPayload)).then(function(d){
+          if(gen!==sessionGen)return;
+          result.textContent=d.summary||"Done";renderInstallApproved(d.approved||[]);
+        }).catch(function(e){
+          if(gen!==sessionGen)return;
+          if(e&&e.status===401)relock("Panel session expire hoyeche. Abar C chepe password diye login koro.");
+          else result.textContent="⚠️ "+(e&&e.message?e.message:"Fail hoyeche.");
+        });
+      }
+      mkBtn(iaBox,"Approve Koro",function(){
+        var v=iaInput.value.trim();if(!v){result.textContent="⚠️ Age email / username dao.";return;}
+        iaInput.value="";installApproveAction("add",v);
+      });
+      mkBtn(iaBox,"Approved List Load Koro",function(){
+        post("/api/owner/install-approve",panelBody({action:"list"})).then(function(d){
+          if(gen!==sessionGen)return;renderInstallApproved(d.approved||[]);
+        }).catch(function(e){if(gen===sessionGen)result.textContent="⚠️ "+(e&&e.message?e.message:"Load fail.");});
+      });
+      // Lifetime Code: email chara, prottek buyer er alada code.
+      var lcBox=el("div");iaBox.appendChild(lcBox);
+      lcBox.appendChild(el("h3",null,"Lifetime Code"));
+      lcBox.appendChild(el("p","hint","Lifetime buyer er email/username lagbe na. Prottek buyer er jonno alada code banao, buyer Lifetime link e code dilei download khulbe. Full code shudhu bananor somoy ekbar dekhabe."));
+      var lcLabel=el("input");lcLabel.type="text";lcLabel.placeholder="buyer er naam / note (optional)";
+      lcBox.appendChild(field("Buyer Naam / Note",lcLabel));
+      var lcCode=el("input");lcCode.type="text";lcCode.readOnly=true;lcCode.placeholder="Notun Lifetime code ekhane asbe";
+      lcBox.appendChild(field("Notun Code (copy kore buyer ke dao)",lcCode));
+      var lcList=el("div");lcBox.appendChild(lcList);
+      function renderLifetimeCodes(list){
+        lcList.innerHTML="";
+        if(!list||!list.length){lcList.appendChild(el("p","hint","Lifetime code banano nai."));return;}
+        list.forEach(function(c){
+          var row=el("p","hint",(c.label||"Lifetime buyer")+" — ****"+(c.hint||"")+" — "+(c.revoked?"REVOKED":"Active")+", use "+(c.used_count||0)+" bar ");
+          if(!c.revoked){
+            var rv=el("button","btn btn-secondary","Bondho Koro");rv.type="button";
+            rv.addEventListener("click",function(){lifetimeCodeAction("revoke",c.id);});
+            row.appendChild(rv);
+          }
+          lcList.appendChild(row);
+        });
+      }
+      function lifetimeCodeAction(actionName,id){
+        result.textContent="Lifetime code kaj hocche...";
+        var payload={action:actionName};
+        if(actionName==="generate")payload.label=lcLabel.value.trim();
+        if(actionName==="revoke")payload.id=id;
+        post("/api/owner/lifetime-codes",panelBody(payload)).then(function(d){
+          if(gen!==sessionGen)return;
+          result.textContent=d.summary||"Done";renderLifetimeCodes(d.codes||[]);
+          if(actionName==="generate"&&d.code){lcLabel.value="";lcCode.value=d.code;}
+        }).catch(function(e){
+          if(gen!==sessionGen)return;
+          if(e&&e.status===401)relock("Panel session expire hoyeche. Abar C chepe password diye login koro.");
+          else result.textContent="⚠️ "+(e&&e.message?e.message:"Fail hoyeche.");
+        });
+      }
+      mkBtn(lcBox,"Lifetime Code Banao",function(){lifetimeCodeAction("generate");});
+      mkBtn(lcBox,"Code Copy Koro",function(){
+        if(!lcCode.value){result.textContent="⚠️ Age code banao.";return;}
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(lcCode.value);
+        else{lcCode.select();document.execCommand("copy");}
+        result.textContent="✅ Lifetime code copy hoyeche.";
+      });
+      mkBtn(lcBox,"Lifetime Code List Load Koro",function(){
+        post("/api/owner/lifetime-codes",panelBody({action:"list"})).then(function(d){
+          if(gen!==sessionGen)return;renderLifetimeCodes(d.codes||[]);
+        }).catch(function(e){if(gen===sessionGen)result.textContent="⚠️ "+(e&&e.message?e.message:"Load fail.");});
+      });
+      // Password change (current password lagbe)
+      var chBox=el("div");unlockedBox.appendChild(chBox);
+      chBox.appendChild(el("h3",null,"Panel Password Change"));
+      var curPw=pwInput("Current panel password","current-password");
+      var newPw=pwInput("New panel password","new-password");
+      var confPw=pwInput("Confirm new panel password","new-password");
+      chBox.appendChild(field("Current Password",curPw));
+      chBox.appendChild(field("New Password (kompokkhe 8 character)",newPw));
+      chBox.appendChild(field("Confirm New Password",confPw));
+      var changeBtn=mkBtn(chBox,"Password Change Koro",function(){
+        if(newPw.value.length<8){result.textContent="⚠️ Notun password kompokkhe 8 character hote hobe.";return;}
+        if(newPw.value!==confPw.value){result.textContent="⚠️ Confirm password mile nai.";return;}
+        post("/api/owner/panel/change-password",panelBody({current_password:curPw.value,new_password:newPw.value,confirm:confPw.value,panel_c_nonce:cNonce})).then(function(d){
+          if(gen!==sessionGen)return;
+          curPw.value="";newPw.value="";confPw.value="";cNonce=null;
+          panelSession=d.panel_session;panelExpires=d.expires_at||0;
+          result.textContent="✅ Panel password bodle geche.";
+        }).catch(function(e){
+          if(gen!==sessionGen)return;
+          var msg=e&&e.message?e.message:"Fail hoyeche.";cNonce=null;
+          if(e&&e.status===423)relock(msg);
+          else if(e&&e.status===401)relock("Panel session expire hoyeche. Abar C chepe password diye login koro.");
+          else{result.textContent="⚠️ "+msg+" Abar boro hater C chepe try koro.";paintChangeGate();}
+        });
+      });
+      function paintChangeGate(){
+        [curPw,newPw,confPw].forEach(function(i){i.disabled=true;i.value="";});
+        changeBtn.disabled=true;
+        var old=chBox.querySelector(".c-gate");
+        if(old)old.remove();
+        cGate(chBox,[curPw,newPw,confPw],changeBtn);
+      }
+      paintChangeGate();
+
+      // Security bypass log: shudhu owner, Install Approve er upore.
+      var secBox=el("div");
+      secBox.appendChild(el("h3",null,"Security — Bypass Attempts"));
+      secBox.appendChild(el("p","hint","Keu bot bypass korte chaile tar Discord details ekhane asbe. Account/token access neya hobe na — ID ban + blacklist hobe."));
+      var secList=el("div");secBox.appendChild(secList);
+      function renderSecurity(sec){
+        sec=sec||{};secList.innerHTML="";
+        secList.appendChild(el("p","hint","Bypass try: "+(sec.event_count||0)+" · Banned ID: "+(sec.blacklist_count||0)));
+        (sec.blacklist||[]).forEach(function(b){
+          var row=el("p","hint","🔨 "+(b.username||"unknown")+" ("+b.user_id+") — "+(b.reason||"")+" ");
+          var ub=el("button","btn btn-secondary","Unban");ub.type="button";
+          ub.addEventListener("click",function(){if(confirm("ID "+b.user_id+" unban korba?"))securityAction("unban",b.user_id);});
+          row.appendChild(ub);secList.appendChild(row);
+        });
+        (sec.events||[]).slice(0,50).forEach(function(e){
+          secList.appendChild(el("p","hint",(e.username||"unknown")+(e.user_id?" ("+e.user_id+")":"")+" — "+e.action+" · "+(e.guild_name||"")+(e.channel?" #"+e.channel:"")+" · "+(e.detail||"")+" · Result: "+(e.result||"")));
+        });
+        if(!(sec.events||[]).length)secList.appendChild(el("p","hint","Bypass try ekhono nai."));
+      }
+      function securityAction(actionName,uid){
+        post("/api/owner/security",panelBody({action:actionName,user_id:uid||""})).then(function(d){
+          if(gen!==sessionGen)return;
+          result.textContent=d.summary||"Done";renderSecurity(d.security);
+        }).catch(function(e){
+          if(gen!==sessionGen)return;
+          if(e&&e.status===401)relock("Panel session expire hoyeche. Abar C chepe password diye login koro.");
+          else result.textContent="⚠️ "+(e&&e.message?e.message:"Fail hoyeche.");
+        });
+      }
+      mkBtn(secBox,"Security Log Load Koro",function(){
+        post("/api/owner/security",panelBody({action:"list"})).then(function(d){
+          if(gen===sessionGen)renderSecurity(d.security);
+        }).catch(function(e){if(gen===sessionGen)result.textContent="⚠️ "+(e&&e.message?e.message:"Load fail.");});
+      });
+      mkBtn(secBox,"Security Log Clear Koro",function(){
+        if(confirm("Security log clear korba? Blacklist thakbe."))securityAction("clear_log","");
+      });
+      unlockedBox.appendChild(updBox); // App Update
+      unlockedBox.appendChild(secBox); // Security, Install Approve er upore
+      unlockedBox.appendChild(iaBox); // Install Approve shobar niche
+      function act(action,extra,label){
+        var body=panelBody(extra);body.action=action;
+        result.textContent=label+" choltese...";
+        post("/api/owner/authorized/action",body,{timeout:90000}).then(function(d){
+          if(gen!==sessionGen)return;
+          var lines=[d.summary||"Done"];
+          (d.results||[]).forEach(function(r){lines.push((r.username||r.id)+" ("+r.id+") — "+r.reason);});
+          result.textContent=lines.join("\n");
+          result.style.whiteSpace="pre-line";
+        }).catch(function(e){
+          if(gen!==sessionGen)return;
+          if(e&&e.status===401)relock("Panel session expire hoyeche. Abar password diye login koro.");
+          else result.textContent="⚠️ "+(e&&e.message?e.message:"Fail hoyeche, abar try koro.");
+        });
+      }
+      function loadMembers(){
+        loadBtn.disabled=true;result.textContent="Load hoitese...";
+        post("/api/owner/authorized",panelBody()).then(function(d){
+          if(gen!==sessionGen)return;
+          loadBtn.disabled=false;box.innerHTML="";
+          if(d.panel_locked){relock("Panel session expire hoyeche. Abar password diye login koro.");return;}
+          if(d.install_approved)renderInstallApproved(d.install_approved);
+          status.textContent="Authorized member: "+d.count+" jon • Pending auto-restore: "+(d.pending_count||0)+" jon • Authorized Verify "+(d.enabled?"ON":"OFF")+" • Auto Restore "+(d.auto_restore?"ON":"OFF")+(d.configured?"":" • ⚠️ OAuth setup baki ache");
+          if(!d.members.length){result.textContent="Ekhono keu authorize kore nai. Member der !authorize korte bolo.";return;}
+          result.textContent="";
+          var search=el("input");search.type="search";search.placeholder="Member khujo (name / username / ID)";search.setAttribute("aria-label","Authorized member search");
+          var memberSel=el("select");memberSel.setAttribute("aria-label","Authorized member");
+          function paintMembers(){
+            var q=search.value.trim().toLowerCase();memberSel.innerHTML="";
+            d.members.filter(function(m){return !q||(m.name+" "+m.username+" "+m.id).toLowerCase().indexOf(q)>=0;})
+              .forEach(function(m){
+                var o=el("option",null,m.name+(m.username&&m.username!==m.name?" ("+m.username+")":"")+" — "+m.id+(m.in_server?" • server e ache":" • server e nai")+(m.revoked?" • revoked, abar authorize lagbe":"")+(m.pending?" • ⏳ pending auto-restore (try "+m.pending_attempts+" bar"+(m.pending_last_code?", "+m.pending_last_code:"")+")":""));
+                o.value=m.id;memberSel.appendChild(o);
+              });
+            if(!memberSel.options.length){var o2=el("option",null,"Keu pawa jay ni");o2.value="";memberSel.appendChild(o2);}
+          }
+          search.addEventListener("input",paintMembers);paintMembers();
+          box.appendChild(field("Authorized Member Khujo",search));
+          box.appendChild(field("Authorized Member Select Koro",memberSel));
+          var targetSel=el("select");targetSel.setAttribute("aria-label","Target server");
+          if(d.targets&&d.targets.length){
+            d.targets.forEach(function(t){var o=el("option",null,t.name+" ("+t.id+") — "+t.member_count+" members");o.value=t.id;targetSel.appendChild(o);});
+          }else{
+            var o3=el("option",null,"Target server nai — authorize bot ache + Create Instant Invite ache + tumi owner/admin emon server lagbe");o3.value="";targetSel.appendChild(o3);
+          }
+          box.appendChild(field("Dusre Server (Target) Select Koro",targetSel));
+          function btn(label,fn){return mkBtn(box,label,fn);}
+          btn("Restore to This Server",function(){
+            if(!memberSel.value){result.textContent="⚠️ Age member select koro.";return;}
+            act("restore",{user_id:memberSel.value},"Restore");
+          });
+          btn("Join to Other Server",function(){
+            if(!memberSel.value||!targetSel.value){result.textContent="⚠️ Member ar target server select koro.";return;}
+            act("join",{user_id:memberSel.value,target_guild_id:targetSel.value},"Join");
+          });
+          btn("Restore All (max "+d.batch_cap+")",function(){
+            if(!window.confirm("Server e nai emon sob authorized member ke restore korba? Ekbare max "+d.batch_cap+" jon."))return;
+            act("restore_all",{confirm:true},"Restore all");
+          });
+          btn("Cancel Pending (selected)",function(){
+            if(!memberSel.value){result.textContent="⚠️ Age member select koro.";return;}
+            act("cancel_pending",{user_id:memberSel.value},"Pending cancel");
+          });
+          btn("Cancel All Pending",function(){
+            if(!window.confirm("Sob pending auto-restore cancel korba? Authorization thakbe, shudhu auto-retry bondho hobe."))return;
+            act("cancel_all_pending",{confirm:true},"Sob pending cancel");
+          });
+          btn("Join All Authorized (max "+d.batch_cap+")",function(){
+            if(!targetSel.value){result.textContent="⚠️ Age target server select koro.";return;}
+            if(!window.confirm("Sob authorized member ke target server e join koraba? Ekbare max "+d.batch_cap+" jon."))return;
+            act("join_all",{target_guild_id:targetSel.value,confirm:true},"Join all");
+          });
+        }).catch(function(e){
+          if(gen!==sessionGen)return;
+          loadBtn.disabled=false;
+          if(e&&e.status===401)relock("Panel session expire hoyeche. Abar password diye login koro.");
+          else if(e&&e.status===403)relock("🔒 Shudhu bot owner HFX ei panel khulte parbe.");
+          else result.textContent="⚠️ "+(e&&e.message?e.message:"Load fail hoyeche.");
+        });
+      }
+      loadBtn.addEventListener("click",loadMembers);
+      paintLock();
+      editBox.appendChild(sec);
+    })();
+    var f=S.features||(S.features={});
+    // Known feature key bot payload e na thakleo default diye toggle
+    // render hobe; toggle bodlale autosave e key chole jabe.
+    Object.keys(FEATURE_DEFAULTS).forEach(function(k){if(f[k]===undefined)f[k]=FEATURE_DEFAULTS[k];});
+    // Features + channels + texts
+    var b1=section("Features Edit","Feature ON/OFF, channel select/change/remove, text ar number — sob ekhane. Prottek feature e max 5ta channel (Level Up 10ta). Chip er pashe cross chap dile ekta remove, plus chap dile channel add, Shob Remove dile shob remove — auto save hobe.","Features Save","features",function(){return{features:S.features};},function(){if(S.features.work_min!=null&&S.features.work_max!=null&&Number(S.features.work_min)>Number(S.features.work_max))return "Work Min, Work Max er beshi hote parbe na — thik kore Save dao.";var t=(S.features.auto_announce_time||"").trim();if(t&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(t))return "Auto Announce Time hobe HH:MM (jemon 09:30), ba khali rakho interval er jonno.";return emptyCleared("features",{welcome_text:"Welcome Text",levelup_text:"Level Up Text",auto_announce_text:"Auto Announcement Text",currency_name:"Currency Name"});});
+    Object.keys(f).filter(function(k){return typeof f[k]==="boolean";}).sort(function(a,b){return (a==="command_system"?-1:b==="command_system"?1:a.localeCompare(b));})
+      .forEach(function(k){b1.appendChild(toggleRow(FL[k]||labelize(k),"",function(){return f[k];},function(v){f[k]=v;},k));});
+    // Verification method: Email (Gmail code) ba Server Code
+    // (bot auto one-time code generate kore). Per-server save hobe
+    // Features Save e. Code ekbar use holei invalid, use na korleo
+    // 2 minute por expire hoye notun code ashe — dashboard e current
+    // code + live expiry countdown dekhabe, expire hole refresh.
+    if(f.verification_method!=="server_code")f.verification_method="email";
+    if(typeof f.verification_server_code!=="string")f.verification_server_code="";
+    var vmSel=el("select");
+    [["email","Email / Gmail Code"],["server_code","Server Code (One-Time, 2 min)"]].forEach(function(x){var o=el("option",null,x[1]);o.value=x[0];vmSel.appendChild(o);});
+    vmSel.value=f.verification_method;
+    vmSel.setAttribute("aria-label","Verification Method");
+    var scBox=el("div","sc-current");
+    // Countdown: server er seconds_left theke local deadline, jate
+    // device clock alada holeo countdown thik thake.
+    var scLeft=Number(f.verification_server_code_seconds_left);
+    var scDeadline=(isFinite(scLeft)&&scLeft>0)?Date.now()+scLeft*1000:0;
+    if(window.__scTimer){clearInterval(window.__scTimer);window.__scTimer=null;}
+    function renderServerCode(){
+      if(f.verification_method!=="server_code"){
+        scBox.textContent="Server Code select kore Features Save dao — bot auto one-time code banabe (2 minute valid), dashboard refresh korle code ekhane dekhabe.";
+      }else if(f.verification_server_code){
+        var left=scDeadline?Math.max(0,Math.ceil((scDeadline-Date.now())/1000)):0;
+        if(left>0){
+          var mm=Math.floor(left/60),ss=left%60;
+          scBox.textContent="Current Code: "+f.verification_server_code+" — Expire hobe: "+mm+":"+(ss<10?"0":"")+ss+" ("+left+" sec baki). Ei code ekbar ei use hobe; member use korlei ba 2 minute par holei code invalid, dashboard refresh korle notun code ashbe.";
+        }else{
+          scBox.textContent="Code expire hoye geche — dashboard refresh koro, notun current code ashbe.";
+        }
+      }else{
+        scBox.textContent="Features Save diye dashboard refresh koro — current one-time code ekhane dekhabe.";
+      }
+    }
+    window.__scTimer=setInterval(function(){
+      if(!document.body.contains(scBox)){clearInterval(window.__scTimer);window.__scTimer=null;return;}
+      renderServerCode();
+    },1000);
+    vmSel.addEventListener("change",function(){f.verification_method=vmSel.value;renderServerCode();});
+    b1.appendChild(field("Verification Method (Email ba Server Code)",vmSel));
+    renderServerCode();
+    b1.appendChild(field("Server Code (One-Time, Auto, 2 min expiry)",scBox));
+    var g1=grid(b1);
+    normChanList(f,"levelup_channels","levelup_channel");
+    if("levelup_channel" in f)f.levelup_channel=f.levelup_channels[0]||"";
+    // Singular *_channel ar plural-only *_channels dutai picker pabe;
+    // explicit picker wala key gula (levelup/xp ignore) duplicate hobe na.
+    var featChanKeys={};
+    Object.keys(f).forEach(function(k){
+      if(/_channels$/.test(k))featChanKeys[k]=true;
+      else if(/_channel$/.test(k))featChanKeys[k+"s"]=true;
+    });
+    ["levelup_channels","xp_ignore_channels","xp_ignore_vc_channels"].forEach(function(k){delete featChanKeys[k];});
+    Object.keys(featChanKeys).sort().forEach(function(pk){
+      var sk=pk.slice(0,-1);
+      var hasSingular=Object.prototype.hasOwnProperty.call(f,sk);
+      var type=(pk==="j2c_channels"||/_voice_channels$/.test(pk)||/_vc_channels$/.test(pk))?"voice":"text";
+      normChanList(f,pk,hasSingular?sk:null);
+      if(hasSingular)f[sk]=f[pk][0]||"";
+      var keys=hasSingular?[pk,sk]:[pk];
+      g1.appendChild(field(labelize(pk)+" (max 5ta)",multiSelect(channels(type).map(function(c){return{value:c.id,label:chanLabel(c)};}),f[pk],function(v){f[pk]=v;if(hasSingular)f[sk]=f[pk][0]||"";},5,"Channel",keys)));
+    });
+    normChanList(f,"xp_ignore_channels",null);
+    normChanList(f,"xp_ignore_vc_channels",null);
+    g1.appendChild(field("Level Up Channels (max 10ta)",multiSelect(channels("text").map(function(c){return{value:c.id,label:chanLabel(c)};}),f.levelup_channels,function(v){f.levelup_channels=v;f.levelup_channel=f.levelup_channels[0]||"";},10,"Channel",["levelup_channels","levelup_channel"])));
+    g1.appendChild(field("Ignore XP Channels (max 5ta)",multiSelect(channels("textvoice").map(function(c){return{value:c.id,label:chanLabel(c)};}),f.xp_ignore_channels,function(v){f.xp_ignore_channels=v;},5,"Channel",["xp_ignore_channels"])));
+    g1.appendChild(field("Ignore VC Channels (max 5ta)",multiSelect(channels("voice").map(function(c){return{value:c.id,label:chanLabel(c)};}),f.xp_ignore_vc_channels,function(v){f.xp_ignore_vc_channels=v;},5,"Channel",["xp_ignore_vc_channels"])));
+    var roleLabels={};(DATA.server.roles||[]).forEach(function(r){roleLabels[String(r.id)]=r.name;});
+    g1.appendChild(field("Auto Roles (max 100ta)",multiSelect(safeRoles().map(function(r){return{value:r.id,label:r.name};}),f.autorole_ids,function(v){f.autorole_ids=v;},100,"Role",["autorole_ids"],roleLabels)));
+    [["xp_per_message","XP Per Message",1,100],["xp_cooldown_seconds","XP Cooldown (second)",0,3600],["starboard_threshold","Starboard Threshold",1,50],["daily_amount","Daily Coins",0,1000000],["work_min","Work Min",0,1000000],["work_max","Work Max",0,1000000],["work_cooldown_seconds","Work Cooldown (second)",0,86400],["auto_announce_interval_hours","Auto Announce Interval (hour)",1,168]]
+      .forEach(function(x){g1.appendChild(field(x[1]+" ("+x[2]+"-"+x[3]+")",numInput(f[x[0]],function(v){f[x[0]]=v;},{min:x[2],max:x[3],step:1,ariaLabel:x[1]})));});
+    g1.appendChild(field("Currency Name",textInput(f.currency_name,function(v){f.currency_name=v;},{maxLength:500})));
+    g1.appendChild(field("Auto Announce Time (HH:MM, khali = interval)",textInput(f.auto_announce_time,function(v){f.auto_announce_time=v.trim();},{pattern:/^([01]\d|2[0-3]):[0-5]\d$/,placeholder:"09:30",ariaLabel:"Auto Announce Time"})));
+    b1.appendChild(field("Welcome Text {user} {server} {count}",area(f.welcome_text,function(v){f.welcome_text=v;},{maxLength:500})));
+    b1.appendChild(field("Level Up Text {user} {level} {server} {xp}",area(f.levelup_text,function(v){f.levelup_text=v;},{maxLength:500})));
+    b1.appendChild(field("Auto Announcement Text",area(f.auto_announce_text,function(v){f.auto_announce_text=v;},{maxLength:500})));
+    // Guard / Antinuke
+    var gd=S.guard||(S.guard={});
+    var b2=section("Antinuke / Guard Edit","Antinuke, raid guard, whitelist — sob edit.","Guard Save","guard",function(){return{guard:S.guard};});
+    Object.keys(gd).filter(function(k){return typeof gd[k]==="boolean";}).forEach(function(k){b2.appendChild(toggleRow(labelize(k),"",function(){return gd[k];},function(v){gd[k]=v;},k));});
+    b2.appendChild(field("Antinuke Whitelist Members (max 50 jon)",multiSelect((DATA.server.members||[]).filter(function(m){return !m.bot;}).map(function(m){return{value:m.id,label:m.name+" ("+m.username+")"};}),gd.whitelist,function(v){gd.whitelist=v;},50,"Member",["whitelist"])));
+    // AutoMod
+    var am=S.automod||(S.automod={});
+    var b3=section("AutoMod Edit","Filter ON/OFF, limit, log/ignore channel, allowlist, banned words.","AutoMod Save","automod",function(){return{automod:S.automod,banned_words:S.banned_words};},function(){
+      if((S.automod.link_allowlist||[]).length>50)return "Link Allowlist e max 50ta domain thakbe — komiye Save dao.";
+      if((S.banned_words||[]).length>200)return "Banned Words e max 200ta word thakbe — komiye Save dao.";
+      return null;});
+    Object.keys(am).filter(function(k){return typeof am[k]==="boolean";}).forEach(function(k){b3.appendChild(toggleRow(labelize(k),"",function(){return am[k];},function(v){am[k]=v;},k));});
+    var g3=grid(b3);
+    [["invite_timeout_min","Invite Timeout (minute)",1,10080],["spam_timeout_min","Spam Timeout (minute)",1,10080],["spam_limit","Spam Limit",2,20],["mention_limit","Mention Limit",1,20],["attachment_limit","Attachment Limit",1,10]]
+      .forEach(function(x){g3.appendChild(field(x[1]+" ("+x[2]+"-"+x[3]+")",numInput(am[x[0]],function(v){am[x[0]]=v;},{min:x[2],max:x[3],step:1,ariaLabel:x[1]})));});
+    normChanList(am,"log_channels","log_channel");am.log_channel=am.log_channels[0]||"";
+    normChanList(am,"ignore_channels",null);
+    g3.appendChild(field("AutoMod Log Channels (max 5ta)",multiSelect(channels("text").map(function(c){return{value:c.id,label:chanLabel(c)};}),am.log_channels,function(v){am.log_channels=v;am.log_channel=am.log_channels[0]||"";},5,"Channel",["log_channels","log_channel"])));
+    g3.appendChild(field("AutoMod Ignore Channels (max 5ta)",multiSelect(channels("textvoice").map(function(c){return{value:c.id,label:chanLabel(c)};}),am.ignore_channels,function(v){am.ignore_channels=v;},5,"Channel",["ignore_channels"])));
+    b3.appendChild(field("Link Allowlist (proti line e ekta domain)",area((am.link_allowlist||[]).join("\n"),function(v){am.link_allowlist=v.split(/\n|,/).map(function(x){return normalizeDomain(x);}).filter(function(x,i,a){return x&&a.indexOf(x)===i;});})));
+    b3.appendChild(field("Banned Words (proti line e ekta word)",area((S.banned_words||[]).join("\n"),function(v){S.banned_words=v.split(/\n|,/).map(function(x){return x.trim().toLowerCase();}).filter(function(x,i,a){return x&&a.indexOf(x)===i;});})));
+    // Announcements
+    var an=S.announcements||(S.announcements={});
+    var b4=section("Announcement Edit","Join / Leave / Ban / Boost text ar channel. Prottekta te max 5ta channel, chip cross = ekta remove, plus = add, Shob Remove = shob remove, auto save hobe.","Announcement Save","announcements",function(){return{announcements:S.announcements};},function(){return emptyCleared("announcements",{join_text:"Join Text",leave_text:"Leave Text",ban_text:"Ban Text",boost_text:"Boost Text"});});
+    ["join","leave","ban","boost"].forEach(function(k){b4.appendChild(toggleRow(labelize(k)+" Announcement","",function(){return an[k];},function(v){an[k]=v;},k));});
+    var g4=grid(b4);
+    var anChanKeys={};
+    Object.keys(an).forEach(function(k){
+      if(/_channels$/.test(k))anChanKeys[k]=true;
+      else if(/_channel$/.test(k))anChanKeys[k+"s"]=true;
+    });
+    Object.keys(anChanKeys).sort().forEach(function(pk){
+      var sk=pk.slice(0,-1);
+      var hasSingular=Object.prototype.hasOwnProperty.call(an,sk);
+      normChanList(an,pk,hasSingular?sk:null);
+      if(hasSingular)an[sk]=an[pk][0]||"";
+      var keys=hasSingular?[pk,sk]:[pk];
+      g4.appendChild(field(labelize(pk)+" (max 5ta)",multiSelect(channels("text").map(function(c){return{value:c.id,label:chanLabel(c)};}),an[pk],function(v){an[pk]=v;if(hasSingular)an[sk]=an[pk][0]||"";},5,"Channel",keys)));
+    });
+    ["join_text","leave_text","ban_text","boost_text"].forEach(function(k){b4.appendChild(field(labelize(k)+" {user} {name} {count} {level}",area(an[k],function(v){an[k]=v;},{maxLength:500})));});
+    // Ticket + AI language
+    var tk=S.ticket||(S.ticket={});
+    var b5=section("Ticket + AI Edit","Ticket panel text ar AI language.","Ticket / AI Save","ticket",function(){return{ticket:S.ticket,ai_language:S.ai_language};},function(){
+      var labels={};Object.keys(S.ticket||{}).forEach(function(k){if(typeof (S.ticket||{})[k]==="string")labels[k]=labelize(k);});
+      return emptyCleared("ticket",labels);});
+    // Ticket field type onujayi: string=text, boolean=toggle, number=number input.
+    // Array/object/null field edit kore noshto kora hobe na, skip thakbe.
+    Object.keys(tk).forEach(function(k){
+      var v=tk[k];
+      if(typeof v==="boolean"){
+        b5.appendChild(toggleRow(labelize(k),"",function(){return tk[k];},function(val){tk[k]=val;},k));
+      }else if(typeof v==="number"){
+        b5.appendChild(field(labelize(k),numInput(v,function(val){tk[k]=val;},{step:"any",ariaLabel:labelize(k)})));
+      }else if(typeof v==="string"){
+        var ml=/label/i.test(k)?80:/category/i.test(k)?90:/title/i.test(k)?256:500;
+        b5.appendChild(field(labelize(k),k.indexOf("text")>=0?area(v,function(val){tk[k]=val;},{maxLength:ml}):textInput(v,function(val){tk[k]=val;},{maxLength:ml})));
+      }
+    });
+    var lang=el("select");
+    var langList=(S.ai_languages&&S.ai_languages.length)?S.ai_languages:["auto","Arabic","Bangla","Chinese","English","French","German","Hindi","Italian","Japanese","Korean","Portuguese","Russian","Spanish","Turkish","Urdu"];
+    langList.forEach(function(name){var o=el("option",null,name==="auto"?"Auto (user er language)":name);o.value=name;lang.appendChild(o);});
+    var curLang=S.ai_language||"auto";
+    if(curLang==="bangla")curLang="Bangla"; if(curLang==="english")curLang="English";
+    if(langList.indexOf(curLang)<0){var extra=el("option",null,curLang);extra.value=curLang;lang.appendChild(extra);}
+    S.ai_language=curLang; lang.value=curLang;
+    lang.addEventListener("change",function(){S.ai_language=lang.value;});
+    b5.appendChild(field("AI Language (jekono desher language, ba Auto)",lang));
+    // Custom commands
+    var cc=S.custom_commands||(S.custom_commands=[]);
+    var b6=section("Custom Commands Edit","Nijer command banaw: name + reply (max 50ta). {user} {name} {server} {count} cholbe. Bot er nijer command name (jemon !help, !ban) custom e cholbe na.","Custom Commands Save","custom_commands",function(){
+      S.custom_commands=Array.prototype.map.call(b6.querySelectorAll(".row-item"),function(r){return{name:r.querySelector(".cc-name").value.trim().toLowerCase().replace(/^!+/,""),response:r.querySelector(".cc-resp").value.trim()};}).filter(function(x){return x.name&&x.response;});
+      return{custom_commands:S.custom_commands};},function(body){
+      var seen={},err=null,count=0;
+      Array.prototype.forEach.call(body.querySelectorAll(".row-item"),function(r){
+        var n=r.querySelector(".cc-name"),resp=r.querySelector(".cc-resp");
+        var name=n.value.trim().toLowerCase().replace(/^!+/,"");
+        n.classList.remove("invalid");resp.classList.remove("invalid");
+        if(!name&&!resp.value.trim())return;
+        if(!name||!resp.value.trim()){n.classList.toggle("invalid",!name);resp.classList.toggle("invalid",!resp.value.trim());err="Custom command e name ar reply dutai lagbe — incomplete row thik koro ba Remove koro.";return;}
+        if(!/^[a-z0-9_-]+$/.test(name)){n.classList.add("invalid");err="Command name e shudhu english letter, number, - ar _ cholbe (jemon hello).";return;}
+        if(RESERVED[name]){n.classList.add("invalid");err="!"+name+" bot er nijer command, custom command e ei name cholbe na — onno name dao.";return;}
+        if(seen[name]){n.classList.add("invalid");err="Duplicate custom command: !"+name+" — ekta name ekbar-i thakbe.";return;}
+        seen[name]=true;count++;
+      });
+      if(!err&&count>50)err="Custom command max 50ta thakbe — ekhon "+count+"ta ache, komiye Save dao.";
+      return err;});
+    function ccRow(item){
+      var r=el("div","row-item");
+      var n=textInput(item.name,function(){});n.className="cc-name";n.placeholder="command name (jemon hello)";n.setAttribute("aria-label","Custom command name");n.maxLength=32;
+      var resp=textInput(item.response,function(){});resp.className="cc-resp";resp.placeholder="bot reply";resp.setAttribute("aria-label","Custom command reply");resp.maxLength=1000;
+      var del=el("button","mini-btn","Remove");del.type="button";del.addEventListener("click",function(){r.remove();if(addCc)addCc.focus();});
+      r.appendChild(n);r.appendChild(resp);r.appendChild(del);return r;
+    }
+    cc.forEach(function(item){b6.appendChild(ccRow(item));});
+    var addCc=el("button","mini-btn","+ Custom Command Add");addCc.type="button";addCc.addEventListener("click",function(){b6.insertBefore(ccRow({name:"",response:""}),addCc);});b6.appendChild(addCc);
+    // Shop items
+    var shop=S.shop_items||(S.shop_items=[]);
+    var b7=section("Shop Items Edit","Economy shop item (max 50ta), price, role, description.","Shop Save","shop_items",function(){
+      S.shop_items=Array.prototype.map.call(b7.querySelectorAll(".shop-wrap"),function(r){return{name:r.querySelector(".sh-name").value.trim(),price:Number(r.querySelector(".sh-price").value)||0,role_id:r.querySelector(".sh-role").value,description:r.querySelector(".sh-desc").value.trim()};}).filter(function(x){return x.name;});
+      return{shop_items:S.shop_items};},function(body){
+      var seen={},err=null,count=0;
+      Array.prototype.forEach.call(body.querySelectorAll(".shop-wrap"),function(r){
+        var n=r.querySelector(".sh-name"),pr=r.querySelector(".sh-price"),desc=r.querySelector(".sh-desc"),role=r.querySelector(".sh-role");
+        var name=n.value.trim(),price=Number(pr.value);
+        n.classList.remove("invalid");pr.classList.remove("invalid");desc.classList.remove("invalid");
+        // Khali row (price 0 shoho) ignore hobe, vul dekhabe na.
+        if(!name&&!(price>0)&&!desc.value.trim()&&!role.value)return;
+        if(!name){n.classList.add("invalid");err="Shop item er name lagbe — incomplete row thik koro ba Remove koro.";return;}
+        if(name.length>80){n.classList.add("invalid");err="Shop item er name max 80 letter hobe.";return;}
+        if(desc.value.trim().length>200){desc.classList.add("invalid");err="Shop item \""+name+"\" er description max 200 letter hobe.";return;}
+        if(pr.value===""||isNaN(price)||price<0||price>100000000||Math.floor(price)!==price){pr.classList.add("invalid");err="Shop item \""+name+"\" er price hobe 0 theke 100000000 er moddhe purno number (0 = free).";return;}
+        var key=name.toLowerCase();
+        if(seen[key]){n.classList.add("invalid");err="Duplicate shop item: "+name+" — ekta name ekbar-i thakbe.";return;}
+        seen[key]=true;count++;
+      });
+      if(!err&&count>50)err="Shop item max 50ta thakbe — ekhon "+count+"ta ache, komiye Save dao.";
+      return err;});
+    function shopRow(item){
+      var r=el("div","shop-item");
+      var n=textInput(item.name,function(){});n.className="sh-name";n.placeholder="item name";n.setAttribute("aria-label","Shop item name");n.maxLength=80;
+      var pr=numInput(item.price,function(){},{min:0,max:100000000,step:1,ariaLabel:"Shop item price"});pr.className="sh-price";pr.placeholder="price";pr.required=false;
+      var role=el("select");role.className="sh-role";role.setAttribute("aria-label","Shop item role");var o=el("option",null,"— Role nai —");o.value="";role.appendChild(o);
+      var roleFound=false;
+      safeRoles().forEach(function(x){var op=el("option",null,x.name);op.value=x.id;if(String(x.id)===String(item.role_id))roleFound=true;role.appendChild(op);});
+      if(item.role_id&&!roleFound){
+        // Role delete hoye geleo ba unsafe holeo role_id chupchap clear
+        // hobe na: option hisebe rekhe deya hobe, owner nije bodlabe.
+        var existing=(DATA.server.roles||[]).filter(function(x){return String(x.id)===String(item.role_id);})[0];
+        var dop=el("option",null,existing?(existing.name+" (bot dite parbe na)"):"(deleted role)");
+        dop.value=item.role_id;role.appendChild(dop);
+      }
+      role.value=item.role_id||"";
+      var desc=textInput(item.description,function(){});desc.className="sh-desc";desc.placeholder="description";desc.setAttribute("aria-label","Shop item description");desc.maxLength=200;
+      var del=el("button","mini-btn","Remove");del.type="button";del.addEventListener("click",function(){wrap.remove();if(addShop)addShop.focus();});
+      r.appendChild(n);r.appendChild(pr);r.appendChild(role);r.appendChild(del);
+      var wrap=el("div","shop-wrap");wrap.appendChild(r);wrap.appendChild(desc);desc.style.marginBottom="12px";return [wrap];
+    }
+    shop.forEach(function(item){shopRow(item).forEach(function(r){b7.appendChild(r);});});
+    var addShop=el("button","mini-btn","+ Shop Item Add");addShop.type="button";addShop.addEventListener("click",function(){shopRow({name:"",price:0,role_id:"",description:""}).forEach(function(r){b7.insertBefore(r,addShop);});});b7.appendChild(addShop);
+    try{if(SESSION)localStorage.setItem("tpx-dash-guild",SESSION.guild_id);}catch(e){}
+  }
+  form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var c={guild_id:document.getElementById("dash-guild").value.replace(/\D/g,""),code:document.getElementById("dash-code").value.replace(/\D/g,"")};
+    if(!c.guild_id){msg.textContent="Server ID dao — owner er DM e Server ID ache.";return;}
+    if(c.code.length!==8){msg.textContent="Dashboard code hobe 8 digit — DM theke pura code ta boshao.";return;}
+    var btn=form.querySelector("button[type=submit]")||form.querySelector("button");
+    if(btn&&btn.disabled)return;
+    if(btn)btn.disabled=true;
+    msg.textContent="Dashboard khultesi...";
+    // Notun login mane notun generation: ager session er queued job ar
+    // response ekhon thekei stale, onno server e save jete parbe na.
+    var myGen=++sessionGen;
+    saveQueue.splice(0,saveQueue.length).forEach(function(j){j.resolve();});
+    // API url ready howar age login pathano hobe na.
+    apiReady.then(function(){
+      if(myGen!==sessionGen)return null;
+      return post("/api/owner/dashboard",c);
+    }).then(function(d){
+      if(!d||myGen!==sessionGen)return;
+      // Payload validate na hole SESSION bosbe na, render-o hobe na.
+      if(!validDashboard(d))throw new Error("Dashboard data thik nai. Bot online ache kina dekhe abar try koro, ba server e !dashboard diye notun code nao.");
+      SESSION={guild_id:c.guild_id,code:c.code,gen:myGen};
+      document.getElementById("dash-code").value="";
+      if(renderSafe(d))scheduleExpiry(d.expires_at||(d.server&&d.server.expires_at));
+    }).catch(function(e){
+      if(myGen!==sessionGen)return;
+      SESSION=null;panel.hidden=true;form.hidden=false;
+      msg.textContent=(e&&e.status===401)?"Code kaj kortese na ba expire hoye gese. Server e !dashboard diye notun code nao, tarpor ekhane boshao.":e.message;
+    }).then(function(){if(btn&&!SESSION)btn.disabled=false;});
+  });
+  document.getElementById("dash-lock").addEventListener("click",function(){
+    lockDashboard("Dashboard lock hoise. Abar khulte server e !dashboard diye notun code niye boshao.");
+  });
+  try{var g=localStorage.getItem("tpx-dash-guild");if(g)document.getElementById("dash-guild").value=g;}catch(e){}
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<!-- TARPONIX Launcher auto-update check -->
+<div id="tpx-update" role="status" aria-label="Notun update ache" hidden style="display:none;position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 24px));z-index:9999;background:#0d0c0a;color:#faf7ef;border:1px solid #5c4d22;border-radius:14px;padding:14px 16px;align-items:center;gap:12px;box-shadow:0 8px 28px rgba(0,0,0,.28);font-family:system-ui,-apple-system,'Segoe UI',sans-serif">
+  <div style="flex:1;min-width:0">
+    <div id="tpx-update-title" style="font-weight:800;font-size:15px">Update available</div>
+    <div id="tpx-update-notes" style="font-size:13px;opacity:.85;margin-top:2px">Notun version ready ache.</div>
+  </div>
+  <a id="tpx-update-btn" href="https://tarponix-bot.netlify.app/" style="flex:none;background:#d4af37;color:#1a1405;font-weight:800;font-size:14px;text-decoration:none;padding:10px 16px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center">Update</a>
+  <button id="tpx-update-later" type="button" aria-label="Pore update korbo" style="flex:none;background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer;padding:6px;min-width:44px;min-height:44px">×</button>
+</div>
+<script>
+(function(){
+  var APP_VERSION = "4.5";
+  // Niche bam pasher label sobsomoy cholti version-i dekhabe, server
+  // version na (update na korle purano label-i thik).
+  try{
+    var lvEl=document.querySelector(".app-version");if(lvEl)lvEl.textContent="TARPONIX v"+APP_VERSION;
+    var fvEl=document.getElementById("foot-version");if(fvEl)fvEl.textContent="v"+APP_VERSION;
+  }catch(e){}
+  var PLATFORM = "web"; // mobile | pc | web
+  if (PLATFORM === "web") PLATFORM = /Android|iPhone|iPad/i.test(navigator.userAgent) ? "mobile" : "pc";
+  // Hosted http(s) page e relative version.json/app.html; embedded
+  // shell (file:// / Capacitor) e absolute Netlify, jate auto-update
+  // embedded purano copy diye atke na jay.
+  function hostedHttp(){
+    try{return (location.protocol==="http:"||location.protocol==="https:")&&!window.Capacitor&&location.protocol!=="capacitor:";}catch(e){return false;}
+  }
+  var VERSION_URL = hostedHttp() ? "version.json" : "https://tarponix-bot.netlify.app/version.json";
+  var APP_URL = hostedHttp() ? "app.html" : "https://tarponix-bot.netlify.app/app.html";
+  function newer(a,b){ // a > b ?
+    var pa=String(a).trim().replace(/^v/i,"").split(".").map(function(n){return parseInt(n,10)||0;}), pb=String(b).trim().replace(/^v/i,"").split(".").map(function(n){return parseInt(n,10)||0;});
+    for(var i=0;i<Math.max(pa.length,pb.length);i++){
+      var x=pa[i]||0, y=pb[i]||0;
+      if(x!==y) return x>y;
+    }
+    return false;
+  }
+  function check(){
+    fetch(VERSION_URL + "?t=" + Date.now(), {cache:"no-store"})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(!d) return;
+        var info = d[PLATFORM] || d;
+        var latest = info.version || d.version;
+        if(!latest) return;
+        // Banner shudhu tokhon-i uthbe jokhon server version ei app er
+        // APP_VERSION er cheye notun. Somam ba purano hole stored version
+        // sync kore chup thakbe (downgrade banner na).
+        if(!newer(latest, APP_VERSION)){
+          try{ if(localStorage.getItem("tpx-content-version") !== APP_VERSION) localStorage.setItem("tpx-content-version", APP_VERSION); }catch(e){}
+          return;
+        }
+        try{
+          var dis=localStorage.getItem("tpx-update-dismissed")||"";
+          var disParts=dis.split("|"),disVer=disParts[0],disAt=parseInt(disParts[1],10)||0;
+          // Dismiss kora version tai hole 1 din por abar offer hobe;
+          // tar cheye notun version ashle ekhoni dekhabe.
+          if(disVer===latest&&Date.now()-disAt<24*60*60*1000)return;
+        }catch(e){}
+        var bar = document.getElementById("tpx-update");
+        document.getElementById("tpx-update-title").textContent = "Update available — v" + latest;
+        document.getElementById("tpx-update-notes").textContent = info.notes || d.notes || "Notun version ready ache. Update button e chap dao.";
+        var btn = document.getElementById("tpx-update-btn");
+        // binary:true hole reload e hobe na, platform download url e jabe.
+        // binary false/na thakle ager reload auto-update flow-i cholbe.
+        var isBinary = (info.binary===true)||(d.binary===true);
+        var binaryUrl = "";
+        if(isBinary){
+          var rawUrl = info.url||d.url||"";
+          if(typeof rawUrl==="string"&&rawUrl.indexOf("https://tarponix-bot.netlify.app/")===0)binaryUrl=rawUrl;
+          document.getElementById("tpx-update-notes").textContent += " Install kore update korte hobe.";
+        }
+        btn.href = isBinary ? (binaryUrl||"https://tarponix-bot.netlify.app/") : "#";
+        btn.onclick = function(ev){
+          if(isBinary){
+            if(window.TPX_HAS_UNSAVED&&window.TPX_HAS_UNSAVED()&&!window.confirm("Dashboard e unsaved edit ache. Update download korte gele unsaved edit hariye jete pare. Age save kore nao, naile OK chap diye download koro.")){ev.preventDefault();return;}
+            return;
+          }
+          ev.preventDefault();
+          if(btn.getAttribute("aria-disabled")==="true")return;
+          if(window.TPX_HAS_UNSAVED&&window.TPX_HAS_UNSAVED()){
+            if(!window.confirm("Dashboard e unsaved edit ache. Update korle page reload hobe ar unsaved edit hariye jete pare. Age save kore nao, naile OK chap diye update koro."))return;
+          }
+          btn.setAttribute("aria-disabled","true");
+          btn.textContent = "Updating...";
+          document.getElementById("tpx-update-title").textContent = "Auto update hoitese...";
+          document.getElementById("tpx-update-notes").textContent = "Notun version check kortesi, install lagbe na.";
+          var target = APP_URL + "?v=" + encodeURIComponent(latest) + "&t=" + Date.now();
+          // Age notun page ta sotti download kore verify koro; na hole
+          // purano cache muche offline app noshto kora hobe na.
+          fetch(target, {cache:"no-store"})
+            .then(function(r){ return r.ok ? r.text() : null; })
+            .then(function(html){
+              if(!html || html.indexOf("TARPONIX")<0 || html.indexOf('APP_VERSION = "'+latest+'"')<0){
+                throw new Error("verify fail");
+              }
+              try{ localStorage.setItem("tpx-content-version", latest); }catch(e){}
+              // Cache muche fela hobe na: notun page network theke asbe,
+              // ar offline hole purano cache fallback hisebe thakbe.
+              // Service worker nijei notun version cache kore purano
+              // cache tokhon-i muchbe jokhon notun ta ready.
+              location.replace(target);
+            })
+            .catch(function(){
+              btn.removeAttribute("aria-disabled");
+              btn.textContent = "Update";
+              document.getElementById("tpx-update-title").textContent = "Update available — v" + latest;
+              document.getElementById("tpx-update-notes").textContent = "Update download hoy nai, purano version-i cholche. Internet check kore abar Update chap dao.";
+            });
+        };
+        bar.hidden = false; bar.style.display = "flex";
+        document.getElementById("tpx-update-later").onclick = function(){
+          bar.hidden = true; bar.style.display = "none";
+          try{ localStorage.setItem("tpx-update-dismissed", latest+"|"+Date.now()); }catch(e){}
+        };
+      })
+      .catch(function(){ /* offline hole chup thakbe */ });
+  }
+  check();
+  // load e abar check na: ekbar-i fetch hobe, 30 minute por por check cholbe.
+  setInterval(check, 30*60*1000);
+})();
+</script>
+
+
+<script>
+(function(){
+  var TRUTH=["তোমার সবচেয়ে মজার ছোটবেলার স্মৃতি কোনটা?", "জীবনে সবচেয়ে বেশি হাসছো কোন ঘটনায়?", "তোমার প্রিয় খাবার কী, আর কেন?", "কোন গানটা শুনলেই মন ভালো হয়ে যায়?", "তুমি একদিনের জন্য সুপারহিরো হলে কী করতে?", "তোমার সবচেয়ে বড় স্বপ্ন কী?", "কোন জায়গায় ঘুরতে যেতে সবচেয়ে বেশি ইচ্ছা করে?", "তোমার প্রিয় বন্ধুর সবচেয়ে ভালো গুণ কোনটা?", "কোন সিনেমা বারবার দেখতে পারো?", "তুমি রান্না করতে পারো? পারলে সেরা রান্না কোনটা?", "তোমার ফোনে সবচেয়ে বেশি কোন অ্যাপ ব্যবহার করো?", "ছোটবেলায় বড় হয়ে কী হতে চাইতে?", "তোমার সবচেয়ে লজ্জার মজার ঘটনা কোনটা?", "কোন প্রাণী পুষতে ইচ্ছা করে?", "তুমি সকালের মানুষ না রাতের মানুষ?", "তোমার প্রিয় রং কোনটা?", "এক কোটি টাকা পেলে প্রথমে কী কিনতে?", "কোন বই বা গল্প তোমার খুব প্রিয়?", "তুমি কোন খেলায় সবচেয়ে ভালো?", "তোমার সবচেয়ে প্রিয় ঋতু কোনটা, কেন?", "কার গান বা ভিডিও দেখলে সবচেয়ে বেশি মজা পাও?", "তুমি কখনো হারিয়ে গেছো? গেলে কী হয়েছিল?", "তোমার সবচেয়ে প্রিয় উৎসব কোনটা?", "কোন খাবার একদম পছন্দ না?", "তুমি একা থাকলে কী করতে ভালোবাসো?", "তোমার জীবনের সেরা উপহার কোনটা ছিল?", "কোন ভাষা শিখতে ইচ্ছা করে?", "তুমি বৃষ্টি পছন্দ করো না রোদ?", "তোমার প্রিয় কার্টুন বা অ্যানিমে কোনটা?", "আজকের দিনে সবচেয়ে ভালো ঘটনা কোনটা?", "তুমি বন্ধুদের সাথে আড্ডায় কোন বিষয়ে বেশি কথা বলো?", "তোমার সবচেয়ে প্রিয় জায়গা বাড়ির কোন কোণটা?"], DARE=["১০ সেকেন্ডে নিজের নাম উল্টো করে বলো।", "প্রিয় গানের দুই লাইন গেয়ে শোনাও।", "এক মিনিট হাসি আটকে রাখার চেষ্টা করো।", "বন্ধুকে একটা মজার প্রশংসা করো।", "৫টা পুশ-আপ বা ১০বার লাফ দাও।", "নিজের প্রিয় খাবারের নাম দিয়ে ছোট ছড়া বানাও।", "এক মিনিট রোবটের মতো কথা বলো।", "চোখ বন্ধ করে নিজের নাম লেখার চেষ্টা করো।", "বন্ধুর নাম দিয়ে মজার ডাকনাম বানাও।", "৩০ সেকেন্ডে ১০টা প্রাণীর নাম বলো।", "নিজের হাসির সবচেয়ে মজার ভঙ্গি দেখাও।", "একটা কাগজে হৃদয় এঁকে দেখাও।", "প্রিয় সিনেমার একটা ডায়ালগ অভিনয় করে বলো।", "১০ থেকে ১ পর্যন্ত উল্টো গুনো, ভুল হলে আবার শুরু।", "এক মিনিট কারো দিকে না তাকিয়ে গল্প বলো।", "নিজেকে নিয়ে তিনটা ভালো কথা বলো।", "বন্ধুকে ধন্যবাদ জানিয়ে সুন্দর একটা মেসেজ পাঠাও।", "৩০ সেকেন্ডে যত পারো ফলের নাম বলো।", "একটা মজার মুখ বানিয়ে ৫ সেকেন্ড ধরে রাখো।", "নিজের প্রিয় গানের তালে হাততালি দাও।", "বাংলায় ১ থেকে ২০ পর্যন্ত দ্রুত গুনো।", "এক মিনিট পানির গ্লাস মাথায় না রেখে ব্যালান্সের অভিনয় করো।", "বন্ধুর পছন্দের রং অনুমান করে বলো।", "নিজের নামের প্রতিটা অক্ষর দিয়ে একটা করে শব্দ বলো।", "৩০ সেকেন্ডে নিজের ঘরের ৫টা জিনিসের নাম বলো।", "প্রিয় বন্ধুকে নিয়ে দুই লাইনের কবিতা বানাও।", "একটা প্রাণীর ডাক নকল করো।", "চেয়ারে বসে ১০বার পা নাড়াও আর গান গাও।", "নিজের সবচেয়ে মজার ছবির বর্ণনা দাও।", "বন্ধুদের সবাইকে একসাথে হাসানোর চেষ্টা করো।", "এক মিনিটে নিজের স্বপ্নের কথা বলো।", "হাত দিয়ে ছায়া-প্রাণী বানিয়ে দেখাও।"], lastKind="random", lastIdx=-1, played=0;
+  var kindEl=document.getElementById("td-kind"), textEl=document.getElementById("td-text"), countEl=document.getElementById("td-count");
+  if(!kindEl||!textEl) return;
+  function pick(kind){
+    if(kind==="random") kind=Math.random()<0.5?"truth":"dare";
+    var list=kind==="truth"?TRUTH:DARE, i;
+    do{ i=Math.floor(Math.random()*list.length); }while(list.length>1&&i===lastIdx);
+    lastIdx=i; lastKind=kind; played++;
+    kindEl.textContent=kind==="truth"?"Truth":"Dare";
+    textEl.textContent=list[i];
+    if(countEl) countEl.textContent="Khela hoise: "+played+" bar";
+  }
+  document.getElementById("td-truth").addEventListener("click",function(){pick("truth");});
+  document.getElementById("td-dare").addEventListener("click",function(){pick("dare");});
+  document.getElementById("td-random").addEventListener("click",function(){pick("random");});
+  document.getElementById("td-next").addEventListener("click",function(){pick(lastKind);});
+})();
+</script>
+</body>
+</html>

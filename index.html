@@ -1,45 +1,630 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<meta property="og:title" content="TARPONIX Download">
-<meta property="og:description" content="Install for Windows • Mobile Install">
-<meta property="og:image" content="http://unknown3239829.bot.cd/logo.png">
-<meta property="og:type" content="website">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#050505" />
+<meta name="description" content="TARPONIX Bot — Premium Discord Bot by HFX. Moderation, Antinuke, AutoMod, Verification, Tickets, Level, Giveaway. Buy Premium and download TARPONIX app.">
+<meta name="keywords" content="TARPONIX, TARPONIX Bot, Discord Bot, Premium Discord Bot, HFX">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="TARPONIX Bot">
+<meta property="og:description" content="Premium Discord Bot by HFX — Moderation, Antinuke, Verification, Tickets and more.">
+<meta property="og:image" content="https://tarponix-bot.netlify.app/logo.png">
+<meta property="og:url" content="https://tarponix-bot.netlify.app/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#d4af37">
-<title>TARPONIX Download</title>
-<link rel="icon" href="logo.png">
+<title>TARPONIX Bot Download</title>
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="manifest" href="manifest.json" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="TARPONIX" />
 <style>
-:root{--bg:#050505;--bg2:#0a0a0a;--gold:#d4af37;--gold2:#f5c542;--text:#f5ead0;--muted:#b8a888;--line:#3a2f14}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-.wrap{max-width:560px;width:100%;margin:0 auto;padding:40px 18px 60px;flex:1}
-.hero{text-align:center;padding:18px 0 8px}
-.hero img{width:140px;height:140px;border-radius:50%;border:3px solid var(--gold);object-fit:cover}
-h1{color:var(--gold2);margin:16px 0 4px;font-size:38px;letter-spacing:2px}
-.sub{color:var(--muted);margin:0 0 26px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px}
-.btn{display:block;width:100%;padding:16px;margin-top:14px;border:1px solid var(--gold);border-radius:12px;background:#1a1405;color:var(--gold2);font-size:18px;font-weight:bold;text-align:center;text-decoration:none;cursor:pointer;transition:background .2s ease-out}
-.btn:first-child{margin-top:0}
-.btn:hover{background:#2a2008}
-.ver{color:var(--muted);font-size:13px;padding:14px 18px}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;background:#050505;color:#faf7ef;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 24px calc(56px + env(safe-area-inset-bottom,0px))}
+  main{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:340px}
+  .logo{width:112px;height:112px;border-radius:28px;display:block;border:1px solid #5c4d22;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+  h1{margin:16px 0 0;font-size:30px;font-weight:800;letter-spacing:.02em;line-height:1.15}
+  .btn{margin-top:12px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 24px;background:#171410;color:#faf7ef;border:1px solid #5c4d22;border-radius:14px;font-size:16px;font-weight:700;text-decoration:none;transition:background-color 180ms ease-out}
+  .btn:first-of-type{margin-top:24px;background:#d4af37;color:#1a1405;border-color:#d4af37}
+  .btn:hover{border-color:#d4af37;color:#d4af37}.btn:first-of-type:hover{background:#f5c542;color:#1a1405}
+  .btn svg{width:20px;height:20px;flex:none}
+  .yt{margin-top:20px;color:#c9c2b4;font-size:15px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;transition:color 180ms ease-out}
+  .yt:hover{color:#d4af37}
+  .yt svg{width:18px;height:18px}
+  /* Netlify injected badge app/launcher e dekhabe na */
+  iframe#nl-badge-frame{display:none !important}
+  @media(prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+  .app-version{position:fixed;left:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));color:#9a927f;font-size:13px;font-weight:600;letter-spacing:.02em;pointer-events:none;user-select:none}
+
+  body{background:radial-gradient(760px 420px at 50% -100px,rgba(212,175,55,.16),transparent 62%),#050505;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:380px}
+  .logo{width:128px;height:128px;border-radius:32px;box-shadow:0 24px 56px rgba(0,0,0,.5)}
+  h1{margin-top:22px;font-size:36px;letter-spacing:-.02em}
+  .sub{margin:8px 0 0;color:#c9c2b4;font-size:16px;line-height:1.55}
+  .btn{min-height:56px;border-radius:16px;transition:background-color 200ms ease-out,border-color 200ms ease-out,color 200ms ease-out,transform 200ms ease-out}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:first-of-type{margin-top:28px;box-shadow:0 12px 32px rgba(212,175,55,.24)}
+  .app-version{background:rgba(5,5,5,.72);padding:4px 8px;border-radius:999px}
+  :focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+
+  /* ---------- v4.0 golden + black ---------- */
+  body{background:radial-gradient(760px 420px at 50% -100px,rgba(212,175,55,.18),transparent 62%),#050505;color:#faf7ef}
+  .logo{border:2px solid #d4af37;box-shadow:0 0 0 4px rgba(212,175,55,.14),0 24px 56px rgba(0,0,0,.65)}
+  h1{color:#f5c542;background:linear-gradient(180deg,#ffe9a8,#f5c542 45%,#b8860b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{color:#c9c2b4}
+  .btn{background:#171410;color:#faf7ef;border-color:#5c4d22}
+  .btn:first-of-type{background:linear-gradient(180deg,#f5c542,#d4af37);color:#1a1405;border-color:#f5c542;box-shadow:0 12px 32px rgba(212,175,55,.28)}
+  .btn:hover{border-color:#d4af37;color:#f5c542}
+  .btn:first-of-type:hover{background:linear-gradient(180deg,#ffe9a8,#f5c542);color:#1a1405}
+  .yt{color:#c9c2b4}.yt:hover{color:#f5c542}
+  .app-version{background:rgba(5,5,5,.78);color:#9a927f;border:1px solid rgba(212,175,55,.35)}
+  :focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+
+  /* ---------- v4.0 golden + black royal edition ---------- */
+  body{background:radial-gradient(900px 540px at 50% -160px,rgba(212,175,55,.24),transparent 64%),#050505}
+  main{max-width:420px}
+  .logo{width:148px;height:148px;border-radius:50%;border:2px solid #d4af37;box-shadow:0 0 0 6px #050505,0 0 0 8px rgba(212,175,55,.65),0 0 0 14px rgba(212,175,55,.12),0 30px 70px rgba(0,0,0,.7)}
+  h1{margin-top:34px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,9vw,46px);letter-spacing:.1em;line-height:1.12;background:linear-gradient(180deg,#fff6cf,#f5c542 48%,#8a6508);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:14px;color:#e9e1cb;line-height:1.6}
+  .sub::before,.sub::after{content:"";height:1px;width:44px;flex:none;background:linear-gradient(90deg,transparent,#d4af37)}
+  .sub::after{background:linear-gradient(90deg,#d4af37,transparent)}
+  .btn{min-height:58px;border-radius:999px;letter-spacing:.03em;background:rgba(20,17,11,.92);border-color:rgba(212,175,55,.55)}
+  .btn:first-of-type{margin-top:32px;background:linear-gradient(180deg,#ffe9a8,#f5c542 48%,#c9971c);color:#1a1405;border-color:#ffe9a8;box-shadow:0 14px 36px rgba(212,175,55,.32),inset 0 1px 0 rgba(255,255,255,.55)}
+  .btn:hover{border-color:#f5c542;color:#f5c542}
+  .btn:first-of-type:hover{background:linear-gradient(180deg,#fff3c4,#f5c542);color:#1a1405}
+  .yt{margin-top:24px;letter-spacing:.06em}
+  .app-version{border:1px solid rgba(212,175,55,.45);color:#e9e1cb}
+  @media(max-width:420px){.logo{width:120px;height:120px}main{max-width:340px}.sub::before,.sub::after{width:26px}}
+
+  /* ---------- Premium install gate (ON, plan: $2/1 month, $5/6 months, $20 lifetime) ---------- */
+  .premium-gate{margin-top:24px;width:100%;text-align:left;background:rgba(20,17,11,.92);border:1px solid rgba(212,175,55,.55);border-radius:20px;padding:22px}
+  .premium-gate[hidden]{display:none !important}
+  .premium-gate h2{margin:0;font-size:22px;color:#f5c542;letter-spacing:.02em}
+  .premium-gate .price{margin:6px 0 0;font-size:30px;font-weight:800;color:#faf7ef}
+  .premium-gate .price span{font-size:16px;font-weight:700;color:#c9c2b4}
+  .premium-gate .price-lifetime{margin:2px 0 0;font-size:20px;font-weight:800;color:#f5c542}
+  .premium-gate p{margin:10px 0 0;color:#c9c2b4;font-size:15px;line-height:1.55}
+  .pay-row,.plan-row{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .plan-label{margin-top:16px !important;font-weight:800;color:#e9e1cb !important}
+  .pay-btn,.plan-btn{min-height:50px;border-radius:999px;border:1px solid rgba(212,175,55,.55);background:#171410;color:#faf7ef;font-size:15px;font-weight:700;cursor:pointer;transition:background-color 200ms ease-out,border-color 200ms ease-out,color 200ms ease-out}
+  .pay-btn:hover,.pay-btn[aria-pressed="true"],.plan-btn:hover,.plan-btn[aria-pressed="true"]{border-color:#f5c542;color:#f5c542}
+  .pay-btn[aria-pressed="true"],.plan-btn[aria-pressed="true"]{background:rgba(212,175,55,.14)}
+  .premium-gate .contact{display:inline-flex;align-items:center;justify-content:center;margin-top:16px;width:100%;min-height:50px;padding:12px 20px;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#f5c542 48%,#c9971c);color:#1a1405;font-size:15px;font-weight:800;text-decoration:none}
+  .premium-gate .pay-note{min-height:1.55em}
+  .premium-gate .pay-number{font-size:22px;font-weight:800;letter-spacing:.04em;color:#f5c542;text-align:center}
+  /* Payment screenshot proof + preliminary AI check (browser-only, no auto-approve) */
+  .proof-box{margin-top:20px;padding-top:18px;border-top:1px solid rgba(212,175,55,.35)}
+  .proof-box h3{margin:0;font-size:18px;color:#f5c542}
+  .proof-box label{display:block;font-size:14px;font-weight:700;color:#e9e1cb;margin:14px 0 8px}
+  .proof-box input{width:100%;min-height:50px;padding:12px 14px;border-radius:14px;border:1px solid rgba(212,175,55,.45);background:#100d08;color:#faf7ef;font:inherit;font-size:15px}
+  .proof-box input[type="file"]{padding:10px 12px}
+  .proof-box input[aria-invalid="true"]{border-color:#e5484d}
+  .proof-preview{display:block;max-width:100%;max-height:320px;margin-top:12px;border-radius:14px;border:1px solid rgba(212,175,55,.45);object-fit:contain;background:#100d08}
+  .proof-preview[hidden]{display:none}
+  .proof-result{margin-top:14px;padding-top:12px;border-top:1px solid rgba(212,175,55,.25);color:#e9e1cb;font-size:14px;line-height:1.6;white-space:pre-line}
+  .proof-result[hidden]{display:none}
+  .proof-warn{color:#ffcf87}
+  /* Discord username: install er age obosshoi dite hobe (owner order 2026-12-30) */
+  .username-box{margin-top:24px;width:100%;text-align:left}
+  .username-box label{display:block;font-size:14px;font-weight:700;color:#e9e1cb;margin-bottom:8px}
+  .username-box input{width:100%;min-height:52px;padding:13px 16px;border-radius:14px;border:1px solid rgba(212,175,55,.55);background:rgba(20,17,11,.92);color:#faf7ef;font-size:16px;font-weight:600;outline:none}
+  .username-box input::placeholder{color:#9a927f;font-weight:500}
+  .username-box input:focus{border-color:#f5c542}
+  .username-box input[aria-invalid="true"]{border-color:#e5484d}
+  .username-error{display:none;margin:8px 0 0;color:#ff8589;font-size:14px;line-height:1.45}
+  .username-error.show{display:block}
+  .username-box label + input + label{margin-top:14px}
+  .account-note{margin:10px 0 0;color:#9a927f;font-size:13px;line-height:1.5}
+  .username-box + .btn{margin-top:14px}
+  /* Login-first: login na hole install buttons dekhabe na */
+  .login-title{margin:0 0 6px;font-size:24px;font-weight:800;color:#f5c542;text-align:center}
+  .login-sub{margin:0 0 18px;color:#c9c2b4;font-size:15px;line-height:1.5;text-align:center}
+  .login-btn{margin-top:16px;width:100%;min-height:56px;border-radius:999px;border:1px solid #ffe9a8;background:linear-gradient(180deg,#ffe9a8,#f5c542 48%,#c9971c);color:#1a1405;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 12px 32px rgba(212,175,55,.28)}
+  .login-btn:hover{background:linear-gradient(180deg,#fff3c4,#f5c542)}
+  #download-section{width:100%;display:flex;flex-direction:column;align-items:center}
+  #download-section[hidden],#login-section[hidden]{display:none !important}
+  .logged-in{margin-top:20px;color:#c9c2b4;font-size:14px;font-weight:600}
+  .logged-in strong{color:#f5c542}
+  .contact-msg{margin-top:16px}
+  .contact-msg label{display:block;font-size:14px;font-weight:700;color:#e9e1cb;margin-bottom:8px}
+  .contact-msg textarea{width:100%;min-height:118px;padding:12px 14px;border-radius:14px;border:1px solid rgba(212,175,55,.4);background:#100d08;color:#e9e1cb;font:inherit;font-size:14px;line-height:1.55;resize:vertical}
+  .copy-btn{margin-top:10px;width:100%;min-height:48px;border-radius:999px;border:1px solid rgba(212,175,55,.55);background:#171410;color:#faf7ef;font-size:15px;font-weight:700;cursor:pointer;transition:border-color 200ms ease-out,color 200ms ease-out}
+  .copy-btn:hover{border-color:#f5c542;color:#f5c542}
+
+  .approved-install{margin-top:20px;width:100%;text-align:center;background:rgba(20,17,11,.92);border:1px solid rgba(212,175,55,.55);border-radius:20px;padding:20px}
+  .approved-install[hidden]{display:none!important}
+  .approved-install h2{margin:0;font-size:20px;color:#f5c542}
+  .approved-install p{color:#c9c2b4;font-size:14px;line-height:1.5}
+  .approved-install .btn{width:100%}
+  .approved-install .btn.selected{border-color:#ffe9a8;color:#f5c542;background:rgba(212,175,55,.16)}
+  .approve-note{margin-top:12px;color:#ffcf87;font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hero">
-    <img src="logo.png" alt="TARPONIX">
-    <h1>TARPONIX</h1>
-    <p class="sub">Discord Bot App Download</p>
+<noscript><div style="position:fixed;top:0;left:0;right:0;z-index:10;padding:24px;text-align:center;font-family:system-ui,sans-serif;background:#050505;color:#faf7ef">TARPONIX app chalate JavaScript on korte hobe. Browser settings theke JavaScript allow kore page reload dao.</div></noscript>
+<main>
+  <img class="logo" src="icons/icon-512.png" alt="TARPONIX" />
+  <h1>TARPONIX Bot Download</h1>
+  <p class="sub">Golden black royal app — Windows ba Mobile, ek tap e install.</p>
+  <section id="login-section" aria-labelledby="login-title">
+  <div class="username-box">
+    <h2 class="login-title" id="login-title">Login / Sign in</h2>
+    <p class="login-sub">Age login koro, tarpor download / install button dekhabe.</p>
+    <label for="account-id">Username / Email dao</label>
+    <input id="account-id" name="account-id" type="text" placeholder="Discord username ba email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="64" aria-describedby="account-error" />
+    <label for="account-password">Password dao</label>
+    <input id="account-password" name="account-password" type="password" placeholder="Komse kom 6 character" autocomplete="current-password" maxlength="64" aria-describedby="account-error" />
+    <p class="username-error" id="account-error" role="alert"></p>
+    <p class="account-note">Prothombar dile ei browser ei account save hobe, porer bar same password dite hobe. Note: eta ekhono real server login na — password sudhu tomar browser e save thake, owner ke password kokhonoi pathabe na.</p>
+    <button class="login-btn" id="login-button" type="button">Login / Sign in</button>
   </div>
-  <div class="card">
-    <a class="btn" href="https://tarponix-bot.netlify.app/TARPONIX-Launcher-Setup.exe" download>Install for Windows</a>
-    <a class="btn" href="https://tarponix-bot.netlify.app/TARPONIX.apk" download>Mobile Install</a>
-  </div>
-</div>
-<div class="ver">TARPONIX v4.5</div>
+  </section>
+  <section id="download-section" hidden>
+  <p class="logged-in" id="logged-in"></p>
+  <a class="btn" href="https://tarponix-bot.netlify.app/TARPONIX-Launcher-Setup.exe" download data-install="windows">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+    Install for Windows
+  </a>
+  <a class="btn" href="https://tarponix-bot.netlify.app/TARPONIX.apk" download data-install="mobile">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+    Mobile Install
+  </a>
+  <a class="yt" href="https://www.youtube.com/@hfx0.7" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+    YouTube
+  </a>
+  <!-- Premium install gate: ON (plan $2/1 mash, $5/6 mash, $20 lifetime), install click korle gate dekhabe, download hobe na. -->
+  <section class="premium-gate" id="premium-gate" hidden aria-labelledby="premium-gate-title">
+    <h2 id="premium-gate-title">TARPONIX Premium</h2>
+    <p class="price">$2 <span>/ 1 month</span></p>
+    <p class="price-lifetime">$5 / 6 months &nbsp;·&nbsp; Lifetime $20</p>
+    <p>Install korte Premium lagbe — 1 mash $2, 6 mash $5, lifetime $20, sob feature.</p>
+    <p><strong>Renew discount: 20% off</strong> — 1 mash renew $1.60 (regular $2), 6 mash renew $4 (regular $5). Lifetime $20, renew lage na. Premium server e buyer <strong>💎 Premium</strong> badge role pabe.</p>
+    <p><strong>Payment proof kivabe pathabe:</strong><br />
+    1. Niche plan select kore bKash select koro, tarpor Buy Now click korlei bKash number dekhabe — oi number e pay koro. Nagad / Rocket hole owner HFX er kach theke number nao.<br />
+    2. Payment er <strong>screenshot</strong> nao — amount, date/time ar <strong>TrxID</strong> jeno clear dekha jay (full number / PIN kokhonoi pathabe na). Niche screenshot upload kore amount, date/time ar TrxID likhe AI check koro.<br />
+    3. Nicher message copy kore screenshot + TrxID shoho owner HFX ke Discord e pathao. Message e tomar Discord username, server name/ID ar plan obosshoi likhbe.<br />
+    4. Owner payment check kore tomar username / server unlock kore dibe, bot DM e janiye dibe.</p>
+    <p class="plan-label">Plan select koro:</p>
+    <div class="plan-row" role="group" aria-label="Premium plan">
+      <button class="plan-btn" type="button" data-plan="1 month — $2" aria-pressed="false">1 Month — $2</button>
+      <button class="plan-btn" type="button" data-plan="6 months — $5" aria-pressed="false">6 Months — $5</button>
+      <button class="plan-btn" type="button" data-plan="Lifetime — $20" aria-pressed="false">Lifetime — $20</button>
+    </div>
+    <div class="pay-row" role="group" aria-label="Payment method">
+      <button class="pay-btn" type="button" data-pay="bKash" aria-pressed="false">bKash diye Buy</button>
+      <button class="pay-btn" type="button" data-pay="Nagad" aria-pressed="false">Nagad diye Buy</button>
+      <button class="pay-btn" type="button" data-pay="Rocket" aria-pressed="false">Rocket diye Buy</button>
+    </div>
+    <p class="pay-note" id="premium-pay-note" aria-live="polite"></p>
+    <button class="copy-btn" id="buy-now" type="button" hidden>Buy Now</button>
+    <p class="pay-number" id="premium-pay-number" hidden aria-live="polite"></p>
+    <div class="proof-box" id="proof-box">
+      <h3>Payment screenshot proof</h3>
+      <p>Pay korar por screenshot upload koro, tarpor screenshot e jeta ache thik sei amount, date/time ar TrxID likho.</p>
+      <label for="proof-screenshot">Screenshot upload koro</label>
+      <input id="proof-screenshot" type="file" accept="image/*" />
+      <img class="proof-preview" id="proof-preview" alt="Payment screenshot preview" hidden />
+      <label for="proof-amount">Amount (taka)</label>
+      <input id="proof-amount" type="number" inputmode="decimal" min="0" step="any" placeholder="Jemon: 250" />
+      <label for="proof-datetime">Payment date / time</label>
+      <input id="proof-datetime" type="datetime-local" />
+      <label for="proof-trxid">TrxID</label>
+      <input id="proof-trxid" type="text" placeholder="Screenshot er TrxID likho" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="32" />
+      <button class="copy-btn" id="proof-check" type="button">Screenshot AI check koro</button>
+      <div class="proof-result" id="proof-result" aria-live="polite" hidden></div>
+      <p class="proof-warn"><strong>Warning:</strong> AI check sudhu screenshot file ar lekha amount/date/TrxID er format preliminary check kore. Screenshot sotti naki fake, taka sotti geche kina — eta guarantee korte pare na. Auto approve hobe na; final check owner HFX kore unlock dibe. Screenshot owner ke Discord e obosshoi pathate hobe.</p>
+    </div>
+    <div class="contact-msg">
+      <label for="contact-message">Owner ke pathanor message (username shoho)</label>
+      <textarea id="contact-message" readonly></textarea>
+      <button class="copy-btn" id="copy-message" type="button">Message copy koro</button>
+    </div>
+    <a class="contact" id="owner-contact" href="https://discord.gg/55SP4KngY" target="_blank" rel="noopener">Owner HFX ke Discord e contact koro</a>
+  </section>
+  <section class="approved-install" id="approved-install" hidden>
+    <h2>Install permission ache ✅</h2>
+    <p>Owner approve koreche — buy/payment lagbe na. Mobile hole Mobile Install, PC hole Install for Windows chap dao.</p>
+    <a class="btn" id="approved-mobile" href="https://tarponix-bot.netlify.app/TARPONIX.apk" download>Mobile Install</a>
+    <a class="btn" id="approved-windows" href="https://tarponix-bot.netlify.app/TARPONIX-Launcher-Setup.exe" download>Install for Windows</a>
+    <p class="approve-note" id="approve-note" hidden></p>
+  </section>
+  </section>
+
+</main>
+<div class="app-version" aria-label="App version">TARPONIX v4.5</div>
+<script>
+  var APP_VERSION = "4.5";
+  // Premium install gate ON: plan $2/1 mash + $5/6 mash + $20 lifetime.
+  // Install button e Premium pay card ashbe, direct download hobe na.
+  var PREMIUM_INSTALL_ENABLED = true;
+  // Owner permission allowlist: ei email diye login korle Premium gate bypass,
+  // Mobile + Windows direct install hobe (owner order 2026-12-30).
+  var INSTALL_ALLOWLIST = ['fatema12348079@gmail.com'];
+  (function () {
+    var gate = document.getElementById('premium-gate');
+    var usernameInput = document.getElementById('account-id');
+    var passwordInput = document.getElementById('account-password');
+    var usernameError = document.getElementById('account-error');
+    var messageBox = document.getElementById('contact-message');
+    var copyBtn = document.getElementById('copy-message');
+    var contactLink = document.getElementById('owner-contact');
+    var loginSection = document.getElementById('login-section');
+    var downloadSection = document.getElementById('download-section');
+    var loginButton = document.getElementById('login-button');
+    var loggedIn = document.getElementById('logged-in');
+    var isLoggedIn = false;
+    if (!gate || !usernameInput || !passwordInput) return;
+    var note = document.getElementById('premium-pay-note');
+    var buyNowBtn = document.getElementById('buy-now');
+    var payNumber = document.getElementById('premium-pay-number');
+    var proofFile = document.getElementById('proof-screenshot');
+    var proofPreview = document.getElementById('proof-preview');
+    var proofAmount = document.getElementById('proof-amount');
+    var proofDatetime = document.getElementById('proof-datetime');
+    var proofTrxId = document.getElementById('proof-trxid');
+    var proofCheckBtn = document.getElementById('proof-check');
+    var proofResult = document.getElementById('proof-result');
+    var proofCheckSummary = 'AI check kora hoy nai';
+    var PAY_NUMBERS = { bKash: '01710170295' };
+    var selectedPlatform = '';
+    var selectedPay = '';
+    var selectedPlan = '';
+    var STORAGE_KEY = 'tarponix_account_id';
+    var PASS_KEY = 'tarponix_account_pass_hash';
+    var LEGACY_KEY = 'tarponix_discord_username';
+
+    function normalizeUsername(value) {
+      var v = String(value || '').trim().toLowerCase();
+      // Email hole @ thakbe, Discord username hole shamner @ kete jabe.
+      if (v.indexOf('@') > 0) return v;
+      return v.replace(/^@+/, '');
+    }
+    function validUsername(value) {
+      // Email, ba Discord username: 2-32 character, letter, number, dot, underscore.
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return true;
+      return /^[a-z0-9._]{2,32}$/.test(value) && value.indexOf('..') === -1;
+    }
+    function passHash(id, password) {
+      // Plain password save hobe na. Eta real server auth na, sudhu ei browser er local check.
+      var str = id + '|' + password, h1 = 5381, h2 = 52711;
+      for (var i = 0; i < str.length; i++) {
+        var c = str.charCodeAt(i);
+        h1 = ((h1 * 33) ^ c) >>> 0;
+        h2 = ((h2 * 31) + c) >>> 0;
+      }
+      return h1.toString(16) + '-' + h2.toString(16);
+    }
+    function showError(text) {
+      if (usernameError) {
+        usernameError.textContent = text;
+        usernameError.classList.toggle('show', !!text);
+      }
+      usernameInput.setAttribute('aria-invalid', text ? 'true' : 'false');
+      passwordInput.setAttribute('aria-invalid', text ? 'true' : 'false');
+    }
+    // Username/email + password thik thakle save kore id dibe, na hole error dekhiye '' dibe.
+    function requireUsername(focus) {
+      var username = normalizeUsername(usernameInput.value);
+      if (!username) {
+        showError('Age username / email dao, tarpor Login / Sign in e click koro.');
+        if (focus) { usernameInput.focus(); usernameInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        return '';
+      }
+      if (!validUsername(username)) {
+        showError('Sothik username / email dao (Discord username ba email).');
+        if (focus) { usernameInput.focus(); usernameInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        return '';
+      }
+      var password = passwordInput.value || '';
+      if (password.length < 6) {
+        showError('Password dao (komse kom 6 character), tarpor Login / Sign in e click koro.');
+        if (focus) { passwordInput.focus(); passwordInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        return '';
+      }
+      // Age ei browser e save kora account thakle password milte hobe.
+      try {
+        var accounts = {};
+        try { accounts = JSON.parse(localStorage.getItem('tarponix_accounts') || '{}'); } catch (e) { accounts = {}; }
+        var savedId = localStorage.getItem(STORAGE_KEY);
+        var savedHash = accounts[username] || (savedId === username ? localStorage.getItem(PASS_KEY) : null);
+        if (savedHash && savedHash !== passHash(username, password) && !isAllowlisted(username)) {
+          showError('Password mile nai. Age jeta diyechile setai dao.');
+          if (focus) { passwordInput.focus(); passwordInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          return '';
+        }
+        accounts[username] = passHash(username, password);
+        localStorage.setItem('tarponix_accounts', JSON.stringify(accounts));
+        localStorage.setItem(STORAGE_KEY, username);
+        localStorage.setItem(PASS_KEY, passHash(username, password));
+        localStorage.setItem(LEGACY_KEY, username);
+      } catch (e) {}
+      showError('');
+      usernameInput.value = username;
+      return username;
+    }
+    function updateMessage() {
+      if (!messageBox) return;
+      var username = normalizeUsername(usernameInput.value) || '(username / email dao)';
+      messageBox.value =
+        'Assalamu alaikum bhai, ami TARPONIX Premium nite chai.\n' +
+        'Username / Email: ' + username + '\n' +
+        'Install: ' + (selectedPlatform || 'Windows / Mobile') + '\n' +
+        'Payment: ' + (selectedPay || 'bKash / Nagad / Rocket') + '\n' +
+         'Plan: ' + (selectedPlan || '(plan select koro: 1 Month $2 / 6 Months $5 / Lifetime $20)') + ' (renew e 20% discount, 1 mash renew $1.60, 6 mash renew $4)\n' +
+        'Amar server name / ID: (ekhane likho)\n' +
+        'Amount: ' + ((proofAmount && proofAmount.value) ? proofAmount.value + ' taka' : '(amount likho)') + '\n' +
+        'Payment date/time: ' + ((proofDatetime && proofDatetime.value) ? proofDatetime.value.replace('T', ' ') : '(date/time likho)') + '\n' +
+        'TrxID: ' + ((proofTrxId && proofTrxId.value.trim()) ? proofTrxId.value.trim().toUpperCase() : '(payment er TrxID ekhane likho)') + '\n' +
+        'Screenshot AI preliminary check: ' + proofCheckSummary + ' (eta guarantee na, owner final check korbe)\n' +
+        'Payment er screenshot attach kore pathacchi (amount + date/time + TrxID shoho). Check kore amar username / server unlock kore dio.';
+    }
+
+    // Age save kora username/email thakle bosiye dao (password bosano hobe na).
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+      if (saved) usernameInput.value = saved;
+    } catch (e) {}
+    updateMessage();
+
+    usernameInput.addEventListener('input', function () {
+      showError('');
+      updateMessage();
+    });
+    usernameInput.addEventListener('change', function () {
+      var username = normalizeUsername(usernameInput.value);
+      if (validUsername(username)) usernameInput.value = username;
+      updateMessage();
+    });
+    passwordInput.addEventListener('input', function () { showError(''); });
+
+    function approvedIds() {
+      var seen = {}, out = [];
+      INSTALL_ALLOWLIST.forEach(function (id) {
+        var n = normalizeUsername(id);
+        if (n && validUsername(n) && !seen[n]) { seen[n] = true; out.push(n); }
+      });
+      return out;
+    }
+    function isAllowlisted(username) {
+      return approvedIds().indexOf(normalizeUsername(username)) !== -1 || (typeof isServerApproved === 'function' && isServerApproved(username));
+    }
+    var currentLoginId = '';
+    var APPROVE_API = 'https://geography-lyricism-substance.ngrok-free.dev/api/install/check';
+    var serverApprovedFor = '', serverApproved = false, approveCheckFailed = false;
+    function checkServerApproval(id) {
+      var identity = normalizeUsername(id);
+      if (!validUsername(identity)) return Promise.resolve(false);
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 7000) : null;
+      return fetch(APPROVE_API, {method:'POST', headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'1'}, body:JSON.stringify({identity:identity}), signal: ctrl ? ctrl.signal : undefined})
+        .then(function(r){ if(timer)clearTimeout(timer); return r.json(); })
+        .then(function(d){
+          approveCheckFailed = false;
+          serverApprovedFor = identity;
+          serverApproved = !!(d && d.approved === true);
+          if (currentLoginId === identity) refreshApprovedUI();
+          return serverApproved;
+        })
+        .catch(function(){
+          if(timer)clearTimeout(timer);
+          approveCheckFailed = true;
+          serverApprovedFor = identity; serverApproved = false;
+          var an=document.getElementById('approve-note');
+          if (an && currentLoginId === identity && !isAllowlisted(identity)) { an.hidden=false; an.textContent='Approve check server e connect hoy nai. Internet check kore abar Install chap dao — approve thakle buy dekhabe na.'; }
+          return false;
+        });
+    }
+    function isServerApproved(id){ return serverApproved && serverApprovedFor === normalizeUsername(id); }
+    function refreshApprovedUI() {
+      // Approved hole buy/payment gate kokhonoi dekhabe na,
+      // niche Mobile + PC Install thakbe.
+      var ai = document.getElementById('approved-install');
+      if (currentLoginId && isAllowlisted(currentLoginId)) {
+        gate.hidden = true;
+        if (ai) ai.hidden = false;
+        if (loggedIn) {
+          loggedIn.innerHTML = 'Login hoyeche: <strong></strong> — Install permission ache, Mobile / Windows direct install korte parbe. Buy/payment lagbe na.';
+          var st = loggedIn.querySelector('strong'); if (st) st.textContent = currentLoginId;
+        }
+      } else if (ai) {
+        ai.hidden = true;
+      }
+    }
+    function doLogin() {
+      var username = requireUsername(true);
+      if (!username) return false;
+      isLoggedIn = true;
+      currentLoginId = username;
+      if (isAllowlisted(username)) gate.hidden = true;
+      if (loginSection) loginSection.hidden = true;
+      if (downloadSection) downloadSection.hidden = false;
+      if (loggedIn) loggedIn.innerHTML = 'Login hoyeche: <strong></strong>' + (isAllowlisted(username) ? ' — Install permission ache, Mobile / Windows direct install korte parbe.' : '');
+      if (loggedIn && loggedIn.querySelector('strong')) loggedIn.querySelector('strong').textContent = username;
+      refreshApprovedUI();
+      updateMessage();
+      checkServerApproval(username);
+      return true;
+    }
+    if (loginButton) loginButton.addEventListener('click', doLogin);
+    [usernameInput, passwordInput].forEach(function (input) {
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } });
+    });
+
+    document.querySelectorAll('[data-install]').forEach(function (btn) {
+      btn.addEventListener('click', async function (e) {
+        e.preventDefault();
+        // Login chara install / payment card e jawa jabe na.
+        if (!isLoggedIn && !doLogin()) { gate.hidden = true; return; }
+        // Logged-in id tai final.
+        var loginId = (isLoggedIn && currentLoginId) ? currentLoginId : requireUsername(true);
+        if (!loginId) { gate.hidden = true; return; }
+        selectedPlatform = btn.getAttribute('data-install') === 'mobile' ? 'Mobile' : 'Windows';
+        updateMessage();
+        currentLoginId = loginId;
+        var am=document.getElementById('approved-mobile'), aw=document.getElementById('approved-windows');
+        if(am)am.classList.toggle('selected', selectedPlatform==='Mobile');
+        if(aw)aw.classList.toggle('selected', selectedPlatform==='Windows');
+        if (!isAllowlisted(loginId)) await checkServerApproval(loginId);
+        if (!PREMIUM_INSTALL_ENABLED || isAllowlisted(loginId)) {
+          // Premium off, ba owner approve (server) hole direct download, buy ashbe na.
+          gate.hidden = true;
+          refreshApprovedUI();
+          window.location.href = btn.getAttribute('href');
+          return;
+        }
+        gate.hidden = false;
+        if (approveCheckFailed && note) note.textContent = 'Approve check server e connect hoy nai. Approve kora thakle internet check kore abar Install chap dao.';
+        gate.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+    function requirePlan() {
+      if (selectedPlan) return true;
+      if (note) note.textContent = 'Age plan select koro: 1 Month $2 / 6 Months $5 / Lifetime $20.';
+      var first = gate.querySelector('[data-plan]'); if (first) first.scrollIntoView({behavior:'smooth',block:'center'});
+      return false;
+    }
+    gate.querySelectorAll('[data-plan]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        gate.querySelectorAll('[data-plan]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        btn.setAttribute('aria-pressed', 'true');
+        selectedPlan = btn.getAttribute('data-plan');
+        updateMessage();
+        if (payNumber) payNumber.hidden = true;
+        if (buyNowBtn) buyNowBtn.hidden = !selectedPay;
+        if (note) note.textContent = 'Plan select hoyeche: ' + selectedPlan + '. Ekhon payment method select koro.';
+      });
+    });
+    gate.querySelectorAll('[data-pay]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!requireUsername(true) || !requirePlan()) return;
+        gate.querySelectorAll('[data-pay]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        btn.setAttribute('aria-pressed', 'true');
+        selectedPay = btn.getAttribute('data-pay');
+        updateMessage();
+        if (payNumber) payNumber.hidden = true;
+        if (buyNowBtn) buyNowBtn.hidden = false;
+        if (note) note.textContent = selectedPay + ' select hoyeche. Ekhon Buy Now click koro.';
+      });
+    });
+    if (buyNowBtn) {
+      buyNowBtn.addEventListener('click', function () {
+        if (!requireUsername(true) || !requirePlan()) return;
+        if (!selectedPay) { if (note) note.textContent = 'Age payment method select koro.'; return; }
+        updateMessage();
+        // Buy Now click e join server e jabe na — sudhu number / note dekhabe.
+        if (PAY_NUMBERS[selectedPay]) {
+          if (payNumber) { payNumber.textContent = selectedPay + ' number: ' + PAY_NUMBERS[selectedPay]; payNumber.hidden = false; }
+          if (note) note.textContent = 'Ei ' + selectedPay + ' number e ' + selectedPlan + ' er taka pay koro. Pay kore screenshot + TrxID shoho nicher message owner HFX ke pathao, unlock hoye jabe.';
+        } else {
+          if (payNumber) payNumber.hidden = true;
+          if (note) note.textContent = selectedPay + ' number pete owner HFX ke Discord e contact koro. Nicher message copy kore pathao, pay kore screenshot / TrxID dile unlock hobe.';
+        }
+      });
+    }
+    // Screenshot proof: browser-only preliminary check. Static page theke
+    // bKash/Nagad/Rocket payment sotti geche kina verify kora jay na,
+    // tai auto approve na — owner final check kore unlock dibe.
+    var proofObjectUrl = '';
+    function setProofInvalid(input, invalid) {
+      if (input) input.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+    }
+    if (proofFile) {
+      proofFile.addEventListener('change', function () {
+        var file = proofFile.files && proofFile.files[0];
+        proofCheckSummary = 'AI check kora hoy nai';
+        if (proofResult) proofResult.hidden = true;
+        if (proofObjectUrl) { URL.revokeObjectURL(proofObjectUrl); proofObjectUrl = ''; }
+        if (file && /^image\//.test(file.type) && proofPreview) {
+          proofObjectUrl = URL.createObjectURL(file);
+          proofPreview.src = proofObjectUrl;
+          proofPreview.hidden = false;
+        } else if (proofPreview) {
+          proofPreview.removeAttribute('src');
+          proofPreview.hidden = true;
+        }
+        updateMessage();
+      });
+    }
+    [proofAmount, proofDatetime, proofTrxId].forEach(function (input) {
+      if (!input) return;
+      input.addEventListener('input', function () {
+        setProofInvalid(input, false);
+        proofCheckSummary = 'AI check kora hoy nai';
+        if (proofResult) proofResult.hidden = true;
+        updateMessage();
+      });
+    });
+    if (proofCheckBtn) {
+      proofCheckBtn.addEventListener('click', function () {
+        if (!requireUsername(true) || !requirePlan()) return;
+        var lines = [], problems = 0;
+        var file = proofFile && proofFile.files && proofFile.files[0];
+        if (!file) { lines.push('✗ Screenshot upload kora hoy nai.'); problems++; setProofInvalid(proofFile, true); }
+        else if (!/^image\//.test(file.type)) { lines.push('✗ Upload kora file ta image na.'); problems++; setProofInvalid(proofFile, true); }
+        else if (file.size > 10 * 1024 * 1024) { lines.push('✗ Screenshot 10 MB er beshi boro.'); problems++; setProofInvalid(proofFile, true); }
+        else if (file.size < 5 * 1024) { lines.push('⚠ Screenshot file khub choto, lekha clear nao hote pare.'); setProofInvalid(proofFile, false); }
+        else { lines.push('✓ Screenshot image upload hoyeche (' + Math.max(1, Math.round(file.size / 1024)) + ' KB).'); setProofInvalid(proofFile, false); }
+
+        var amount = proofAmount ? parseFloat(proofAmount.value) : NaN;
+        if (!isFinite(amount) || amount <= 0) { lines.push('✗ Sothik amount likho.'); problems++; setProofInvalid(proofAmount, true); }
+        else { lines.push('✓ Amount lekha ache: ' + amount + ' taka. Plan: ' + selectedPlan + ' — amount plan er sathe mile kina owner check korbe.'); setProofInvalid(proofAmount, false); }
+
+        var when = proofDatetime && proofDatetime.value ? new Date(proofDatetime.value) : null;
+        if (!when || isNaN(when.getTime())) { lines.push('✗ Payment date/time dao.'); problems++; setProofInvalid(proofDatetime, true); }
+        else if (when.getTime() > Date.now() + 5 * 60 * 1000) { lines.push('✗ Date/time future e ache, thik kore dao.'); problems++; setProofInvalid(proofDatetime, true); }
+        else if (Date.now() - when.getTime() > 7 * 24 * 60 * 60 * 1000) { lines.push('⚠ Payment 7 din er beshi purano dekhacche, owner ke karon bolo.'); setProofInvalid(proofDatetime, false); }
+        else { lines.push('✓ Date/time thik format e ache: ' + proofDatetime.value.replace('T', ' ') + '.'); setProofInvalid(proofDatetime, false); }
+
+        var trxid = proofTrxId ? proofTrxId.value.trim().toUpperCase() : '';
+        if (proofTrxId) proofTrxId.value = trxid;
+        if (!/^[A-Z0-9]{8,20}$/.test(trxid)) { lines.push('✗ TrxID sothik format e likho (8-20 letter/number, space chara).'); problems++; setProofInvalid(proofTrxId, true); }
+        else { lines.push('✓ TrxID format thik ache: ' + trxid + '.'); setProofInvalid(proofTrxId, false); }
+
+        if (!selectedPay) { lines.push('⚠ Payment method select kora hoy nai.'); }
+        else { lines.push('✓ Payment method: ' + selectedPay + '.'); }
+
+        proofCheckSummary = problems ? ('problem ache (' + problems + ' ta jinish thik korte hobe)') : 'amount/date/TrxID format thik ache';
+        lines.push('');
+        lines.push(problems ? 'Result: Uporer problem gula thik kore abar check koro.' : 'Result: Preliminary check pass — ekhon message copy kore screenshot shoho owner HFX ke Discord e pathao.');
+        lines.push('Warning: Ei AI check screenshot sotti/fake ba taka sotti geche kina guarantee korte pare na. Auto approve hobe na; owner final check kore unlock dibe.');
+        if (proofResult) { proofResult.textContent = lines.join('\n'); proofResult.hidden = false; proofResult.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        updateMessage();
+      });
+    }
+    if (copyBtn && messageBox) {
+      copyBtn.addEventListener('click', function () {
+        if (!requireUsername(true) || !requirePlan()) return;
+        updateMessage();
+        function done() { copyBtn.textContent = 'Copy hoye geche'; setTimeout(function () { copyBtn.textContent = 'Message copy koro'; }, 2000); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(messageBox.value).then(done, function () {
+            messageBox.focus(); messageBox.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            done();
+          });
+        } else {
+          messageBox.focus(); messageBox.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          done();
+        }
+      });
+    }
+    if (contactLink) {
+      contactLink.addEventListener('click', function (e) {
+        if (!requireUsername(true) || !requirePlan()) e.preventDefault();
+      });
+    }
+
+  })();
+  // Label cholti version-i dekhabe, server version na.
+  document.querySelector('.app-version').textContent = 'TARPONIX v' + APP_VERSION;
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(function(){}));
+  }
+</script>
 </body>
 </html>
