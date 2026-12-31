@@ -17,6 +17,7 @@
 <meta name="twitter:description" content="6 Months Plan Download • 183 din • Install for Windows • Mobile Install">
 <meta name="twitter:image" content="https://unknown3239829.bot.cd/logo.png">
 <meta name="theme-color" content="#d4af37">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>TARPONIX Download — 6 Months</title>
 <link rel="icon" href="logo.png">
 <style>
@@ -56,13 +57,13 @@ input:focus{border-color:var(--gold)}
     <input id="ident" placeholder="username ba email" autocomplete="username">
     <button class="btn" id="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>Check Kore Download Kholo</button>
     <div id="dl" style="display:none">
-      <a class="btn" href="TARPONIX-Launcher-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Install for Windows</a>
-      <a class="btn" href="TARPONIX.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>Mobile Install</a>
+      <a class="btn" id="dl-windows" href="https://tarponix-bot.netlify.app/TARPONIX-Launcher-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Install for Windows</a>
+      <a class="btn" id="dl-mobile" href="https://tarponix-bot.netlify.app/TARPONIX.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>Mobile Install</a>
     </div>
     <p id="msg">Approve kora username/email dilei download khulbe. Expire hole link + dashboard LOCK — EXPIRED hoye jabe.</p>
   </div>
 </div>
-<div class="ver">TARPONIX v4.5</div>
+<div class="ver" id="ver">TARPONIX v4.5 • Auto update on — ei link-ei latest version ashbe</div>
 <script>
 var PLAN="6mo";
 document.getElementById("check").onclick=function(){
@@ -81,6 +82,71 @@ document.getElementById("check").onclick=function(){
  }).catch(function(){msg.textContent="Server check hoy nai, ektu por abar try koro.";});
 };
 document.getElementById("ident").addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("check").click();});
+</script>
+<script>
+// Auto update: version.json-e notun app version asle ei same link-ei
+// page nijei latest load korbe (link kokhono change hobe na), ar
+// download button sobsomoy latest Windows/Mobile file-e thakbe.
+// Plan check system-e haat deya hoy nai.
+(function(){
+ var APP_VERSION="4.5";
+ var LATEST_BASE="https://tarponix-bot.netlify.app/";
+ function newer(a,b){
+   var pa=String(a).trim().replace(/^v/i,"").split(".").map(function(n){return parseInt(n,10)||0;}),
+       pb=String(b).trim().replace(/^v/i,"").split(".").map(function(n){return parseInt(n,10)||0;});
+   for(var i=0;i<Math.max(pa.length,pb.length);i++){
+     var x=pa[i]||0,y=pb[i]||0;
+     if(x!==y)return x>y;
+   }
+   return false;
+ }
+ function safeUrl(u,fallback){
+   return (typeof u==="string"&&u.indexOf(LATEST_BASE)===0)?u:fallback;
+ }
+ function withVersion(u,v){
+   return u+(u.indexOf("?")===-1?"?v=":"&v=")+encodeURIComponent(v);
+ }
+ function apply(d){
+   if(!d||!d.version)return;
+   var latest=String(d.version).trim().replace(/^v/i,"");
+   if(!latest)return;
+   var ver=document.getElementById("ver");
+   if(ver)ver.textContent="TARPONIX v"+latest+" • Auto update on — ei link-ei latest version ashbe";
+   var win=document.getElementById("dl-windows"),mob=document.getElementById("dl-mobile");
+   if(win)win.href=withVersion(safeUrl(d.pc&&d.pc.url,LATEST_BASE+"TARPONIX-Launcher-Setup.exe"),latest);
+   if(mob)mob.href=withVersion(safeUrl(d.mobile&&d.mobile.url,LATEST_BASE+"TARPONIX.apk"),latest);
+   if(!newer(latest,APP_VERSION))return;
+   // Ek version-er jonno ekbar-i reload: deploy pichiye thakle loop hobe na,
+   // download button tokhono latest file-ei thakbe.
+   try{if(sessionStorage.getItem("tpx-plan-reloaded")===latest)return;}catch(e){}
+   if(location.search.indexOf("v="+encodeURIComponent(latest))!==-1)return;
+   // Buyer code likhtese, download khule nai — reload diye code harano hobe na,
+   // porer check-e abar try hobe.
+   var ident=document.getElementById("ident"),dl=document.getElementById("dl");
+   if(ident&&ident.value.trim()&&dl&&dl.style.display==="none")return;
+   try{sessionStorage.setItem("tpx-plan-reloaded",latest);}catch(e){}
+   location.replace(location.pathname+"?v="+encodeURIComponent(latest));
+ }
+ function getJson(url){
+   return fetch(url+"?t="+Date.now(),{cache:"no-store"})
+     .then(function(r){return r.ok?r.json():null;})
+     .catch(function(){return null;});
+ }
+ function check(){
+   // Canonical latest (tarponix-bot) + ei site-er nijer version.json,
+   // jeta notun setai latest. Ekta fail hole onnota diye cholbe.
+   Promise.all([getJson(LATEST_BASE+"version.json"),getJson("version.json")])
+     .then(function(list){
+       var best=null;
+       list.forEach(function(d){
+         if(d&&d.version&&(!best||newer(d.version,best.version)))best=d;
+       });
+       apply(best);
+     }).catch(function(){});
+ }
+ check();
+ setInterval(check,5*60*1000);
+})();
 </script>
 </body>
 </html>
