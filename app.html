@@ -1667,7 +1667,7 @@
         var lb=document.getElementById("expireLockBar"); if(lb){lb.style.display="block";document.body.style.paddingTop="76px";
         var ls=document.getElementById("expireLockSub"); if(ls)ls.textContent="Premium expire hoise"+(pr.expires_dhaka?" — "+pr.expires_dhaka+" (Asia/Dhaka)":"")+". Dashboard full lock, renew korle khulbe.";}
         if(!pr.buyers){panel.style.opacity=".45";panel.style.pointerEvents="none";}} sec.appendChild(el("p","hint",planLine));
-      if(pr.plan==="1mo"||pr.plan==="3mo"||pr.plan==="6mo"||pr.plan==="custom")sec.appendChild(el("p","hint","Expiry date: "+(pr.expires_dhaka||"jana nai")+" (Asia/Dhaka) — expire hole sob feature auto lock hoye jabe."));
+      if(pr.plan==="1mo"||pr.plan==="6mo"||pr.plan==="custom")sec.appendChild(el("p","hint","Expiry date: "+(pr.expires_dhaka||"jana nai")+" (Asia/Dhaka) — expire hole sob feature auto lock hoye jabe."));
       sec.appendChild(el("p","hint","Renew discount: 20% off — 1 mash renew $1.60 (regular $2), 6 mash renew $4 (regular $5). Lifetime $20, renew lage na."));
       sec.appendChild(el("p","hint","Premium server e buyer \uD83D\uDC8E Premium badge role pabe (bot auto baniye dibe, premium sesh hole sore jabe)."));
       if(Array.isArray(pr.buyers)){
@@ -1894,7 +1894,7 @@
       iaBox.appendChild(el("h3",null,"Install Approve"));
       iaBox.appendChild(el("p","hint","Buyer jeta diye login korbe (email ba Discord username) setai approve koro. Approve hole buyer er phone/PC te buy dekhabe na, niche Mobile/PC Install thakbe. Meyad sesh hole abar buy dekhabe."));
       var iaPlan=el("select");iaPlan.setAttribute("aria-label","Kotodiner jonno approve");
-      [["1mo","1 Month"],["3mo","3 Months"],["6mo","6 Months"],["lifetime","Lifetime"]].forEach(function(o){
+      [["1mo","1 Month"],["6mo","6 Months"],["lifetime","Lifetime"]].forEach(function(o){
         var op=el("option",null,o[1]);op.value=o[0];iaPlan.appendChild(op);
       });
       iaPlan.value="1mo";
@@ -1907,7 +1907,7 @@
         if(!list||!list.length){iaList.appendChild(el("p","hint","Keu approve kora nai."));return;}
         list.forEach(function(a){
           var ident=a.identity||a;
-          var planLabel=a.plan_label||(a.plan==="6mo"?"6 Months":a.plan==="3mo"?"3 Months":a.plan==="1mo"?"1 Month":"Lifetime");
+          var planLabel=a.plan_label||(a.plan==="6mo"?"6 Months":a.plan==="1mo"?"1 Month":"Lifetime");
           var planText=a.expired?(planLabel+" EXPIRED"+(a.expires_dhaka?" ("+a.expires_dhaka+")":""))
             :(a.expires_at?(planLabel+", expire: "+(a.expires_dhaka||new Date(a.expires_at*1000).toLocaleString()))
             :"Lifetime, expiry nai");
@@ -1942,7 +1942,7 @@
       // Lifetime Code: email chara, prottek buyer er alada code.
       var lcBox=el("div");iaBox.appendChild(lcBox);
       lcBox.appendChild(el("h3",null,"Lifetime Code"));
-      lcBox.appendChild(el("p","hint","Lifetime buyer er email/username lagbe na. Prottek buyer er jonno alada code banao, buyer Lifetime link e code dilei download khulbe. Full code shudhu bananor somoy ekbar dekhabe."));
+      lcBox.appendChild(el("p","hint","Lifetime buyer er email/username lagbe na. Code hobe 2 okkhorer, prottek buyer er alada. Main server e Lifetime role thakle buyer /code dile bot nijei DM e tar code dibe. Ekhane thekeo code banano jabe."));
       var lcLabel=el("input");lcLabel.type="text";lcLabel.placeholder="buyer er naam / note (optional)";
       lcBox.appendChild(field("Buyer Naam / Note",lcLabel));
       var lcCode=el("input");lcCode.type="text";lcCode.readOnly=true;lcCode.placeholder="Notun Lifetime code ekhane asbe";
@@ -1952,7 +1952,7 @@
         lcList.innerHTML="";
         if(!list||!list.length){lcList.appendChild(el("p","hint","Lifetime code banano nai."));return;}
         list.forEach(function(c){
-          var row=el("p","hint",(c.label||"Lifetime buyer")+" — ****"+(c.hint||"")+" — "+(c.revoked?"REVOKED":"Active")+", use "+(c.used_count||0)+" bar ");
+          var row=el("p","hint",(c.label||"Lifetime buyer")+" — **"+" — "+(c.revoked?"REVOKED":"Active")+", use "+(c.used_count||0)+" bar ");
           if(!c.revoked){
             var rv=el("button","btn btn-secondary","Bondho Koro");rv.type="button";
             rv.addEventListener("click",function(){lifetimeCodeAction("revoke",c.id);});
