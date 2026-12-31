@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TARPONIX Premium Panel</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#050505;--bg2:#0a0a0a;--gold:#d4af37;--gold2:#f5c542;--text:#f5ead0;--muted:#b8a888;--line:#3a2f14;--red:#e5484d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+.hero{text-align:center;padding:18px 0 8px}
+.hero img{width:110px;height:110px;border-radius:50%;border:3px solid var(--gold);object-fit:cover}
+h1{color:var(--gold2);margin:14px 0 4px;font-size:34px;letter-spacing:1px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+.card h2{color:var(--gold2);margin:0 0 6px;font-size:21px}
+.hint{color:var(--muted);font-size:14px;line-height:1.55}
+label{display:block;color:var(--gold);font-size:14px;margin:14px 0 6px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#111;color:var(--text);font-size:16px}
+.btn{display:block;width:100%;padding:14px;margin-top:18px;border:1px solid var(--gold);border-radius:12px;background:#1a1405;color:var(--gold2);font-size:17px;font-weight:bold;cursor:pointer;transition:background .2s ease-out}
+.btn:hover{background:#2a2008}
+.btn:disabled{opacity:.5;cursor:wait}
+.err{color:#ff8a8e;min-height:20px;margin-top:12px}
+.ok{color:#8ee6a0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row .name{font-size:16px}
+.row select{width:46%;flex:none}
+.tgl{position:relative;width:58px;height:32px;flex:none;border-radius:999px;border:1px solid var(--line);background:#222;cursor:pointer;transition:background .2s ease-out}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#888;transition:left .2s ease-out,background .2s ease-out}
+.tgl.on{background:var(--red)}
+.tgl.on::after{left:29px;background:#fff}
+.plan{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
+.plan:last-child{border-bottom:none}
+.plan b{color:var(--gold2)}
+a{color:var(--gold2)}
+.hidden{display:none}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.info div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.info span{display:block;color:var(--muted);font-size:13px}
+.info b{font-size:18px;color:var(--gold2)}
+.ver{position:fixed;left:14px;bottom:10px;color:var(--muted);font-size:13px}
+@media(max-width:560px){.row select{width:52%}.info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="expireLockBar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#7f1d1d;color:#fff;text-align:center;font-weight:800;font-size:20px;padding:14px;letter-spacing:1px">🔒 LOCK — EXPIRED<span id="expireLockSub" style="display:block;font-size:14px;font-weight:600"></span></div>
+
+<div class="wrap">
+  <div class="hero">
+    <img src="logo.png" alt="TARPONIX">
+    <h1>💎 Premium Panel</h1>
+    <p class="sub">Shudhu Premium server owner der jonno · Nijer server, nijer control</p>
+  </div>
+
+  <section class="card" id="loginCard">
+    <h2>Login</h2>
+    <p class="hint">Nijer server e <code>!dashboard</code> dao — bot DM e Server ID + 8-digit code dibe (shudhu server owner pabe, 1 hour valid). Oita ekhane boshao. Onno server er code ekhane cholbe na.</p>
+    <label for="guildId">Server ID</label>
+    <input id="guildId" inputmode="numeric" autocomplete="off" placeholder="Server ID">
+    <label for="code">Dashboard code (8 digit)</label>
+    <input id="code" inputmode="numeric" autocomplete="off" placeholder="8 digit code">
+    <button class="btn" id="loginBtn">Premium Panel Khulo</button>
+    <p class="err" id="loginErr"></p>
+  </section>
+
+  <section class="card hidden" id="premiumNeeded">
+    <h2>💎 Premium Lagbe</h2>
+    <p class="hint" id="neededText">Ei server e Premium nai ba expire hoise, tai Premium Panel khulbe na.</p>
+    <div class="plan"><span>1 Month</span><b>$2</b></div>
+    <div class="plan"><span>6 Months</span><b>$5</b></div>
+    <div class="plan"><span>Lifetime</span><b>$20</b></div>
+    <p class="hint">Renew e 20% off — 1 month renew $1.60, 6 months renew $4. Premium kinte HFX er sathe contact koro: <a href="https://discord.gg/55SP4KngY" target="_blank" rel="noopener">discord.gg/55SP4KngY</a></p>
+  </section>
+
+  <div id="panel" class="hidden">
+    <section class="card">
+      <h2 id="serverName">Server</h2>
+      <div class="info">
+        <div><span>Member</span><b id="memberCount">-</b></div>
+        <div><span>Bot</span><b id="botStatus">-</b></div>
+        <div><span>Ping</span><b id="botPing">-</b></div>
+        <div><span>Premium Plan</span><b id="planLabel">-</b></div>
+        <div><span>Expiry</span><b id="planExpiry">-</b></div>
+        <div><span>Renew</span><b>20% off</b></div>
+      </div>
+      <p class="hint">Renew: 1 month $1.60 · 6 months $4 · Lifetime $20 (renew lage na). Contact: <a href="https://discord.gg/55SP4KngY" target="_blank" rel="noopener">discord.gg/55SP4KngY</a></p>
+    </section>
+
+    <section class="card">
+      <h2>Features</h2>
+      <p class="hint">Toggle ON/OFF sathe sathe save hobe. Channel select kore niche Save chapte hobe.</p>
+      <div id="featureRows"></div>
+    </section>
+
+    <section class="card">
+      <h2>Verification + AI</h2>
+      <label for="verifyMethod">Verification method</label>
+      <select id="verifyMethod">
+        <option value="email">Email / Gmail Code</option>
+        <option value="server_code">Server Code</option>
+      </select>
+      <p class="hint" id="serverCodeHint"></p>
+      <label for="aiLang">AI Language</label>
+      <select id="aiLang"></select>
+    </section>
+
+    <section class="card">
+      <h2>Guard / Antinuke</h2>
+      <div id="guardRows"></div>
+    </section>
+
+    <section class="card">
+      <h2>AutoMod</h2>
+      <div id="automodRows"></div>
+    </section>
+
+    <button class="btn" id="saveBtn">Save Koro</button>
+    <p class="err" id="saveMsg"></p>
+    <button class="btn" id="logoutBtn">Logout</button>
+  </div>
+</div>
+<div class="ver">TARPONIX v4.5 · Premium Panel</div>
+<script>
+"use strict";
+var API="https://geography-lyricism-substance.ngrok-free.dev";
+var creds=null, data=null;
+var FEATURES=[
+ ["command_system","Command System",null],
+ ["welcome","Welcome","welcome_channel"],
+ ["verification","Verification","verify_channel"],
+ ["ai","AI Chat","ai_channel"],
+ ["j2c","Join to Create","j2c_channel"],
+ ["ticketing","Ticketing",null],
+ ["levels","Level / XP","levelup_channel"],
+ ["giveaways","Giveaway","giveaway_channel"],
+ ["starboard","Starboard","starboard_channel"],
+ ["economy","Economy","economy_channel"],
+ ["custom_commands","Custom Commands",null],
+ ["auto_announce","Auto Announcement","auto_announce_channel"],
+ ["reaction_roles","Reaction Roles","reaction_channel"],
+ ["counting","Counting","counting_channel"],
+ ["honeypot","Honeypot","honeypot_channel"],
+ ["factions","Factions","faction_channel"],
+ ["reports","Reports","reports_channel"],
+ ["auto_roles","Auto Roles","autorole_channel"],
+ ["persistent_roles","Persistent Roles",null],
+ ["welcome_card","Welcome Card",null]
+];
+var GUARD=[["antinuke","Antinuke"],["raid_guard","Raid Guard"],["automod","AutoMod"],["kick_revenge","Kick Revenge"],["channel_restore","Channel Restore"]];
+var AUTOMOD=[["banned_words","Banned Words"],["invite","Invite Links"],["mentions","Mention Spam"],["spam","Spam"],["phishing","Phishing"],["scam_images","Scam Images"],["links","Links"],["duplicate","Duplicate Messages"],["caps","Caps"],["emoji_spam","Emoji Spam"],["polls","Polls"],["zalgo","Zalgo"],["newline_spam","Newline Spam"],["sticker_spam","Sticker Spam"],["attachment_spam","Attachment Spam"]];
+function $(id){return document.getElementById(id);}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function post(path,body){
+  return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json","ngrok-skip-browser-warning":"true"},body:JSON.stringify(body)})
+  .then(function(r){return r.json().catch(function(){return{};}).then(function(d){if(!r.ok)throw new Error(d.error||("Error "+r.status));return d;});});
+}
+function channelOptions(sel,current){
+  sel.appendChild(new Option("— Channel select koro —",""));
+  (data.server.channels||[]).forEach(function(c){
+    sel.appendChild(new Option("#"+c.name+" ("+c.type+")",c.id));
+  });
+  sel.value=current||"";
+}
+function toggleRow(name,on,onChange){
+  var row=el("div","row");row.appendChild(el("span","name",name));
+  var t=el("button","tgl"+(on?" on":""));t.type="button";t.setAttribute("aria-label",name);
+  t.onclick=function(){var v=!t.classList.contains("on");t.classList.toggle("on",v);onChange(v,t);};
+  row.appendChild(t);return row;
+}
+function render(d){
+  data=d;
+  $("loginCard").classList.add("hidden");
+  if(d.premium_needed){
+    $("panel").classList.add("hidden");
+    $("premiumNeeded").classList.remove("hidden");
+    if(d.premium&&d.premium.expired){$("neededText").textContent="Ei server er Premium expire hoise. Renew korle Premium Panel abar khulbe.";
+      var lb=document.getElementById("expireLockBar");if(lb){lb.style.display="block";document.body.style.paddingTop="76px";
+      var ls=document.getElementById("expireLockSub");if(ls)ls.textContent="Dashboard full lock"+(d.premium.expires_dhaka?" — expire: "+d.premium.expires_dhaka+" (Asia/Dhaka)":"")+". Renew korle khulbe.";}}
+    return;
+  }
+  $("premiumNeeded").classList.add("hidden");
+  $("panel").classList.remove("hidden");
+  $("serverName").textContent=d.server.name+" ("+d.server.id+")";
+  $("memberCount").textContent=d.server.member_count;
+  $("botStatus").textContent=d.bot.online?"Online":"Offline";
+  $("botPing").textContent=(d.bot.ping_ms==null?"-":d.bot.ping_ms+"ms");
+  var p=d.premium||{};
+  $("planLabel").textContent=p.main_free?"Lifetime (Main Server)":(p.plan_label||"Premium");
+  $("planExpiry").textContent=p.expires_dhaka||"Lifetime";
+  var feat=(d.settings&&d.settings.features)||{};
+  var box=$("featureRows");box.innerHTML="";
+  FEATURES.forEach(function(f){
+    var key=f[0],label=f[1],chanKey=f[2];
+    var row=toggleRow(label,!!d.features[key],function(v,t){
+      post("/api/premium/toggle",{guild_id:creds.guild_id,code:creds.code,key:key,value:v})
+      .then(function(nd){data=nd;$("saveMsg").textContent=label+" "+(v?"ON":"OFF")+" save hoise ✅";$("saveMsg").className="err ok";})
+      .catch(function(e){t.classList.toggle("on",!v);$("saveMsg").textContent=e.message;$("saveMsg").className="err";});
+    });
+    if(chanKey){
+      var sel=el("select");sel.id="chan_"+chanKey;channelOptions(sel,feat[chanKey]||"");
+      row.insertBefore(sel,row.lastChild);
+    }
+    box.appendChild(row);
+  });
+  $("verifyMethod").value=feat.verification_method||"email";
+  $("serverCodeHint").textContent=feat.verification_server_code?
+    ("Current server code dashboard e ache, "+(feat.verification_server_code_seconds_left||0)+" sec baki (one-time)."):
+    "Server Code select kore Save dile bot auto one-time code banabe (2 minute valid).";
+  var lang=$("aiLang");lang.innerHTML="";
+  ((d.settings&&d.settings.ai_languages)||["auto"]).forEach(function(l){lang.appendChild(new Option(l,l));});
+  lang.value=(d.settings&&d.settings.ai_language)||"auto";
+  var guard=(d.settings&&d.settings.guard)||{};
+  var gbox=$("guardRows");gbox.innerHTML="";
+  GUARD.forEach(function(g){gbox.appendChild(toggleRow(g[1],!!guard[g[0]],function(v){guard[g[0]]=v;}));});
+  var am=(d.settings&&d.settings.automod)||{};
+  var abox=$("automodRows");abox.innerHTML="";
+  AUTOMOD.forEach(function(a){abox.appendChild(toggleRow(a[1],!!am[a[0]],function(v){am[a[0]]=v;}));});
+}
+$("loginBtn").onclick=function(){
+  var gid=$("guildId").value.replace(/[^0-9]/g,""),code=$("code").value.replace(/[^0-9]/g,"");
+  if(!gid||code.length!==8){$("loginErr").textContent="Server ID + 8-digit dashboard code dao.";return;}
+  creds={guild_id:gid,code:code};
+  $("loginBtn").disabled=true;$("loginErr").textContent="";
+  post("/api/premium/dashboard",creds).then(render)
+  .catch(function(e){$("loginErr").textContent=e.message;})
+  .then(function(){$("loginBtn").disabled=false;});
+};
+$("saveBtn").onclick=function(){
+  if(!creds||!data)return;
+  var feat={};
+  FEATURES.forEach(function(f){if(f[2]){var s=$("chan_"+f[2]);if(s)feat[f[2]]=s.value;}});
+  feat.verification_method=$("verifyMethod").value;
+  var guard={},am={};
+  document.querySelectorAll("#guardRows .row").forEach(function(r,i){guard[GUARD[i][0]]=r.querySelector(".tgl").classList.contains("on");});
+  document.querySelectorAll("#automodRows .row").forEach(function(r,i){am[AUTOMOD[i][0]]=r.querySelector(".tgl").classList.contains("on");});
+  $("saveBtn").disabled=true;$("saveMsg").textContent="";
+  post("/api/premium/settings",{guild_id:creds.guild_id,code:creds.code,
+    settings:{features:feat,ai_language:$("aiLang").value,guard:guard,automod:am}})
+  .then(function(d){render(d);$("saveMsg").textContent="Save hoise ✅";$("saveMsg").className="err ok";})
+  .catch(function(e){$("saveMsg").textContent=e.message;$("saveMsg").className="err";})
+  .then(function(){$("saveBtn").disabled=false;});
+};
+$("logoutBtn").onclick=function(){creds=null;data=null;$("panel").classList.add("hidden");$("premiumNeeded").classList.add("hidden");$("loginCard").classList.remove("hidden");$("code").value="";};
+</script>
+<section style="max-width:720px;margin:32px auto;padding:28px 24px;text-align:center;background:#0a0a0a;border:1px solid #d4af37;border-radius:16px;font-family:system-ui,sans-serif">
+<h2 style="color:#f5c542;margin:0 0 8px">TARPONIX Premium App</h2>
+<p style="color:#ccc;margin:0 0 18px">Full feature, Dashboard, Authorized Restore shoho shob Premium feature.</p>
+<a href="https://tarponix-bot.netlify.app/" style="display:inline-block;background:#d4af37;color:#050505;font-weight:700;padding:14px 28px;border-radius:10px;text-decoration:none">Premium App Download</a>
+</section>
+</body>
+</html>
